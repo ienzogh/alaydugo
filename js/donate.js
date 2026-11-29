@@ -114,7 +114,7 @@
       ],
       check: function (a) {
         if (a.history === "first") return met("Welcome, first-time donor!");
-        if (a.history === "unsure") return defer("Staff will confirm when you last donated.");
+        if (a.history === "unsure") { var u = defer("Staff will confirm when you last donated."); u.soft = true; return u; }
         if (a.history !== "before") return none();
         return waitFor(a, RULES.donationMonths, "donation") || met("3 months or more since your last donation.");
       }
@@ -132,7 +132,12 @@
           var names = sick.map(function (v) { return v === "cough" ? "a cough" : v === "cold" ? "a cold" : "a fever"; });
           advice = "You reported " + names.join(" and ") + ". You may need to postpone until you feel well.";
         }
-        if (s.indexOf("unsure") !== -1) return defer((advice ? advice + " " : "") + "Please discuss your health with donation staff.");
+        if (s.indexOf("unsure") !== -1) {
+          // Unsure is fine to continue with (staff review it); a reported symptom is not
+          var r = defer((advice ? advice + " " : "") + "Please discuss your health with donation staff.");
+          r.soft = !sick.length;
+          return r;
+        }
         if (advice) return defer(advice);
         return s.indexOf("none") !== -1 ? met("No fever, cough, or cold reported.") : none();
       }
@@ -145,7 +150,7 @@
       ],
       check: function (a) {
         if (a.tattoo === "never") return met("No recent tattoo or piercing.");
-        if (a.tattoo === "unsure") return defer("Staff will review the date of your tattoo or piercing.");
+        if (a.tattoo === "unsure") { var t = defer("Staff will review the date of your tattoo or piercing."); t.soft = true; return t; }
         if (a.tattoo !== "yes") return none();
         return waitFor(a, RULES.tattooMonths, "tattoo or piercing") || met("At least 12 months have passed since your last tattoo or piercing.");
       }
@@ -172,10 +177,12 @@
   // ---- result box under the cards ----
   function render() {
     var count = { met: 0, review: 0, none: 0 };
+    var soft = 0; // "not sure" answers: staff review them, so they do not block
     var notes = [];
     CARDS.forEach(function (c, i) {
       var a = answers[i], r = c.check(a), card = cards[i];
       count[r.status]++;
+      if (r.soft) soft++;
       c.fields.forEach(function (f) {
         $("q" + i + "-" + f.key).hidden = !!f.show && !f.show(a);
       });
@@ -188,7 +195,7 @@
     });
 
     // Every requirement must be met before continuing
-    var complete = count.met === CARDS.length;
+    var complete = count.met + soft === CARDS.length;
     window.eligComplete = complete;
     $("to-centers").disabled = !complete;
     saveAnswers();
@@ -279,19 +286,14 @@
     { id: "prc-cebu", name: "Philippine Red Cross – Cebu Chapter", address: "Osmeña Blvd, Cebu City", phone: "(032) 253 9793", type: "Red Cross", lat: 10.3095, lng: 123.8929 },
     { id: "doh-visayas", name: "DOH Subnational Blood Center for Visayas", address: "Osmeña Blvd, Cebu City", phone: "0994 859 8607", type: "Blood Center", lat: 10.3052, lng: 123.8934 },
     { id: "vsmmc", name: "Vicente Sotto Memorial Medical Center", address: "B. Rodriguez St, Cebu City", phone: "(032) 253 9891", type: "Hospital Blood Bank", lat: 10.3078, lng: 123.8913 },
-    { id: "prc-mandaue", name: "Philippine Red Cross – Mandaue Blood Station", address: "Jagobiao, Mandaue City", phone: "", type: "Red Cross", lat: 10.3770, lng: 123.9580 },
-    // Sample mobile drives
-    { id: "sample-1", name: "Community Blood Donation Drive", address: "CTU Main Campus Gymnasium, Cebu City", phone: "", type: "Mobile Drive (sample)", lat: 10.2976, lng: 123.9064, date: "2026-12-05", times: ["8:00 AM", "10:00 AM", "1:00 PM"] },
-    { id: "sample-2", name: "Barangay Blood Donation Day", address: "Liloan Municipal Gymnasium, Liloan", phone: "", type: "Mobile Drive (sample)", lat: 10.3990, lng: 123.9990, date: "2026-12-12", times: ["9:00 AM", "11:00 AM", "1:00 PM", "3:00 PM"] }
+    { id: "prc-mandaue", name: "Philippine Red Cross – Mandaue Blood Station", address: "Jagobiao, Mandaue City", phone: "", type: "Red Cross", lat: 10.3770, lng: 123.9580 }
   ];
   // Blood types each center is asking donors for: [type, "crit" | "low"]. SAMPLE data until centers are connected.
   var NEEDS = {
     "prc-cebu": [["O-", "crit"], ["A-", "low"], ["B-", "low"], ["AB-", "low"]],
     "doh-visayas": [["O+", "crit"], ["O-", "crit"], ["B+", "low"]],
     "vsmmc": [["A-", "crit"], ["B-", "crit"], ["AB-", "low"], ["O-", "low"]],
-    "prc-mandaue": [["O+", "low"], ["A+", "low"], ["B+", "low"]],
-    "sample-1": [["O-", "crit"], ["O+", "low"], ["A+", "low"]],
-    "sample-2": [["B+", "crit"], ["AB+", "low"], ["O+", "low"]]
+    "prc-mandaue": [["O+", "low"], ["A+", "low"], ["B+", "low"]]
   };
   CENTERS.forEach(function (c) { c.needs = NEEDS[c.id] || []; });
 
@@ -471,7 +473,7 @@
       box.appendChild(card);
     });
 
-    if (!searched) box.appendChild(el("p", "dn-empty", "Enter your city or municipality, then press Search to see donation centers and the blood types they need."));
+    if (!searched) box.appendChild(el("p", "dn-empty", "Choose the blood group needed and your city, then press Search to see donation centers and the blood types they need."));
     else if (!list.length) box.appendChild(el("p", "dn-empty", "No centers within this distance. Try a larger search radius."));
     drawMap(list);
   }

@@ -66,7 +66,7 @@ function openLogoutConfirm() {
       if (e.key === "Escape") close();
     });
     document.getElementById("logout-yes").addEventListener("click", function () {
-      try { localStorage.removeItem("alaydugo_user"); localStorage.removeItem("alaydugo_elig"); } catch (err) {}
+      try { localStorage.removeItem("alaydugo_user"); localStorage.removeItem("alaydugo_elig"); localStorage.removeItem("alaydugo_camps"); } catch (err) {}
       window.location.href = "index.html";
     });
   }
