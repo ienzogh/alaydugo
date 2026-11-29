@@ -201,3 +201,29 @@ function showToast(message) {
     }
   });
 })();
+
+// Scroll reveal for about team css
+const revealEls = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      } else {
+        entry.target.classList.remove('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  revealEls.forEach(el => observer.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add('visible'));
+}
+
+const vgmo = document.querySelector('.vgmo');
+if (vgmo) {
+  new IntersectionObserver(([entry]) => {
+    vgmo.classList.toggle('in-view', entry.isIntersecting);
+  }, { threshold: 0.2 }).observe(vgmo);
+}

@@ -2,72 +2,134 @@
 
 /* AlayDugo intro */
 
-.know-logo { 
-  position: relative; 
-  display: block; 
-  flex-shrink: 0; 
-  border-radius: 50%; 
-  overflow: hidden; 
-  width: 340px; 
-  height: 340px; 
-  justify-self: center; 
-  box-shadow: 0 10px 30px rgba(0,0,0,.08);
-  margin-top: 70px; 
+.about-header {
+  display: block;
+  width: 100%;      
+  height: 200px;
+  max-height: 320px;
+  object-fit: cover;
 }
-.know-logo img { 
-  position: absolute; 
-  display: block; 
-  max-width: none; 
-  width: 209.84%; 
-  height: auto; 
-  left: -54.92%; 
-  top: -21.52%; 
+.header {
+  position: relative;
 }
-.know { 
-  padding: 60px 0; 
-  background: #FCFCFD; 
+
+.details-header {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 1;
+
 }
-.know .container {
+
+.details-header .get {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  color: rgb(230, 230, 230);
+  justify-content: center;
+}
+
+.details-header h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 750;
+  line-height: 1.1;
+  color: rgb(230, 230, 230);
+}
+
+.details-header h1 span {
+  color: rgb(230, 230, 230);
+}
+
+.story {
+  background: #efefef;
+  border-top: 6px solid red;
+  padding: 70px 0;
+}
+
+.story-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 16px;
-  align-items: stretch;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  animation: slide-up 0.9s ease-out both;
 }
 
-.know-text,
-.know-logo-card {
-  background: #fff;
-  border: 1px solid lightgray;
+@keyframes slide-up {
+  from{
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce ) {
+  .story-grid{
+    animation: none;
+  }
+}
+.story-img img {
+
+  width: 100%;
+  height: 60%;
+
+  object-fit: cover;
   border-radius: 16px;
-  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
 }
 
-.know h2 { 
-  font-size: 36px; 
-  font-weight: 900; 
-  margin: 0 0 24px; 
-}
-.know h3 { 
-  font-size: 18px; 
-  margin-bottom: 6px; 
-}
-.know p { 
-  color: var(--muted); 
-  max-width: 440px; 
-  margin-bottom: 22px; 
+.story-text h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--muted);
 }
 
-@media (max-width: 800px) {
-  .know .container { grid-template-columns: 1fr; }
-  .know-logo { width: 240px; height: 240px; }
+.story-text h2 {
+  margin: 0 0 20px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #171717;
 }
 
-/* Team section */
+.story-text p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #444;
+  max-width: 520px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate(30px);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: slide-up 0.9s ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
 .team {
   padding: 70px 0;
   text-align: center;
 }
-
 .team h1 {
   font-size: 40px;
   font-weight: 900;
@@ -342,3 +404,216 @@
   border: none;
   display: block;
 }
+
+/* ===== CORE VALUES (vgmo) ===== */
+
+.vgmo {
+  background: linear-gradient(180deg, var(--pink) 0%, var(--light) 100%);
+  padding: 120px 0 150px;
+}
+
+.vgmo_text {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: left;
+}
+
+/* small label */
+.vgmo_text > h3 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--primary);
+}
+
+/* heading with red highlight */
+.vgmo_text > h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.vgmo_text > h1 span {
+  color: var(--primary);
+}
+
+/* intro paragraph */
+.vgmo_text > p {
+  max-width: 620px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* cards */
+.vgmo .cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 44px;
+}
+
+.vgmo .card {
+  background: var(--bg);
+  border: 1px solid rgba(183, 28, 28, 0.12);
+  border-top: 4px solid var(--primary);
+  border-radius: 14px;
+  padding: 28px 22px 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  text-align: left;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.vgmo .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(183, 28, 28, 0.18);
+}
+
+.vgmo .card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.vgmo .card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .vgmo .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== CORE VALUES (vgmo) ===== */
+
+.vgmo {
+  background: linear-gradient(180deg, var(--pink) 0%, var(--light) 100%);
+  padding: 100px 0 130px;
+  
+}
+
+.vgmo_text {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: left;
+}
+
+.vgmo_text > h3 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--primary);
+}
+
+.vgmo_text > h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.vgmo_text > h1 span {
+  color: var(--primary);
+}
+
+.vgmo_text > p {
+  max-width: 620px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.vgmo .cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 44px;
+}
+
+.vgmo .card {
+  background: var(--bg);
+  border: 1px solid rgba(183, 28, 28, 0.12);
+  border-top: 4px solid var(--primary);
+  border-radius: 14px;
+  padding: 28px 22px 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  text-align: left;
+  transition: translate 0.25s, box-shadow 0.25s;
+}
+
+/* uses "translate" so it doesn't clash with the scroll animation's "transform" */
+.vgmo .card:hover {
+  translate: 0 -6px;
+  box-shadow: 0 14px 30px rgba(183, 28, 28, 0.18);
+}
+
+.vgmo .card-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--primary);
+  font-size: 22px;
+}
+
+.vgmo .card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.vgmo .card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .vgmo .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vgmo_text > *,
+.vgmo .card {
+  opacity: 0;
+  transition: 0.8s ease-out;
+}
+
+/* 2. Where they start from */
+.vgmo_text > * { transform: translateX(-60px); }
+.vgmo .card    { transform: translateY(60px); }
+
+/* 3. Visible when JS adds "in-view" */
+.vgmo.in-view .vgmo_text > *,
+.vgmo.in-view .card {
+  opacity: 1;
+  transform: none;
+}
+
+/* 4. Small delay for each item */
+.vgmo.in-view .vgmo_text > h1 { transition-delay: 0.15s; }
+.vgmo.in-view .vgmo_text > p  { transition-delay: 0.3s; }
+.vgmo.in-view .card:nth-child(1) { transition-delay: 0.5s; }
+.vgmo.in-view .card:nth-child(2) { transition-delay: 0.7s; }
+.vgmo.in-view .card:nth-child(3) { transition-delay: 0.9s; }
