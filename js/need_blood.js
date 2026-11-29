@@ -117,6 +117,7 @@
   var typeSel = $("f-type"), cityInp = $("f-city"), radiusInp = $("f-radius"), radiusVal = $("f-radius-val");
   var errBox = $("fb-error"), resTitle = $("res-title"), resList = $("res-list");
 
+  var searched = false; // results stay hidden until Search is pressed
   var center = { lat: PLACES[DEFAULT_PLACE][0], lng: PLACES[DEFAULT_PLACE][1], label: DEFAULT_PLACE };
 
   // distance in km between two points
@@ -175,7 +176,7 @@
   function render() {
     var need = typeSel.value;
     var radius = Number(radiusInp.value);
-    var accepted = need ? canReceiveFrom(need) : []; // exact type first, then compatible donors
+    var accepted = need && searched ? canReceiveFrom(need) : []; // exact type first, then compatible donors
     $("map-note").textContent = "Showing within " + radius + " km of " + center.label;
 
     var rows = [];
@@ -191,10 +192,12 @@
       return a.dist - b.dist || (b.exact - a.exact) || b.units - a.units;
     });
 
-    resTitle.textContent = need ? "Available Results (" + rows.length + ")" : "Available Results";
+    resTitle.textContent = need && searched ? "Available Results (" + rows.length + ")" : "Available Results";
     resList.innerHTML = "";
 
-    if (!need) {
+    if (!searched) {
+      resList.appendChild(el("p", "res-none", "Choose the blood group needed and your city, then press Search to see available units."));
+    } else if (!need) {
       resList.appendChild(el("p", "res-none", "Select the blood group needed to see results."));
     } else if (!rows.length) {
       resList.appendChild(el("p", "res-none", "No hospitals within " + radius + " km have " + need + " or compatible blood in stock. Try a larger search radius."));
@@ -314,17 +317,44 @@
     useCenter(item.lat, item.lng, item.name);
   }
 
+  var searchBtn = $("city-btn");
+  function searchDone(item) {
+    searchBtn.disabled = false;
+    searchBtn.textContent = "Search";
+    if (!item) return;
+    searched = true;
+    choose(item);
+    // Tell the person what happened, and scroll to the results
+    if (!typeSel.value) {
+      showError("Moved the map to " + item.name + ". Select the blood group needed to see results.");
+    } else {
+      showToast("Showing results near " + item.name);
+    }
+    var grid = document.querySelector(".fb-grid");
+    if (grid) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function findPlace() {
     var q = cityInp.value.trim();
     closeSuggest();
     if (!q) { q = DEFAULT_PLACE; cityInp.value = q; }
     var local = localMatches(q);
-    if (local.length) { choose(local[0]); return; }
+    // Prefer an exact name, then the first match
+    var exact = local.filter(function (p) { return p.name.toLowerCase() === q.toLowerCase(); })[0];
+    if (exact || local.length) { searchDone(exact || local[0]); return; }
+
     showError("Searching…");
+    searchBtn.disabled = true;
+    searchBtn.textContent = "Searching…";
     remoteSearch(q, 1).then(function (res) {
-      if (!res.length) { showError("We could not find \"" + q + "\" in the Philippines. Try a city, barangay or landmark, like Mandaue City or Ayala Center Cebu."); return; }
-      choose(res[0]);
+      if (!res.length) {
+        searchDone(null);
+        showError("We could not find \"" + q + "\" in the Philippines. Try a city, barangay or landmark, like Mandaue City or Ayala Center Cebu.");
+        return;
+      }
+      searchDone(res[0]);
     }).catch(function () {
+      searchDone(null);
       showError("We could not search right now. Check your internet connection or pick a place from the list.");
     });
   }
@@ -401,6 +431,7 @@
       btn.disabled = false;
       btn.textContent = "Use My GPS";
       cityInp.value = "My location";
+      searched = true;
       useCenter(p.coords.latitude, p.coords.longitude, "your position");
     }, function () {
       btn.disabled = false;

@@ -109,13 +109,8 @@
             </div>
           </div>
 
-          <div class="dn-result" id="elig-result" aria-live="polite">
-            <div>
-              <strong id="elig-title"></strong>
-              <span id="elig-text"></span>
-              <div class="dn-bar"><i id="elig-bar"></i></div>
-            </div>
-            <button type="button" class="dn-primary" id="to-centers">Find Donation Centers →</button>
+          <div class="dn-continue">
+            <button type="button" class="dn-primary" id="to-centers" disabled>Find Donation Centers →</button>
           </div>
           <p class="dn-note">Completing this questionnaire or booking an appointment does not guarantee eligibility. Donation staff determine final eligibility during medical screening.</p>
         </div>
@@ -140,10 +135,10 @@
             <div>
               <label for="city">City or Municipality</label>
               <div class="dn-city">
-                <input type="text" id="city" list="city-list" value="Cebu City" autocomplete="off">
+                <input type="text" id="city" value="Cebu City" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="city-suggest" aria-autocomplete="list">
                 <button type="submit" class="dn-ghost">Search</button>
+                <ul class="dn-suggest" id="city-suggest" role="listbox" hidden></ul>
               </div>
-              <datalist id="city-list"></datalist>
             </div>
             <div>
               <div class="dn-radius"><label for="radius">Search Radius</label><output id="radius-out">20 km</output></div>
@@ -163,7 +158,7 @@
               <div class="dn-list" id="center-list"></div>
             </div>
           </div>
-          <p class="dn-note">Distances are straight-line estimates. Call the site to confirm donation hours before you go. Mobile drives shown are samples.</p>
+          <p class="dn-note">Distances are straight-line estimates. Call the site to confirm donation hours before you go. Mobile drives and the blood types needed are samples.</p>
         </div>
 
         <!-- Step 3: schedule -->

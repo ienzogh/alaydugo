@@ -152,7 +152,21 @@
     }
   ];
 
-  var answers = CARDS.map(function () { return {}; });
+  // Answers are kept in this browser while logged in, and wiped on log out
+  var STORE = "alaydugo_elig";
+  function loadAnswers() {
+    try {
+      var s = JSON.parse(localStorage.getItem(STORE));
+      if (Array.isArray(s) && s.length === CARDS.length) return s;
+    } catch (e) {}
+    return null;
+  }
+  function saveAnswers() {
+    try {
+      if (getUser()) localStorage.setItem(STORE, JSON.stringify(answers));
+    } catch (e) {}
+  }
+  var answers = (getUser() && loadAnswers()) || CARDS.map(function () { return {}; });
   var cards = document.querySelectorAll(".dn-item");
 
   // ---- result box under the cards ----
@@ -173,22 +187,12 @@
       if (r.status === "review") notes.push(c.title + ": " + r.text);
     });
 
-    var ok = count.met === CARDS.length;
-    var title = count.review ? "Needs Further Review" : ok ? "Preliminary Requirements Met" : "Information Incomplete";
-    if (ok) {
-      notes.push("Your answers meet the preliminary guide. You may continue to find a donation center.");
-      if (number(answers[0].age) < RULES.adultAge) notes.push("Please bring your parental consent.");
-    } else {
-      if (count.none) notes.push(count.none + (count.none === 1 ? " question is" : " questions are") + " still incomplete.");
-      notes.push("You can still continue. Donation staff will review your answers during screening.");
-    }
-
-    $("elig-result").classList.toggle("ok", ok);
-    $("elig-title").textContent = title;
-    var text = $("elig-text");
-    text.textContent = "";
-    notes.forEach(function (line) { text.appendChild(el("span", "", line)); });
-    $("elig-bar").style.width = ((CARDS.length - count.none) / CARDS.length * 100) + "%";
+    // Every requirement must be met before continuing
+    var complete = count.met === CARDS.length;
+    window.eligComplete = complete;
+    $("to-centers").disabled = !complete;
+    saveAnswers();
+    document.dispatchEvent(new CustomEvent("eligchange"));
   }
 
   // ---- questions inside each card ----
@@ -213,6 +217,7 @@
         var now = today();
         input.max = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
       }
+      if (a[f.key] !== undefined) input.value = a[f.key];
       input.addEventListener("input", function () {
         a[f.key] = input.value;
         render();
@@ -223,14 +228,14 @@
     }
 
     wrap.appendChild(el("legend", "dn-q-label", f.label));
-    if (f.value) a[f.key] = f.value;
+    if (f.value && a[f.key] === undefined) a[f.key] = f.value;
     f.options.forEach(function (o) {
       var row = el("label", "dn-option");
       var input = el("input");
       input.type = f.type === "radio" ? "radio" : "checkbox";
       input.name = "q" + i + "-" + f.key;
       input.value = o[0];
-      input.checked = a[f.key] === o[0];
+      input.checked = f.type === "checks" ? (a[f.key] || []).indexOf(o[0]) !== -1 : a[f.key] === o[0];
       input.addEventListener("change", function () {
         if (f.type === "radio") {
           a[f.key] = o[0];
@@ -260,6 +265,11 @@
     box.appendChild(note);
   });
   render();
+
+  // Coming back with the Back button after logging out: show the login gate again
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && !getUser()) window.location.reload();
+  });
 })();
 
 // ===== Page steps, center search and booking =====
@@ -274,6 +284,17 @@
     { id: "sample-1", name: "Community Blood Donation Drive", address: "CTU Main Campus Gymnasium, Cebu City", phone: "", type: "Mobile Drive (sample)", lat: 10.2976, lng: 123.9064, date: "2026-12-05", times: ["8:00 AM", "10:00 AM", "1:00 PM"] },
     { id: "sample-2", name: "Barangay Blood Donation Day", address: "Liloan Municipal Gymnasium, Liloan", phone: "", type: "Mobile Drive (sample)", lat: 10.3990, lng: 123.9990, date: "2026-12-12", times: ["9:00 AM", "11:00 AM", "1:00 PM", "3:00 PM"] }
   ];
+  // Blood types each center is asking donors for: [type, "crit" | "low"]. SAMPLE data until centers are connected.
+  var NEEDS = {
+    "prc-cebu": [["O-", "crit"], ["A-", "low"], ["B-", "low"], ["AB-", "low"]],
+    "doh-visayas": [["O+", "crit"], ["O-", "crit"], ["B+", "low"]],
+    "vsmmc": [["A-", "crit"], ["B-", "crit"], ["AB-", "low"], ["O-", "low"]],
+    "prc-mandaue": [["O+", "low"], ["A+", "low"], ["B+", "low"]],
+    "sample-1": [["O-", "crit"], ["O+", "low"], ["A+", "low"]],
+    "sample-2": [["B+", "crit"], ["AB+", "low"], ["O+", "low"]]
+  };
+  CENTERS.forEach(function (c) { c.needs = NEEDS[c.id] || []; });
+
   var CITIES = {
     "Cebu City": [10.3099, 123.8932], "Mandaue City": [10.3333, 123.9333], "Lapu-Lapu City": [10.3103, 123.9494],
     "Talisay City": [10.2447, 123.8494], "Consolacion": [10.3766, 123.9573], "Liloan": [10.3994, 123.9992],
@@ -317,6 +338,10 @@
 
   var booking = null; // kept only until the page is closed or reloaded
 
+  var searched = false; // centers stay hidden until Search is pressed
+
+  function eligDone() { return window.eligComplete === true; }
+
   var step = 1;
   var chosen = null, date = "", time = "";
   var origin = CITIES["Cebu City"], originName = "Cebu City";
@@ -331,7 +356,7 @@
   function updateSteps() {
     document.querySelectorAll(".dn-steps button").forEach(function (b) {
       var n = +b.dataset.go;
-      b.disabled = n === 3 && !chosen && !booking;
+      b.disabled = (n >= 2 && !eligDone()) || (n === 3 && !chosen && !booking);
       if (n === step) b.setAttribute("aria-current", "step");
       else b.removeAttribute("aria-current");
     });
@@ -340,6 +365,7 @@
   }
 
   function go(n, quiet) {
+    if (n >= 2 && !eligDone()) n = 1; // finish the eligibility first
     step = n;
     [1, 2, 3].forEach(function (i) { $("step-" + i).hidden = i !== n; });
     $("dn-title").textContent = HEADINGS[n][0];
@@ -378,12 +404,29 @@
       .sort(function (a, b) { return a.km - b.km; });
   }
 
+  // "Needs donors: O-  A-  B+" chips; your own blood type is highlighted
+  function needsBlock(c) {
+    var mine = $("blood").value;
+    var wrap = el("div", "dn-needs");
+    wrap.appendChild(el("span", "dn-needs-label", "Needs donors:"));
+    var hit = false;
+    c.needs.forEach(function (n) {
+      var isMine = n[0] === mine;
+      if (isMine) hit = true;
+      var chip = el("span", "dn-need " + n[1] + (isMine ? " mine" : ""), n[0]);
+      chip.title = (n[1] === "crit" ? "Critical need" : "Low stock") + ": " + n[0];
+      wrap.appendChild(chip);
+    });
+    if (hit) wrap.appendChild(el("span", "dn-match", "Your blood type is needed here"));
+    return wrap;
+  }
+
   function renderCenters() {
-    var list = nearby();
+    var list = searched ? nearby() : [];
     var box = $("center-list");
     box.innerHTML = "";
     $("radius-out").textContent = $("radius").value + " km";
-    $("center-count").textContent = "Available Centers (" + list.length + ")";
+    $("center-count").textContent = searched ? "Available Centers (" + list.length + ")" : "Available Centers";
     $("map-note").textContent = "Showing within " + $("radius").value + " km of " + originName;
 
     list.forEach(function (x, i) {
@@ -392,12 +435,14 @@
       card.appendChild(el("span", "dn-rank", String(i + 1)));
 
       var main = el("div", "dn-center-main");
+      if (i === 0) main.appendChild(el("span", "dn-flag", "Top choice"));
       main.appendChild(el("span", "dn-tag" + (c.date ? " drive" : ""), c.type));
       main.appendChild(el("h3", "", c.name));
       var line = el("p", "", c.address + " • ");
       line.appendChild(el("strong", "", x.km.toFixed(1) + " km away"));
       main.appendChild(line);
       if (c.date) main.appendChild(el("p", "", fullDate(c.date)));
+      if (c.needs && c.needs.length) main.appendChild(needsBlock(c));
       card.appendChild(main);
 
       var side = el("div", "dn-center-side");
@@ -426,7 +471,8 @@
       box.appendChild(card);
     });
 
-    if (!list.length) box.appendChild(el("p", "dn-empty", "No centers within this distance. Try a larger search radius."));
+    if (!searched) box.appendChild(el("p", "dn-empty", "Enter your city or municipality, then press Search to see donation centers and the blood types they need."));
+    else if (!list.length) box.appendChild(el("p", "dn-empty", "No centers within this distance. Try a larger search radius."));
     drawMap(list);
   }
 
@@ -464,26 +510,78 @@
     $("search-error").hidden = !text;
   }
 
-  Object.keys(CITIES).forEach(function (name) {
-    var o = el("option");
-    o.value = name;
-    $("city-list").appendChild(o);
+  // ---- city suggestion list (same look as the Need Blood? page) ----
+  var cityInp = $("city"), suggest = $("city-suggest"), cityItems = [], cityActive = -1;
+
+  function cityMatches(q) {
+    q = q.trim().toLowerCase();
+    var names = Object.keys(CITIES);
+    if (!q) return names;
+    return names.filter(function (n) { return n.toLowerCase().indexOf(q) !== -1; })
+      .sort(function (a, b) { return (a.toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b.toLowerCase().indexOf(q) === 0 ? 0 : 1); });
+  }
+  function closeSuggest() {
+    suggest.hidden = true;
+    suggest.innerHTML = "";
+    cityItems = []; cityActive = -1;
+    cityInp.setAttribute("aria-expanded", "false");
+  }
+  function drawSuggest() {
+    suggest.innerHTML = "";
+    cityItems.forEach(function (name, i) {
+      var li = el("li", i === cityActive ? "on" : "", name);
+      li.setAttribute("role", "option");
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); useCity(name); });
+      suggest.appendChild(li);
+    });
+    suggest.hidden = cityItems.length === 0;
+    cityInp.setAttribute("aria-expanded", cityItems.length ? "true" : "false");
+  }
+  function useCity(name) {
+    searchError("");
+    cityInp.value = originName = name;
+    origin = CITIES[name];
+    closeSuggest();
+    renderCenters();
+  }
+
+  cityInp.addEventListener("focus", function () {
+    cityInp.select();
+    cityItems = cityMatches(""); cityActive = -1; drawSuggest();
+  });
+  cityInp.addEventListener("input", function () {
+    searchError("");
+    cityItems = cityMatches(cityInp.value); cityActive = -1; drawSuggest();
+  });
+  cityInp.addEventListener("blur", function () { setTimeout(closeSuggest, 150); });
+  cityInp.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!cityItems.length) return;
+      e.preventDefault();
+      cityActive = (cityActive + (e.key === "ArrowDown" ? 1 : -1) + cityItems.length) % cityItems.length;
+      drawSuggest();
+      var on = suggest.querySelector(".on");
+      if (on) on.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter" && cityActive >= 0 && cityItems[cityActive]) {
+      e.preventDefault();
+      useCity(cityItems[cityActive]);
+    } else if (e.key === "Escape") {
+      closeSuggest();
+    }
   });
 
   $("search-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var q = $("city").value.trim().toLowerCase().replace(/\s*city$/, "");
+    var q = cityInp.value.trim().toLowerCase().replace(/\s*city$/, "");
     var found = Object.keys(CITIES).filter(function (n) {
       return q && n.toLowerCase().replace(/\s*city$/, "").indexOf(q) === 0;
     })[0];
-    if (!found) { searchError("We couldn't find that place. Pick a Cebu city or municipality from the suggestions."); return; }
-    searchError("");
-    $("city").value = originName = found;
-    origin = CITIES[found];
-    renderCenters();
+    if (!found) { closeSuggest(); searchError("We couldn't find that place. Pick a Cebu city or municipality from the suggestions."); return; }
+    searched = true;
+    useCity(found);
   });
   $("radius").addEventListener("input", renderCenters);
-  $("blood").addEventListener("change", updatePass);
+  $("blood").addEventListener("change", function () { updatePass(); if (searched) renderCenters(); });
 
   $("gps").addEventListener("click", function () {
     if (!navigator.geolocation) { searchError("GPS is not available in this browser."); return; }
@@ -491,6 +589,7 @@
     navigator.geolocation.getCurrentPosition(function (p) {
       origin = [p.coords.latitude, p.coords.longitude];
       originName = "your location";
+      searched = true;
       renderCenters();
     }, function () {
       searchError("We couldn't get your location. Allow location access or search by city.");
@@ -604,5 +703,6 @@
     $("f-phone").value = me.phone || me.mobile || "";
   }
 
+  document.addEventListener("eligchange", updateSteps);
   go(1, true);
 })();

@@ -76,6 +76,7 @@ document.querySelectorAll(".auth-card form").forEach(function (form) {
 
       if (account) {
         try {
+          localStorage.removeItem("alaydugo_elig");
           localStorage.setItem("alaydugo_user", JSON.stringify({ role: account.role, name: account.name, email: account.email }));
         } catch (err) {}
         window.location.href = "donate.html";
