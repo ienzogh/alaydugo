@@ -260,6 +260,103 @@
   fill: var(--primary);
 }
 
+/* How It Works Section */
+.how {
+  padding: 70px 0;
+  text-align: center;
+  background: #FCFCFD;
+}
+
+.how-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.how h2 {
+  font-size: 36px;
+  font-weight: 900;
+  margin: 0;
+}
+
+.steps {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 10px;
+}
+
+/* Connecting line from this step number to the next */
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  width: calc(100% + 16px);
+  height: 2px;
+  background: #f3c9cc;
+  z-index: 0;
+}
+
+.step.active:not(:last-child)::before {
+  background: var(--primary);
+}
+
+.step-num {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary);
+  border: 2px solid #f3c9cc;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.step.active .step-num {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.step-icon {
+  height: 64px;
+  margin: 26px 0 14px;
+  display: grid;
+  place-items: center;
+}
+
+.step-icon img {
+  max-height: 64px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.step p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 190px;
+  margin: 0;
+}
+
 /* Know Section */
 .know {
   padding: 60px 0;
@@ -386,6 +483,25 @@
 
   .cta h2 {
     font-size: 28px;
+  }
+
+  /* How It Works: stack vertically on mobile */
+  .how h2 {
+    font-size: 28px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin-top: 40px;
+  }
+
+  .step:not(:last-child)::before {
+    top: 36px;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    transform: translateX(-1px);
   }
 }
 
