@@ -519,15 +519,15 @@
 
 .nav-line {
   position: absolute;
-  bottom: -7px;
+  top: 0;
   left: 0;
   width: 0;
-  height: 2px;
+  height: 3px;
   opacity: 0;
   pointer-events: none;
-  border-radius: 2px;
-  /* fades out at both ends so it melts into the white header */
-  background: linear-gradient(90deg, rgba(229, 57, 53, 0), rgba(229, 57, 53, .7) 30%, rgba(183, 28, 28, .75) 50%, rgba(229, 57, 53, .7) 70%, rgba(229, 57, 53, 0));
+  border-radius: 999px;
+  /* soft rounded ends that fade into the white header */
+  background: linear-gradient(90deg, rgba(229, 57, 53, 0), rgba(229, 57, 53, .8) 25%, rgba(183, 28, 28, .9) 50%, rgba(229, 57, 53, .8) 75%, rgba(229, 57, 53, 0));
 }
 
 .nav ul a[aria-current="page"]:not(.btn) {

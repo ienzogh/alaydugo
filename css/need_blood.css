@@ -724,7 +724,11 @@
 .req-info {
   background: var(--pink);
   border-radius: 18px;
-  padding: 22px;
+  overflow: hidden;
+}
+
+.req-info-body {
+  padding: 18px 22px 22px;
 }
 
 .req-label {
@@ -734,7 +738,7 @@
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--primary);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .req-info h4 {
@@ -746,7 +750,7 @@
 .req-area {
   color: var(--muted);
   font-size: 14px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .req-facts {
@@ -775,10 +779,6 @@
   text-align: right;
 }
 
-.req-facts a {
-  color: var(--primary);
-}
-
 .req-stock {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -787,6 +787,7 @@
 }
 
 .req-chip {
+  color: var(--text);
   background: #fff;
   border: 2px solid #eee;
   border-radius: 10px;
@@ -886,11 +887,9 @@
 
 /* Hospital photo in the request popup */
 .req-photo {
-  height: 160px;
-  margin-bottom: 16px;
-  border-radius: 14px;
-  overflow: hidden;
+  height: 150px;
   background: linear-gradient(135deg, var(--secondary), var(--primary));
+  overflow: hidden;
 }
 
 .req-photo img {
@@ -917,4 +916,106 @@
   .req-box {
     padding: 22px 18px;
   }
+}
+/* Request ticket (shown after the form is filled in) */
+.req-done {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.req-done[hidden] {
+  display: none;
+}
+
+.req-pass {
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #242428 45%, #5A1414);
+  color: #fff;
+  box-shadow: 0 14px 32px rgba(183, 28, 28, .2);
+}
+
+.req-pass-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px;
+  font-weight: 800;
+  border-bottom: 2px dashed rgba(255, 255, 255, .25);
+}
+
+.req-pass-top::before,
+.req-pass-top::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.req-pass-top::before { left: -10px; }
+.req-pass-top::after { right: -10px; }
+
+.req-pass-top svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--secondary);
+}
+
+.req-pass dl {
+  padding: 8px 22px 16px;
+}
+
+.req-pass dl div {
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.req-pass dl div:last-child {
+  border: 0;
+}
+
+.req-pass dt {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #bbb;
+}
+
+.req-pass dd {
+  font-weight: 700;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.req-pass-type {
+  display: inline-block;
+  background: var(--primary);
+  border-radius: 8px;
+  padding: 2px 10px;
+}
+
+.req-pass > p {
+  background: #eee;
+  color: #333;
+  text-align: center;
+  font-size: 13px;
+  padding: 14px 18px;
+}
+
+.req-pass-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.req-pass-actions .btn {
+  width: 100%;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-weight: 700;
 }

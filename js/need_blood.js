@@ -94,15 +94,15 @@
 
   // stock = units on hand, in the order of TYPES (A+, A-, B+, B-, AB+, AB-, O+, O-)
   var HOSPITALS = [
-    { name: "Cebu Doctors' University Hospital", area: "Osmeña Blvd, Cebu City", image: "sample_pics/hospitals/cdu.jpg", phone: "(032) 255-5555", email: "bloodbank@cdu.example.com", lat: 10.3170, lng: 123.8910, stock: [14, 3, 9, 0, 6, 1, 22, 4] },
-    { name: "Chong Hua Hospital", area: "Fuente Osmeña, Cebu City", image: "sample_pics/hospitals/chonghua.jpg", phone: "(032) 255-8000", email: "bloodbank@chonghua.example.com", lat: 10.3080, lng: 123.8920, stock: [8, 0, 12, 2, 4, 0, 15, 0] },
-    { name: "Vicente Sotto Memorial Medical Center", area: "B. Rodriguez St, Cebu City", image: "sample_pics/hospitals/vsmmc.jpg", phone: "(032) 253-9891", email: "bloodbank@vsmmc.example.com", lat: 10.3010, lng: 123.8930, stock: [20, 6, 18, 5, 8, 2, 30, 7] },
-    { name: "Perpetual Succour Hospital", area: "Gorordo Ave, Cebu City", image: "sample_pics/hospitals/pshospital.jpg", phone: "(032) 233-8620", email: "bloodbank@pshospital.example.com", lat: 10.3100, lng: 123.8900, stock: [5, 0, 7, 0, 2, 0, 9, 1] },
-    { name: "Cebu Velez General Hospital", area: "F. Ramos St, Cebu City", image: "sample_pics/hospitals/velez.jpg", phone: "(032) 253-1871", email: "bloodbank@velez.example.com", lat: 10.3140, lng: 123.8940, stock: [11, 2, 4, 1, 3, 0, 13, 2] },
-    { name: "Philippine Red Cross – Cebu Chapter", area: "Osmeña Blvd, Cebu City", image: "sample_pics/hospitals/redcross.jpg", phone: "(032) 253-4611", email: "bloodcenter@redcross.example.com", lat: 10.3125, lng: 123.8915, stock: [26, 8, 21, 6, 10, 3, 38, 9] },
-    { name: "Mandaue City Hospital", area: "Mandaue City, Cebu", image: "sample_pics/hospitals/mandaue.jpg", phone: "(032) 345-9740", email: "bloodbank@mandaue.example.com", lat: 10.3340, lng: 123.9380, stock: [7, 0, 6, 1, 3, 0, 12, 2] },
-    { name: "Lapu-Lapu City Hospital", area: "Gun-ob, Lapu-Lapu City", image: "sample_pics/hospitals/llch.jpg", phone: "(032) 340-0248", email: "bloodbank@llch.example.com", lat: 10.3100, lng: 123.9640, stock: [9, 1, 10, 3, 5, 1, 17, 3] },
-    { name: "Talisay District Hospital", area: "Talisay City, Cebu", image: "sample_pics/hospitals/talisay.jpg", phone: "(032) 273-3226", email: "bloodbank@talisay.example.com", lat: 10.2625, lng: 123.8420, stock: [6, 1, 5, 0, 2, 0, 10, 1] }
+    { name: "Cebu Doctors' University Hospital", area: "Osmeña Blvd, Cebu City", image: "sample_pics/hospitals/cdu.jpg", phone: "+63 32 255 5555", email: "bloodbank@cdu.example.com", lat: 10.3170, lng: 123.8910, stock: [14, 3, 9, 0, 6, 1, 22, 4] },
+    { name: "Chong Hua Hospital", area: "Fuente Osmeña, Cebu City", image: "sample_pics/hospitals/chonghua.jpg", phone: "+63 32 255 8000", email: "bloodbank@chonghua.example.com", lat: 10.3080, lng: 123.8920, stock: [8, 0, 12, 2, 4, 0, 15, 0] },
+    { name: "Vicente Sotto Memorial Medical Center", area: "B. Rodriguez St, Cebu City", image: "sample_pics/hospitals/vsmmc.jpg", phone: "+63 32 253 9891", email: "bloodbank@vsmmc.example.com", lat: 10.3010, lng: 123.8930, stock: [20, 6, 18, 5, 8, 2, 30, 7] },
+    { name: "Perpetual Succour Hospital", area: "Gorordo Ave, Cebu City", image: "sample_pics/hospitals/pshospital.jpg", phone: "+63 32 233 8620", email: "bloodbank@pshospital.example.com", lat: 10.3100, lng: 123.8900, stock: [5, 0, 7, 0, 2, 0, 9, 1] },
+    { name: "Cebu Velez General Hospital", area: "F. Ramos St, Cebu City", image: "sample_pics/hospitals/velez.jpg", phone: "+63 32 253 1871", email: "bloodbank@velez.example.com", lat: 10.3140, lng: 123.8940, stock: [11, 2, 4, 1, 3, 0, 13, 2] },
+    { name: "Philippine Red Cross – Cebu Chapter", area: "Osmeña Blvd, Cebu City", image: "sample_pics/hospitals/redcross.jpg", phone: "+63 32 253 4611", email: "bloodcenter@redcross.example.com", lat: 10.3125, lng: 123.8915, stock: [26, 8, 21, 6, 10, 3, 38, 9] },
+    { name: "Mandaue City Hospital", area: "Mandaue City, Cebu", image: "sample_pics/hospitals/mandaue.jpg", phone: "+63 32 345 9740", email: "bloodbank@mandaue.example.com", lat: 10.3340, lng: 123.9380, stock: [7, 0, 6, 1, 3, 0, 12, 2] },
+    { name: "Lapu-Lapu City Hospital", area: "Gun-ob, Lapu-Lapu City", image: "sample_pics/hospitals/llch.jpg", phone: "+63 32 340 0248", email: "bloodbank@llch.example.com", lat: 10.3100, lng: 123.9640, stock: [9, 1, 10, 3, 5, 1, 17, 3] },
+    { name: "Talisay District Hospital", area: "Talisay City, Cebu", image: "sample_pics/hospitals/talisay.jpg", phone: "+63 32 273 3226", email: "bloodbank@talisay.example.com", lat: 10.2625, lng: 123.8420, stock: [6, 1, 5, 0, 2, 0, 10, 1] }
   ];
 
   function el(tag, cls, text) {
@@ -164,13 +164,32 @@
   }
 
   // ---------- request popup: hospital information + request form ----------
-  var rqModal = $("req-modal"), rqForm = $("req-form"), rqMain = $("req-main");
-  var rqError = $("rq-error"), rqCurrent = null;
+  var rqModal = $("req-modal"), rqForm = $("req-form"), rqMain = $("req-main"), rqDone = $("req-done");
+  var rqError = $("rq-error"), rqCurrent = null, rqRequest = null;
 
   function closeRequest() { rqModal.classList.remove("open"); }
   rqModal.addEventListener("click", function (e) { if (e.target === rqModal) closeRequest(); });
   rqModal.querySelectorAll(".modal-x, .modal-cancel").forEach(function (b) { b.addEventListener("click", closeRequest); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeRequest(); });
+
+  // Units this hospital can give a patient of the chosen blood type (exact + compatible donor types)
+  function availableFor(h, bloodType) {
+    var total = 0;
+    canReceiveFrom(bloodType).forEach(function (d) { total += h.stock[TYPES.indexOf(d)]; });
+    return total;
+  }
+
+  function syncUnits() {
+    var blood = $("rq-blood").value;
+    var n = availableFor(rqCurrent.h, blood);
+    rqCurrent.units = n;
+    var u = $("rq-units");
+    u.max = n;
+    $("rq-units-hint").textContent = n
+      ? "Up to " + n + (n === 1 ? " unit" : " units") + " compatible with " + blood + " listed here."
+      : "No units compatible with " + blood + " are listed here.";
+  }
+  $("rq-blood").addEventListener("change", syncUnits);
 
   function requestUnits(h, type, units, dist) {
     var need = typeSel.value || type;
@@ -187,9 +206,7 @@
     $("rh-name").textContent = h.name;
     $("rh-area").textContent = h.area;
     $("rh-dist").textContent = dist.toFixed(1) + " km from " + center.label;
-    var tel = $("rh-phone");
-    tel.textContent = h.phone;
-    tel.href = "tel:+63" + h.phone.replace(/\D/g, "").slice(1);
+    $("rh-phone").textContent = h.phone;
     $("rh-avail").textContent = type + " · " + st[0];
 
     var stock = $("rh-stock");
@@ -213,15 +230,15 @@
       sel.appendChild(o);
     });
     sel.value = need;
-    var u = $("rq-units");
-    u.max = units;
-    u.value = 1;
-    $("rq-units-hint").textContent = "Up to " + units + (units === 1 ? " unit" : " units") + " of " + type + " listed here.";
+    $("rq-units").value = 1;
+    syncUnits();
     if (me) {
       $("rq-requester").value = me.name || "";
+      $("rq-email").value = me.email || "";
     }
     rqError.hidden = true;
     rqMain.hidden = false;
+    rqDone.hidden = true;
     rqModal.classList.add("open");
     $("rq-patient").focus();
   }
@@ -239,16 +256,19 @@
       reason: $("rq-reason").value,
       requester: $("rq-requester").value.trim(),
       contact: $("rq-contact").value.replace(/[\s-]/g, ""),
+      email: $("rq-email").value.trim(),
       notes: $("rq-notes").value.trim()
     };
     var error = "";
     if (f.patient.length < 2) error = "Please enter the patient's full name.";
     else if (!f.blood) error = "Please select the blood type needed.";
     else if (!(f.units >= 1) || f.units !== Math.floor(f.units)) error = "Please enter how many units are needed.";
-    else if (f.units > rqCurrent.units) error = "This hospital lists only " + rqCurrent.units + " unit(s) of " + rqCurrent.type + ". Lower the number or choose another hospital.";
+    else if (rqCurrent.units < 1) error = "This hospital has no units compatible with " + f.blood + ". Please choose another blood type or hospital.";
+    else if (f.units > rqCurrent.units) error = "This hospital lists only " + rqCurrent.units + " unit(s) compatible with " + f.blood + ". Lower the number or choose another hospital.";
     else if (f.ward.length < 2) error = "Please enter the hospital or ward where the patient is.";
     else if (f.requester.length < 2) error = "Please enter your name.";
-    else if (!/^(09|\+639)\d{9}$/.test(f.contact)) error = "Please enter a valid mobile number, such as 09171234567.";
+    else if (!/^(09|\+639)\d{9}$/.test(f.contact)) error = "Please enter a valid mobile number, such as +63 917 123 4567.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) error = "Please enter a valid email address.";
     rqError.textContent = error;
     rqError.hidden = !error;
     if (error) return;
@@ -257,9 +277,34 @@
 
     // 09171234567 or +639171234567 -> +63 917 123 4567
     var digits = f.contact.replace(/^\+63/, "0");
-    var phone = "+63 " + digits.slice(1, 4) + " " + digits.slice(4, 7) + " " + digits.slice(7);
-    var unitWord = f.units === 1 ? "unit" : "units";
+    f.phone = "+63 " + digits.slice(1, 4) + " " + digits.slice(4, 7) + " " + digits.slice(7);
+    rqRequest = f;
 
+    // Fill the request ticket and show it (nothing is sent until Send via Gmail is pressed)
+    var unitWord = f.units === 1 ? "unit" : "units";
+    $("t-patient").textContent = f.patient;
+    $("t-blood").textContent = f.blood;
+    $("t-units").textContent = f.units + " " + unitWord;
+    $("t-urgency").textContent = f.urgency;
+    $("t-hospital").textContent = f.hospital.name;
+    $("t-requester").textContent = f.requester;
+    $("t-contact").textContent = f.phone;
+    rqMain.hidden = true;
+    rqDone.hidden = false;
+    showToast("Request ticket created");
+  });
+
+  $("t-close").addEventListener("click", closeRequest);
+  $("t-edit").addEventListener("click", function () {
+    rqDone.hidden = true;
+    rqMain.hidden = false;
+  });
+
+  // Separate step: opens Gmail with the request already written
+  $("t-gmail").addEventListener("click", function () {
+    var f = rqRequest;
+    if (!f) return;
+    var unitWord = f.units === 1 ? "unit" : "units";
     var subject = "Request for " + f.units + " " + unitWord + " of " + f.blood + " Blood - " + f.urgency;
     var lines = [
       "Dear Blood Bank Team,",
@@ -279,23 +324,21 @@
       "",
       "REQUESTER",
       "Name: " + f.requester,
-      "Contact number: " + phone,
+      "Contact number: " + f.phone,
+      "Email: " + f.email,
       "",
       "Kindly confirm availability and let me know the next steps for releasing the blood units. Thank you very much for your assistance.",
       "",
       "Sincerely,",
       f.requester,
-      phone
+      f.phone,
+      f.email
     );
-    var body = lines.join("\n");
-
-    // Opens a Gmail compose window with the request already filled in
     var url = "https://mail.google.com/mail/?view=cm&fs=1" +
       "&to=" + encodeURIComponent(f.hospital.email) +
       "&su=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
+      "&body=" + encodeURIComponent(lines.join("\n"));
     window.open(url, "_blank", "noopener");
-    closeRequest();
     showToast("Gmail opened with your request");
   });
 
@@ -354,10 +397,7 @@
       btn.type = "button";
       btn.addEventListener("click", function (e) { e.stopPropagation(); requestUnits(r.h, r.type, r.units, r.dist); });
       right.appendChild(btn);
-      var call = el("a", "fb-phone", r.h.phone);
-      call.href = "tel:+63" + r.h.phone.replace(/\D/g, "").slice(1);
-      call.addEventListener("click", function (e) { e.stopPropagation(); });
-      right.appendChild(call);
+      right.appendChild(el("span", "fb-phone", r.h.phone));
       card.appendChild(right);
 
       card.addEventListener("click", function () {

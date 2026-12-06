@@ -33,7 +33,7 @@
     <section class="fb-intro">
       <div class="container">
         <h1>Find Available Blood Units</h1>
-        <p>Search blood stock by compatibility, distance radius and hospital location in Cebu.</p>
+        <p>Search hospitals and blood banks across Cebu to find available blood units based on blood type and distance.</p>
       </div>
     </section>
 
@@ -141,18 +141,20 @@
           <div class="req-photo" id="rh-photo">
             <img id="rh-img" alt="">
           </div>
-          <span class="req-label">Hospital</span>
-          <h4 id="rh-name"></h4>
-          <p class="req-area" id="rh-area"></p>
 
-          <dl class="req-facts">
-            <div><dt>Distance</dt><dd id="rh-dist"></dd></div>
-            <div><dt>Phone</dt><dd><a id="rh-phone" href="#"></a></dd></div>
-            <div><dt>Selected unit</dt><dd id="rh-avail"></dd></div>
-          </dl>
+          <div class="req-info-body">
+            <h4 id="rh-name"></h4>
+            <p class="req-area" id="rh-area"></p>
 
-          <span class="req-label">Blood stock on hand</span>
-          <div class="req-stock" id="rh-stock"></div>
+            <dl class="req-facts">
+              <div><dt>Distance</dt><dd id="rh-dist"></dd></div>
+              <div><dt>Phone</dt><dd id="rh-phone"></dd></div>
+              <div><dt>Selected unit</dt><dd id="rh-avail"></dd></div>
+            </dl>
+
+            <span class="req-label">Blood stock on hand</span>
+            <div class="req-stock" id="rh-stock"></div>
+          </div>
         </aside>
 
         <!-- Request form -->
@@ -212,8 +214,13 @@
             </div>
             <div class="rq-field">
               <label for="rq-contact">Contact number <span class="req">*</span></label>
-              <input type="tel" id="rq-contact" placeholder="09XX XXX XXXX" autocomplete="tel">
+              <input type="tel" id="rq-contact" placeholder="+63 9XX XXX XXXX" autocomplete="tel">
             </div>
+          </div>
+
+          <div class="rq-field">
+            <label for="rq-email">Your email <span class="req">*</span></label>
+            <input type="email" id="rq-email" maxlength="80" placeholder="name@gmail.com" autocomplete="email">
           </div>
 
           <div class="rq-field">
@@ -226,9 +233,34 @@
 
           <div class="modal-actions">
             <button type="button" class="btn modal-cancel">Cancel</button>
-            <button type="submit" class="btn modal-send">Open in Gmail</button>
+            <button type="submit" class="btn modal-send">Create Request Ticket</button>
           </div>
         </form>
+      </div>
+
+      <!-- Request ticket: shown after the form is filled in -->
+      <div class="req-done" id="req-done" hidden>
+        <div class="req-pass">
+          <div class="req-pass-top">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg>
+            ALAYDUGO • BLOOD REQUEST
+          </div>
+          <dl>
+            <div><dt>Patient</dt><dd id="t-patient"></dd></div>
+            <div><dt>Blood Type</dt><dd><span class="req-pass-type" id="t-blood"></span></dd></div>
+            <div><dt>Units</dt><dd id="t-units"></dd></div>
+            <div><dt>Needed</dt><dd id="t-urgency"></dd></div>
+            <div><dt>Hospital</dt><dd id="t-hospital"></dd></div>
+            <div><dt>Requested by</dt><dd id="t-requester"></dd></div>
+            <div><dt>Contact</dt><dd id="t-contact"></dd></div>
+          </dl>
+          <p>Ticket ready. Nothing has been sent yet. Use Send via Gmail to email this request.</p>
+        </div>
+        <div class="req-pass-actions">
+          <button type="button" class="btn modal-send" id="t-gmail">Send via Gmail</button>
+          <button type="button" class="btn modal-cancel" id="t-edit">Edit request</button>
+          <button type="button" class="btn modal-cancel" id="t-close">Close</button>
+        </div>
       </div>
     </div>
   </div>

@@ -327,6 +327,10 @@ if (vgmo) {
         line.style.opacity = opacity;
       };
       var rectOf = function (a) { return { left: a.offsetLeft, width: a.offsetWidth }; };
+      // sit just under the link text, whatever the height of the menu
+      var snug = function (a) { line.style.top = (a.offsetTop + a.offsetHeight + 1) + "px"; };
+      var anchor = current || links.querySelector("a:not(.btn)");
+      if (anchor) snug(anchor);
 
       var prev = null;
       try { prev = JSON.parse(read(LINE_KEY)); } catch (err) {}
@@ -346,7 +350,7 @@ if (vgmo) {
       store(LINE_KEY, JSON.stringify(cur));
 
       window.addEventListener("resize", function () {
-        if (current) place(rectOf(current), 0, 1);
+        if (current) { snug(current); place(rectOf(current), 0, 1); }
       });
     }
   }
@@ -395,56 +399,4 @@ if (vgmo) {
   // wait until every script has built its content (campaign cards, etc.)
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupReveal);
   else setupReveal();
-})();
-
-
-// CONTACT US: MESSAGE SUCCESS POPUP
-
-(function () {
-  var contactForm = document.getElementById("contact-form");
-  var successPopup = document.getElementById("contact-success");
-  var closeButton = document.getElementById("success-close");
-
-  if (!contactForm || !successPopup || !closeButton) return;
-
-  // Show success popup after submitting the form
-  contactForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    // Check if all required fields are completed
-    if (!contactForm.checkValidity()) {
-      contactForm.reportValidity();
-      return;
-    }
-
-    // Reset the form for another message
-    contactForm.reset();
-
-    // Show popup
-    successPopup.classList.add("show");
-    successPopup.setAttribute("aria-hidden", "false");
-  });
-
-  // Close popup
-  function closeSuccessPopup() {
-    successPopup.classList.remove("show");
-    successPopup.setAttribute("aria-hidden", "true");
-  }
-
-  closeButton.addEventListener("click", closeSuccessPopup);
-
-  // Close when clicking outside the popup
-  successPopup.addEventListener("click", function (e) {
-    if (e.target === successPopup) {
-      closeSuccessPopup();
-    }
-  });
-
-  // Close when pressing Escape
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && successPopup.classList.contains("show")) {
-      closeSuccessPopup();
-    }
-  });
-
 })();
