@@ -25,6 +25,7 @@
         <li><a href="need_blood.html">Need Blood?</a></li>
         <li><a href="donate.html">Donate Now</a></li>
         <li><a href="auth.html#login" class="btn btn-login">Log In</a></li>
+        <li><a href="auth.html#register" class="btn btn-red">Register</a></li>
       </ul>
     </div>
   </header>
@@ -68,50 +69,220 @@
         </div>
 
         <!-- Step 1: eligibility -->
-        <div class="dn-panel dn-card dn-check" id="step-1">
-          <div class="dn-check-grid">
-            <div class="dn-item">
-              <input type="checkbox" class="dn-mark" tabindex="-1" aria-hidden="true">
-              <span class="dn-ico ico-age" aria-hidden="true"></span>
-              <span><strong>Age:</strong> 18–65 years old<small>Or 16–17 with parental consent</small></span>
-              <div class="dn-answers"></div>
+        <div class="dn-panel dn-check" id="step-1">
+
+          <!-- Thin progress line under the navbar: fills as you scroll down this step -->
+          <div class="dn-scroll" aria-hidden="true"><i id="scroll-fill"></i></div>
+
+          <!-- Summary card: the text is filled in by donate.js and names the missing items -->
+          <div class="dn-banner dn-banner-incomplete" id="banner" role="status" aria-live="polite">
+            <b class="dn-banner-mark" id="banner-icon" aria-hidden="true">!</b>
+            <div class="dn-banner-body">
+              <strong id="banner-title">6 questions still need an answer</strong>
+              <span class="dn-banner-text" id="banner-text">Age, Weight, Rest &amp; Hydration, Last Donation, General Health, Tattoos &amp; Piercings</span>
             </div>
-            <div class="dn-item">
-              <input type="checkbox" class="dn-mark" tabindex="-1" aria-hidden="true">
-              <span class="dn-ico ico-weight-scale" aria-hidden="true"></span>
-              <span><strong>Weight:</strong> At least 50 kg (110 lbs)</span>
-              <div class="dn-answers"></div>
-            </div>
-            <div class="dn-item">
-              <input type="checkbox" class="dn-mark" tabindex="-1" aria-hidden="true">
-              <span class="dn-ico ico-bed-rest" aria-hidden="true"></span>
-              <span><strong>Rest &amp; Hydration:</strong> 5+ hrs sleep, no alcohol in 24h<small>Eat a light meal and drink water</small></span>
-              <div class="dn-answers"></div>
-            </div>
-            <div class="dn-item">
-              <input type="checkbox" class="dn-mark" tabindex="-1" aria-hidden="true">
-              <span class="dn-ico ico-calendar-check" aria-hidden="true"></span>
-              <span><strong>Last Donation:</strong> 3+ months ago or first-time donor</span>
-              <div class="dn-answers"></div>
-            </div>
-            <div class="dn-item">
-              <input type="checkbox" class="dn-mark" tabindex="-1" aria-hidden="true">
-              <span class="dn-ico ico-heart-pulse" aria-hidden="true"></span>
-              <span><strong>General Health:</strong> No fever, cough, or colds</span>
-              <div class="dn-answers"></div>
-            </div>
-            <div class="dn-item">
-              <input type="checkbox" class="dn-mark" tabindex="-1" aria-hidden="true">
-              <span class="dn-ico ico-no-tattoos" aria-hidden="true"></span>
-              <span><strong>Tattoos &amp; Piercings:</strong> None in past 12 months</span>
-              <div class="dn-answers"></div>
-            </div>
+            <span class="dn-pill" id="banner-pill">0 of 6 done</span>
           </div>
 
-          <div class="dn-continue">
-            <button type="button" class="dn-primary" id="to-centers" disabled>Find Donation Centers →</button>
-          </div>
-          <p class="dn-note">Completing this questionnaire or booking an appointment does not guarantee eligibility. Donation staff determine final eligibility during medical screening.</p>
+          <!-- novalidate: we show our own messages instead of the browser's pop-ups -->
+          <form id="eligibility-form" novalidate>
+            <div class="dn-check-grid">
+
+              <!-- Card 1: Age -->
+              <section class="dn-item dn-state-incomplete" id="card-age" aria-labelledby="title-age">
+                <div class="dn-item-head">
+                  <span class="dn-tile dn-tile-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+                  <div class="dn-item-title">
+                    <h2 id="title-age">Age</h2>
+                    <p class="dn-rule">18–65 yrs (16–17 with consent)</p>
+                  </div>
+                  <span class="dn-badge" id="badge-age"><span class="dn-badge-mark" aria-hidden="true">○</span> Not answered</span>
+                </div>
+
+                <label class="dn-label" for="age">How old are you?</label>
+                <div class="dn-stepper">
+                  <button type="button" class="dn-step" id="age-minus" aria-label="Decrease age">−</button>
+                  <div class="dn-field">
+                    <input class="dn-num dn-center" type="number" id="age" name="age" min="1" max="120" step="1" inputmode="numeric" placeholder="e.g. 25" aria-describedby="msg-age">
+                    <span class="dn-suffix" aria-hidden="true">yrs</span>
+                  </div>
+                  <button type="button" class="dn-step" id="age-plus" aria-label="Increase age">+</button>
+                </div>
+
+                <!-- Only shown when the age is 16 or 17 -->
+                <fieldset class="dn-group" id="consent-group" hidden>
+                  <legend>Do you have written consent from a parent or guardian?</legend>
+                  <div class="dn-seg">
+                    <input type="radio" name="consent" id="consent-yes" value="yes"><label for="consent-yes">Yes</label>
+                    <input type="radio" name="consent" id="consent-no" value="no"><label for="consent-no">Not yet</label>
+                  </div>
+                </fieldset>
+
+                <p class="dn-msg" id="msg-age"></p>
+              </section>
+
+              <!-- Card 2: Weight -->
+              <section class="dn-item dn-state-incomplete" id="card-weight" aria-labelledby="title-weight">
+                <div class="dn-item-head">
+                  <span class="dn-tile dn-tile-indigo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
+                  <div class="dn-item-title">
+                    <h2 id="title-weight">Weight</h2>
+                    <p class="dn-rule" id="weight-threshold">At least 50 kg (110 lbs)</p>
+                  </div>
+                  <span class="dn-badge" id="badge-weight"><span class="dn-badge-mark" aria-hidden="true">○</span> Not answered</span>
+                </div>
+
+                <label class="dn-label" for="weight">How much do you weigh?</label>
+                <!-- The number box and the kg / lbs switch sit on one line -->
+                <div class="dn-inline">
+                  <input class="dn-num" type="number" id="weight" name="weight" min="1" step="0.1" inputmode="decimal" placeholder="e.g. 60" aria-describedby="msg-weight">
+                  <fieldset class="dn-unit">
+                    <legend class="dn-sr">Weight unit</legend>
+                    <div class="dn-seg">
+                      <input type="radio" name="unit" id="unit-kg" value="kg" checked><label for="unit-kg">kg</label>
+                      <input type="radio" name="unit" id="unit-lb" value="lb"><label for="unit-lb">lbs</label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <p class="dn-msg" id="msg-weight"></p>
+              </section>
+
+              <!-- Card 3: Rest & Hydration -->
+              <section class="dn-item dn-state-incomplete" id="card-rest" aria-labelledby="title-rest">
+                <div class="dn-item-head">
+                  <span class="dn-tile dn-tile-cyan" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+                  <div class="dn-item-title">
+                    <h2 id="title-rest">Rest &amp; Hydration</h2>
+                    <p class="dn-rule">5+ hrs sleep, no alcohol in 24h</p>
+                  </div>
+                  <span class="dn-badge" id="badge-rest"><span class="dn-badge-mark" aria-hidden="true">○</span> Not answered</span>
+                </div>
+
+                <label class="dn-label" for="sleep">Hours of sleep last night</label>
+                <div class="dn-field">
+                  <input class="dn-num" type="number" id="sleep" name="sleep" min="0" max="24" step="0.5" inputmode="decimal" placeholder="e.g. 7" aria-describedby="msg-rest">
+                  <span class="dn-suffix" aria-hidden="true">hours</span>
+                </div>
+
+                <fieldset class="dn-group">
+                  <legend>Alcohol in the past 24 hours?</legend>
+                  <div class="dn-seg">
+                    <input type="radio" name="alcohol" id="alcohol-no" value="no"><label for="alcohol-no">No</label>
+                    <input type="radio" name="alcohol" id="alcohol-yes" value="yes"><label for="alcohol-yes">Yes</label>
+                  </div>
+                </fieldset>
+
+                <p class="dn-msg" id="msg-rest"></p>
+              </section>
+
+              <!-- Card 4: Last Donation -->
+              <section class="dn-item dn-state-incomplete" id="card-donation" aria-labelledby="title-donation">
+                <div class="dn-item-head">
+                  <span class="dn-tile dn-tile-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></svg></span>
+                  <div class="dn-item-title">
+                    <h2 id="title-donation">Last Blood Donation</h2>
+                    <p class="dn-rule">At least 3 months (90 days) ago</p>
+                  </div>
+                  <span class="dn-badge" id="badge-donation"><span class="dn-badge-mark" aria-hidden="true">○</span> Not answered</span>
+                </div>
+
+                <fieldset class="dn-group dn-first">
+                  <legend class="dn-sr">When did you last donate blood?</legend>
+                  <div class="dn-options">
+                    <label class="dn-option"><span class="dn-option-text"><strong>First-time donor</strong><small>Never donated before</small></span><input class="dn-radio" type="radio" name="donation" value="first"></label>
+                    <label class="dn-option"><span class="dn-option-text"><strong>3+ months ago</strong><small>Eligible interval met</small></span><input class="dn-radio" type="radio" name="donation" value="over3"></label>
+                    <label class="dn-option"><span class="dn-option-text"><strong>Less than 3 months ago</strong><small>Please wait before donating again</small></span><input class="dn-radio" type="radio" name="donation" value="under3"></label>
+                    <label class="dn-option"><span class="dn-option-text"><strong>Not sure when</strong><small>Staff will verify record</small></span><input class="dn-radio" type="radio" name="donation" value="unsure"></label>
+                  </div>
+                </fieldset>
+
+                <p class="dn-msg" id="msg-donation"></p>
+              </section>
+
+              <!-- Card 5: General Health -->
+              <section class="dn-item dn-state-incomplete" id="card-health" aria-labelledby="title-health">
+                <div class="dn-item-head">
+                  <span class="dn-tile dn-tile-rose" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span>
+                  <div class="dn-item-title">
+                    <h2 id="title-health">General Health Today</h2>
+                    <p class="dn-rule">No fever, cough, or cold today</p>
+                  </div>
+                  <span class="dn-badge" id="badge-health"><span class="dn-badge-mark" aria-hidden="true">○</span> Not answered</span>
+                </div>
+
+                <fieldset class="dn-group dn-first">
+                  <legend class="dn-sr">Do you have any of these right now?</legend>
+                  <div class="dn-chips">
+                    <label class="dn-chip-opt"><input class="dn-sr" type="checkbox" name="health" id="h-fever" value="fever"><span class="dn-dot" aria-hidden="true"></span>Fever</label>
+                    <label class="dn-chip-opt"><input class="dn-sr" type="checkbox" name="health" id="h-cough" value="cough"><span class="dn-dot" aria-hidden="true"></span>Cough</label>
+                    <label class="dn-chip-opt"><input class="dn-sr" type="checkbox" name="health" id="h-cold" value="cold"><span class="dn-dot" aria-hidden="true"></span>Cold</label>
+                    <label class="dn-chip-opt"><input class="dn-sr" type="checkbox" name="health" id="h-none" value="none"><span class="dn-dot" aria-hidden="true"></span>None of these</label>
+                    <label class="dn-chip-opt"><input class="dn-sr" type="checkbox" name="health" id="h-unsure" value="unsure"><span class="dn-dot" aria-hidden="true"></span>Not sure / other concern</label>
+                  </div>
+                </fieldset>
+
+                <!-- Only shown when "not sure / other concern" is ticked. Optional. -->
+                <div class="dn-extra" id="health-note-group" hidden>
+                  <label class="dn-label" for="health-note">Tell us more (optional)</label>
+                  <input class="dn-num" type="text" id="health-note" name="health-note" maxlength="120" placeholder="e.g., recent medication…">
+                </div>
+
+                <p class="dn-msg" id="msg-health"></p>
+              </section>
+
+              <!-- Card 6: Tattoos & Piercings -->
+              <section class="dn-item dn-state-incomplete" id="card-tattoo" aria-labelledby="title-tattoo">
+                <div class="dn-item-head">
+                  <span class="dn-tile dn-tile-violet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
+                  <div class="dn-item-title">
+                    <h2 id="title-tattoo">Tattoos &amp; Piercings</h2>
+                    <p class="dn-rule">None in the past 12 months</p>
+                  </div>
+                  <span class="dn-badge" id="badge-tattoo"><span class="dn-badge-mark" aria-hidden="true">○</span> Not answered</span>
+                </div>
+
+                <fieldset class="dn-group dn-first">
+                  <legend class="dn-sr">Have you had a tattoo or piercing recently?</legend>
+                  <div class="dn-options">
+                    <label class="dn-option"><span class="dn-option-text"><strong>No tattoos or piercings</strong><small>Never had any done</small></span><input class="dn-radio" type="radio" name="tattoo" value="none"></label>
+                    <label class="dn-option"><span class="dn-option-text"><strong>12+ months ago</strong><small>Fully healed (&gt;1 year)</small></span><input class="dn-radio" type="radio" name="tattoo" value="over12"></label>
+                    <label class="dn-option"><span class="dn-option-text"><strong>Within the past 12 months</strong><small>Please wait before donating</small></span><input class="dn-radio" type="radio" name="tattoo" value="within12"></label>
+                    <label class="dn-option"><span class="dn-option-text"><strong>Don't remember when</strong><small>Staff will evaluate</small></span><input class="dn-radio" type="radio" name="tattoo" value="unsure"></label>
+                  </div>
+                </fieldset>
+
+                <p class="dn-msg" id="msg-tattoo"></p>
+              </section>
+
+            </div>
+
+            <!-- Result panel: hidden until the button is clicked -->
+            <section class="dn-final" id="result" tabindex="-1" aria-labelledby="result-title" hidden>
+              <h2 id="result-title"></h2>
+              <p id="result-text"></p>
+              <ul id="result-list"></ul>
+              <p id="result-next"></p>
+              <div class="dn-final-actions">
+                <button type="button" class="dn-primary" id="to-centers">Continue to Find a Center →</button>
+                <button type="button" class="dn-ghost" id="edit-answers">Edit my answers</button>
+              </div>
+            </section>
+
+            <p class="dn-note">Completing this questionnaire or booking an appointment does not guarantee eligibility. Donation staff determine final eligibility during medical screening.</p>
+
+            <!-- Sticky bar: stays at the bottom of the screen while you scroll through the questions -->
+            <div class="dn-sticky">
+              <div class="dn-sticky-info">
+                <b class="dn-count" id="sticky-count">0/6</b>
+                <div aria-live="polite">
+                  <strong id="sticky-title">Screening in progress</strong>
+                  <span class="dn-sticky-sub" id="sticky-sub">Answer the remaining questions to continue.</span>
+                </div>
+              </div>
+              <button type="submit" class="dn-primary" id="find-btn" aria-describedby="banner-title banner-text" disabled>Find Donation Centers →</button>
+            </div>
+          </form>
         </div>
 
         <!-- Step 2: find a center -->
@@ -134,10 +305,10 @@
             <div>
               <label for="city">City or Municipality</label>
               <div class="dn-city">
-                <input type="text" id="city" value="Cebu City" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="city-suggest" aria-autocomplete="list">
+                <input type="text" id="city" list="city-list" value="Cebu City" autocomplete="off">
                 <button type="submit" class="dn-ghost">Search</button>
-                <ul class="dn-suggest" id="city-suggest" role="listbox" hidden></ul>
               </div>
+              <datalist id="city-list"></datalist>
             </div>
             <div>
               <div class="dn-radius"><label for="radius">Search Radius</label><output id="radius-out">20 km</output></div>
@@ -157,7 +328,7 @@
               <div class="dn-list" id="center-list"></div>
             </div>
           </div>
-          <p class="dn-note">Distances are straight-line estimates. Call the site to confirm donation hours before you go. Blood types needed are examples only; please call the center to confirm.</p>
+          <p class="dn-note">Distances are straight-line estimates. Call the site to confirm donation hours before you go. Mobile drives shown are samples.</p>
         </div>
 
         <!-- Step 3: schedule -->
@@ -234,20 +405,10 @@
         </div>
         <div class="footer-contact">
           <h4>Get in touch</h4>
-          <ul>
-          <li>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alaydugo@gmail.com" target="_blank" rel="noopener noreferrer">alaydugo@gmail.com</a>
-          </li>
-          <li>
-          <a href="tel:+639167607908">0916 760 7908</a>
-          </li>
-          <li>
-          <a href="https://www.instagram.com/alaydugo/" target="_blank" rel="noopener noreferrer">alaydugoinsta</a>
-          </li>
-          <li>
-          <a href="https://www.facebook.com/profile.php?id=61597195678768" target="_blank" rel="noopener noreferrer">alaydugofb</a>
-          </li>
-          </ul>
+          <p>alaydugo@gmail.com</p>
+          <p>09XX XXX XXXX</p>
+          <p>alaydugoinsta</p>
+          <p>alaydugofb</p>
         </div>
       </div>
 

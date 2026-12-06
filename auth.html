@@ -3,475 +3,176 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us – AlayDugo</title>
+  <title>Log In – AlayDugo</title>
   <link rel="icon" type="image/png" href="icons/favicon-circle.png">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/buttons.css">
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/shared.css">
-  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/auth.css">
 </head>
 <body>
+
+  <!-- Navbar -->
   <header>
     <div class="container nav">
-      <a href="index.html" class="brand">
-        <span class="brand-logo"><img src="icons/alaydugo-logo.jpg" alt=""></span>
-        <span class="brand-name">AlayDugo</span>
-      </a>
+      <a href="index.html" class="brand"><span class="brand-logo"><img src="icons/alaydugo-logo.jpg" alt=""></span><span class="brand-name">AlayDugo</span></a>
       <button id="menu-toggle" aria-label="Toggle menu">☰</button>
       <ul id="links">
         <li><a href="about.html">About Us</a></li>
         <li><a href="need_blood.html">Need Blood?</a></li>
         <li><a href="donate.html">Donate Now</a></li>
         <li><a href="auth.html#login" class="btn btn-login">Log In</a></li>
+        <li><a href="auth.html#register" class="btn btn-red">Register</a></li>
       </ul>
     </div>
   </header>
 
-  <!-- Header banner -->
-  <div class="header">
-    <img src="sample_pics/about_logo.png" alt="about_header" class="about-header">
-    <div class="details-header">
-      <h3 class="get">GET TO KNOW</h3>
-      <h1>Alay<span>Dugo</span></h1>
-    </div>
-  </div>
+  <div class="fade">
+    <section class="auth">
+      <div class="container">
 
-  <!-- Details for story -->
-  <section class="story"><br>
-    <div class="container reveal">
-      <div class="container story-grid">
-        <div class="story-img">
-          <img src="sample_pics/blood.jpg" alt="AlayDugo logo">
-        </div>
-
-        <div class="story-text">
-          <h3>OUR STORY</h3>
-          <h2>Isang Patak, Isang Buhay!</h2>
-
-          <p>AlayDugo started as a project created by a group of second-year college students who wanted to use technology to make a positive impact on the community. Inspired by the belief that a single drop of blood can save a life, we developed AlayDugo to help connect generous blood donors with individuals who are in need of life-saving blood.</p>
-
-          <p>The name AlayDugo comes from the Filipino words "Alay," meaning offering, and "Dugo," meaning blood. It represents kindness, generosity, and the importance of helping others, especially during emergencies.</p>
-
-          <p>As students, we believe that technology is not only about creating systems and websites but also about finding ways to solve real-world problems. Through AlayDugo, we hope to raise awareness about blood donation, make finding potential donors easier, and encourage people to become part of a community that values saving lives.</p><br>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Meet the team -->
-  <section class="team">
-    <div class="container reveal">
-      <h1>Meet the Team</h1>
-      <p class="sub">Meet the individuals working together to promote blood donation awareness and make a difference.</p>
-
-      <div class="team-grid">
-        <div class="member">
-          <div class="avatar"><img src="sample_pics/1_josh.png" alt="Joshua"></div>
-          <h3>Joshua Bucabal</h3>
-          <p>Hustler</p>
-        </div>
-        <div class="member">
-          <div class="avatar"><img src="sample_pics/3_vera.png" alt="Vera"></div>
-          <h3>Vera Leigh Abalde</h3>
-          <p>Hustler</p>
-        </div>
-        <div class="member">
-          <div class="avatar"><img src="sample_pics/5_fran.png" alt="Fran"></div>
-          <h3>Frances Dale Angulo</h3>
-          <p>Hustler</p>
-        </div>
-        <div class="member">
-          <div class="avatar"><img src="sample_pics/2_sheila.png" alt="Sheila"></div>
-          <h3>Sheila Mae Austero</h3>
-          <p>Project Manager / Hipster</p>
-        </div>
-        <div class="member">
-          <div class="avatar"><img src="sample_pics/4_rado.png" alt="Rado"></div>
-          <h3>Jonriz Rado</h3>
-          <p>Hacker</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core Values -->
-  <section class="vgmo">
-    <div class="vgmo_text">
-      <h3>ABOUT US</h3>
-      <h1>Our<span> Core values</span></h1>
-      <p>AlayDugo is a blood donation awareness website dedicated to encouraging people to donate blood and help individuals who need it.</p>
-
-      <div class="cards">
-        <div class="card">
-          <h3>Our Mission</h3>
-          <p>To connect blood donors with people who need blood.</p>
-        </div>
-        <div class="card">
-          <h3>Our Vision</h3>
-          <p>A community where blood is accessible to everyone in need.</p>
-        </div>
-        <div class="card">
-          <h3>Our Values</h3>
-          <p>Kindness, compassion, volunteerism, and unity.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Us -->
-  <section class="contact contact-merged" id="contact">
-
-    <!-- Contact Banner -->
-    <div class="contact-banner">
-      <div class="contact-wrap">
-        <div class="contact-banner-text">
-          <h1>We're Here to <span>Help!</span></h1>
-          <p>
-            Have questions about blood donation? We'd love to hear from you.<br>
-            Reach out anytime and we'll get back to you as soon as possible.
-          </p>
-        </div>
-
-        <div class="contact-banner-image">
-          <img src="sample_pics/contact-banner.jpg" alt="Contact Us Banner">
-        </div>
-      </div>
-    </div>
-
-    <!-- Contact Content -->
-    <div class="contact-wrap">
-      <div class="contact-layout">
-
-        <!-- Get in Touch -->
-        <div class="contact-card contact-info">
-          <h2>Get in Touch</h2>
-
-          <div class="contact-detail">
-            <div class="contact-icon">☎</div>
-            <div>
-              <h3>Phone</h3>
-              <ul>
-                <li><a href="tel:+639167607908">0916 760 7908</a></li>
-              </ul>
+        <!-- Log in -->
+        <div class="auth-card view" id="view-login" hidden>
+          <h1>Welcome back</h1>
+          <p class="auth-sub">Log In to your AlayDugo account to get started.</p>
+          <form id="form-login">
+            <div class="field">
+              <label class="lbl" for="login-email">Email Address</label>
+              <input type="email" id="login-email" required>
             </div>
-          </div>
-
-          <div class="contact-detail">
-            <div class="contact-icon">✉</div>
-            <div>
-              <h3>Email</h3>
-              <ul>
-                <li>
-                  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alaydugo@gmail.com"
-                     target="_blank" rel="noopener noreferrer">
-                    alaydugo@gmail.com
-                  </a>
-                </li>
-              </ul>
+            <div class="field">
+              <label class="lbl" for="login-password">Password</label>
+              <input type="password" id="login-password" required>
             </div>
-          </div>
-
-          <div class="contact-detail">
-            <div class="contact-icon contact-icon-img">
-              <img src="icons/fb_icon.png" alt="Facebook">
-            </div>
-            <div>
-              <h3>Facebook</h3>
-              <ul>
-                <li>
-                  <a href="https://www.facebook.com/profile.php?id=61597195678768"
-                     target="_blank" rel="noopener noreferrer">
-                    alaydugofb
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="contact-detail">
-            <div class="contact-icon contact-icon-img">
-              <img src="icons/instagram_icon.png" alt="Instagram">
-            </div>
-            <div>
-              <h3>Instagram</h3>
-              <ul>
-                <li>
-                  <a href="https://www.instagram.com/alaydugo/"
-                     target="_blank" rel="noopener noreferrer">
-                    alaydugoinsta
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Send Us a Message -->
-        <div class="contact-card contact-form-card">
-          <h2>Send Us a Message</h2>
-
-          <form class="contact-form" id="contact-form">
-
-            <label for="contact-name">Full Name</label>
-            <input
-              type="text"
-              id="contact-name"
-              name="fullName"
-              placeholder="Enter your full name"
-              autocomplete="name"
-              required
-            >
-
-            <label for="contact-email">Email Address</label>
-            <input
-              type="email"
-              id="contact-email"
-              name="email"
-              placeholder="Enter your email address"
-              autocomplete="email"
-              required
-            >
-
-            <label for="contact-subject">Subject</label>
-            <select id="contact-subject" name="subject" required>
-              <option value="" disabled selected>Select a subject</option>
-              <option value="Blood Donation Inquiry">Blood Donation Inquiry</option>
-              <option value="Blood Request">Blood Request</option>
-              <option value="Website Concern">Website Concern</option>
-              <option value="Other">Other</option>
-            </select>
-
-            <input
-              type="text"
-              id="contact-subject-other"
-              name="subjectOther"
-              class="subject-other"
-              placeholder="Please specify your subject"
-              aria-label="Please specify your subject"
-              maxlength="100"
-              hidden
-            >
-
-            <label for="contact-message">Message</label>
-            <textarea
-              id="contact-message"
-              name="message"
-              rows="4"
-              placeholder="Write your message here..."
-              required
-            ></textarea>
-
-            <button type="submit" class="contact-submit">
-              Send Message
-            </button>
-
+            <p class="forgot-link"><a href="#forgot">Forgot password?</a></p>
+            <p class="form-error" id="login-error" hidden>Incorrect email or password.</p>
+            <button type="submit" class="btn btn-auth">Log In</button>
           </form>
+          <p class="auth-switch">New to AlayDugo? <a href="#register">Create an account</a></p>
         </div>
 
-        <!-- Our Location -->
-        <div class="contact-card contact-location">
-          <h2>Our Map Location</h2>
+        <!-- Register -->
+        <div class="auth-card view" id="view-register" hidden>
+          <h1>Create your AlayDugo account</h1>
+          <p class="auth-sub">Join the community and help connect donors with patients in need.</p>
+          <form id="form-register">
+            <div class="field">
+              <label class="lbl" for="reg-name">Full Name <span class="req">*</span></label>
+              <input type="text" id="reg-name" required>
+            </div>
 
-          <div class="contact-map">
-            <iframe
-              src="https://www.google.com/maps?q=Cebu+Technological+University+Main+Campus,+Cebu+City&output=embed"
-              loading="lazy"
-              title="CTU Main Campus Map">
-            </iframe>
-          </div>
+            <div class="row2">
+              <div class="field">
+                <label class="lbl" for="reg-email">Email Address <span class="req">*</span></label>
+                <input type="email" id="reg-email" required>
+              </div>
+              <div class="field">
+                <label class="lbl" for="reg-phone">Contact Number <span class="req">*</span></label>
+                <input type="tel" id="reg-phone" placeholder="09XX XXX XXXX" required>
+              </div>
+            </div>
 
-          <p class="map-caption">
-            Cebu Technological University – Main Campus
-          </p>
+            <div class="row2">
+              <div class="field">
+                <label class="lbl" for="reg-password">Password <span class="req">*</span></label>
+                <input type="password" id="reg-password" required>
+                <span class="hint">8+ characters with upper-case, lower-case and a number.</span>
+              </div>
+              <div class="field">
+                <label class="lbl" for="reg-confirm">Confirm Password <span class="req">*</span></label>
+                <input type="password" id="reg-confirm" required>
+              </div>
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <label class="lbl" for="reg-city">City / Municipality <span class="req">*</span></label>
+                <select id="reg-city" required><option value="">Select city / municipality</option></select>
+              </div>
+              <div class="field">
+                <label class="lbl" for="reg-barangay">Barangay <span class="req">*</span></label>
+                <select id="reg-barangay" required disabled><option value="">Select barangay</option></select>
+              </div>
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <label class="lbl" for="reg-dob">Date of Birth <span class="req">*</span></label>
+                <input type="date" id="reg-dob" required>
+              </div>
+              <div class="field">
+                <label class="lbl" for="reg-blood">Blood Type</label>
+                <select id="reg-blood">
+                  <option value="">Select blood type</option>
+                  <option>A+</option><option>A-</option>
+                  <option>B+</option><option>B-</option>
+                  <option>AB+</option><option>AB-</option>
+                  <option>O+</option><option>O-</option>
+                </select>
+                <span class="hint">Self-reported. A blood service facility confirms your type.</span>
+              </div>
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" id="reg-consent">
+              <span>I consent to AlayDugo collecting and processing my personal information in accordance with the Data Privacy Act of 2012 (RA 10173). <span class="req">*</span></span>
+            </label>
+
+            <p class="form-error" id="consent-error" hidden>Please tick the consent box to create your account.</p>
+
+            <p class="form-error" id="register-error" hidden></p>
+
+            <button type="submit" class="btn btn-auth">Create Account</button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#login">Log in</a></p>
+        </div>
+
+        <!-- Forgot password -->
+        <div class="auth-card view" id="view-forgot" hidden>
+          <h1>Forgot your password?</h1>
+          <p class="auth-sub">Enter your email and we'll send you a link to reset it.</p>
+          <form id="form-forgot">
+            <div class="field">
+              <label class="lbl" for="forgot-email">Email Address</label>
+              <input type="email" id="forgot-email" required>
+            </div>
+            <p class="form-error" id="forgot-done" role="status" hidden style="color:#2e7d32">If that email has an account, a reset link is on its way.</p>
+            <button type="submit" class="btn btn-auth">Send Reset Link</button>
+          </form>
+          <p class="auth-switch"><a href="#login">Back to login</a></p>
         </div>
 
       </div>
-    </div>
-
-  </section>
-
-  <!-- Success Popup -->
-  <div
-    class="contact-success"
-    id="contact-success"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="success-title"
-    aria-hidden="true"
-  >
-    <div class="success-box">
-      <div class="success-icon">✓</div>
-      <h2 id="success-title">Message Sent Successfully!</h2>
-      <p>
-        Thank you for reaching out to AlayDugo.
-        We appreciate your message!
-      </p>
-      <button type="button" id="success-close">
-        Okay
-      </button>
-    </div>
+    </section>
   </div>
 
   <!-- Footer -->
-  <footer class="about-footer">
-    <div class="container about-footer-grid">
-      <div class="af-brand">
-        <a href="index.html" class="af-logo">
-          <img src="icons/alaydugo-logo.jpg" alt="">
-          <span>AlayDugo</span>
-        </a>
-        <p>Isang Patak, Isang Buhay! Connecting blood donors with people who need blood.</p>
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="brand"><span class="brand-logo"><img src="icons/alaydugo-logo.jpg" alt=""></span><span class="brand-name">AlayDugo</span></a>
+          <p class="tag">Isang Patak, Isang Buhay.<br>Connecting generous blood donors with people who need life-saving blood.</p>
+        </div>
+        <div class="footer-contact">
+          <h4>Get in touch</h4>
+          <p>alaydugo@gmail.com</p>
+          <p>09XX XXX XXXX</p>
+          <p>alaydugoinsta</p>
+          <p>alaydugofb</p>
+        </div>
       </div>
 
-      <div class="af-col">
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="need_blood.html">Need Blood?</a></li>
-          <li><a href="donate.html">Donate Now</a></li>
-        </ul>
-      </div>
-
-      <div class="af-col">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+639167607908">0916 760 7908</a></li>
-          <li><a href="mailto:alaydugo@gmail.com">alaydugo@gmail.com</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <p><strong>Important:</strong> AlayDugo is a community based platform. It is not a hospital or a licensed blood bank. For urgent blood needs, contact your hospital or an authorized blood service facility (such as the Philippine Red Cross) immediately. Blood compatibility and donor eligibility are assessed only by qualified healthcare professionals.</p>
+        <p>© 2026 AlayDugo – Isang Patak, Isang Buhay.</p>
       </div>
     </div>
-    <div class="af-bottom">© 2026 AlayDugo. All rights reserved.</div>
   </footer>
 
-
-<script src="js/script.js"></script>
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-
-    const revealElements = document.querySelectorAll(".reveal");
-    const vgmoSection = document.querySelector(".vgmo");
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-
-          if (entry.target.classList.contains("reveal")) {
-            entry.target.classList.add("visible");
-          }
-
-          if (entry.target.classList.contains("vgmo")) {
-            entry.target.classList.add("in-view");
-          }
-
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.15
-    });
-
-    revealElements.forEach((element) => {
-      observer.observe(element);
-    });
-
-    if (vgmoSection) {
-      observer.observe(vgmoSection);
-    }
-
-  });
-</script>
-
-<!-- Contact form: success popup -->
-<script>
-  (function () {
-    var form = document.getElementById("contact-form");
-    var popup = document.getElementById("contact-success");
-    var closeBtn = document.getElementById("success-close");
-    if (!form || !popup || !closeBtn) return;
-
-    function openPopup() {
-      popup.classList.add("show");
-      popup.setAttribute("aria-hidden", "false");
-      closeBtn.focus();
-    }
-
-    function closePopup() {
-      popup.classList.remove("show");
-      popup.setAttribute("aria-hidden", "true");
-    }
-
-    form.addEventListener("submit", function (e) {
-      if (e.defaultPrevented) return;      // already handled by shared.js
-      e.preventDefault();
-      e.stopImmediatePropagation();        // stops shared.js from handling it twice
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-      form.reset();
-      openPopup();
-    });
-
-    // "Other" subject: show a text box so the user can type their own subject
-    var subject = document.getElementById("contact-subject");
-    var other = document.getElementById("contact-subject-other");
-
-    function syncOther() {
-      if (!subject || !other) return;
-      var isOther = subject.value === "Other";
-      other.hidden = !isOther;
-      other.required = isOther;
-      if (!isOther) other.value = "";
-    }
-
-    if (subject && other) {
-      subject.addEventListener("change", function () {
-        syncOther();
-        if (subject.value === "Other") other.focus();
-      });
-      form.addEventListener("reset", function () {
-        setTimeout(syncOther, 0);          // after the form has finished resetting
-      });
-    }
-
-    closeBtn.addEventListener("click", closePopup);
-    popup.addEventListener("click", function (e) {
-      if (e.target === popup) closePopup();
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && popup.classList.contains("show")) closePopup();
-    });
-  })();
-</script>
-
-
-<!-- Contact section: scroll animation -->
-<script>
-  (function () {
-    var section = document.getElementById("contact");
-    if (!section) return;
-
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) return;   // content just stays visible
-
-    var items = section.querySelectorAll(".contact-banner-text, .contact-banner-image, .contact-card");
-
-    section.classList.add("anim-ready");
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("contact-in");
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.15 });
-
-    items.forEach(function (el) { io.observe(el); });
-  })();
-</script>
-
+  <script src="js/script.js"></script>
+  <script src="js/auth.js"></script>
 </body>
 </html>
