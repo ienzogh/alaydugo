@@ -396,3 +396,55 @@ if (vgmo) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupReveal);
   else setupReveal();
 })();
+
+
+// CONTACT US: MESSAGE SUCCESS POPUP
+
+(function () {
+  var contactForm = document.getElementById("contact-form");
+  var successPopup = document.getElementById("contact-success");
+  var closeButton = document.getElementById("success-close");
+
+  if (!contactForm || !successPopup || !closeButton) return;
+
+  // Show success popup after submitting the form
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    // Check if all required fields are completed
+    if (!contactForm.checkValidity()) {
+      contactForm.reportValidity();
+      return;
+    }
+
+    // Reset the form for another message
+    contactForm.reset();
+
+    // Show popup
+    successPopup.classList.add("show");
+    successPopup.setAttribute("aria-hidden", "false");
+  });
+
+  // Close popup
+  function closeSuccessPopup() {
+    successPopup.classList.remove("show");
+    successPopup.setAttribute("aria-hidden", "true");
+  }
+
+  closeButton.addEventListener("click", closeSuccessPopup);
+
+  // Close when clicking outside the popup
+  successPopup.addEventListener("click", function (e) {
+    if (e.target === successPopup) {
+      closeSuccessPopup();
+    }
+  });
+
+  // Close when pressing Escape
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && successPopup.classList.contains("show")) {
+      closeSuccessPopup();
+    }
+  });
+
+})();
