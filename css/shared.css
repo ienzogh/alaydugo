@@ -220,7 +220,7 @@
 }
 
 .sos-list a:hover {
-  background: #ffd9de;
+  background: #FFD9DE;
 }
 
 .sos-list strong {
@@ -491,5 +491,157 @@
     height: 44px;
     padding: 0 14px 0 20px;
     font-size: 14px;
+  }
+}
+/* ===== Page transitions and animations ===== */
+
+/* Red progress line across the top while pages change */
+#page-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg, rgba(229, 57, 53, .15), rgba(229, 57, 53, .85) 60%, #E53935);
+  box-shadow: 0 0 8px rgba(229, 57, 53, .35);
+}
+
+/* Red line that slides under the current page link in the nav */
+@media (min-width: 801px) {
+  .nav ul {
+    position: relative;
+  }
+}
+
+.nav-line {
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 2px;
+  /* fades out at both ends so it melts into the white header */
+  background: linear-gradient(90deg, rgba(229, 57, 53, 0), rgba(229, 57, 53, .7) 30%, rgba(183, 28, 28, .75) 50%, rgba(229, 57, 53, .7) 70%, rgba(229, 57, 53, 0));
+}
+
+.nav ul a[aria-current="page"]:not(.btn) {
+  color: var(--primary);
+}
+
+@media (max-width: 800px) {
+  .nav-line {
+    display: none;
+  }
+}
+
+/* Keyframes */
+@keyframes pageIn {
+  from { opacity: 0; }
+}
+
+@keyframes fxRise {
+  from { opacity: 0; transform: translateY(26px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+}
+
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+/* Each page fades in; the old page fades out before the next one opens */
+header ~ section,
+header ~ .fade,
+header ~ .header,
+header ~ footer {
+  animation: pageIn .5s ease backwards;
+}
+
+body.leaving header ~ section,
+body.leaving header ~ .fade,
+body.leaving header ~ .header,
+body.leaving header ~ footer {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+/* Scroll reveal (classes are added by script.js and removed again after the animation) */
+.fx {
+  opacity: 0;
+}
+
+.fx.fx-in {
+  opacity: 1;
+  animation: fxRise .7s cubic-bezier(.2, .7, .3, 1) backwards;
+  animation-delay: var(--fx-delay, 0s);
+}
+
+/* Steps, login/register views and the login card slide in when they appear */
+.dn-panel:not([hidden]),
+.auth-card:not([hidden]) {
+  animation: fxRise .45s ease backwards;
+}
+
+/* Popups */
+.modal.open {
+  animation: fadeIn .2s ease;
+}
+
+.modal.open .modal-box {
+  animation: popIn .28s cubic-bezier(.2, .8, .3, 1) backwards;
+}
+
+/* Small interactions */
+.btn:active,
+.dn-primary:active,
+.dn-ghost:active {
+  transform: translateY(0) scale(.97);
+}
+
+header .brand-logo {
+  transition: transform .3s ease;
+}
+
+header .brand:hover .brand-logo {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header ~ section,
+  header ~ .fade,
+  header ~ .header,
+  header ~ footer,
+  .dn-panel:not([hidden]),
+  .auth-card:not([hidden]),
+  .modal.open,
+  .modal.open .modal-box,
+  .fx.fx-in {
+    animation: none;
+  }
+
+  .fx {
+    opacity: 1;
+  }
+
+  body.leaving header ~ section,
+  body.leaving header ~ .fade,
+  body.leaving header ~ .header,
+  body.leaving header ~ footer {
+    opacity: 1;
+    transform: none;
   }
 }

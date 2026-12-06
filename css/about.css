@@ -46,7 +46,7 @@
 
 .story {
   background: #efefef;
-  border-top: 6px solid red;
+  border-top: 6px solid #B71C1C;
   padding: 70px 0;
 }
 
@@ -410,7 +410,7 @@
 
 /* Banner */
 .contact-banner {
-  background: linear-gradient(110deg, #fff0f2, #ffe3e8);
+  background: linear-gradient(110deg, #FFF0F2, #FDE7E9);
   overflow: hidden;
   margin-bottom: 10px;
 }
@@ -437,7 +437,7 @@
 }
 
 .contact-banner-text h1 span {
-  color: #d71920;
+  color: #B71C1C;
 }
 
 .contact-banner-text p {
@@ -482,7 +482,7 @@
 .contact-merged .contact-card h2 {
   font-size: 17px;
   font-weight: 800;
-  color: #d71920;
+  color: #B71C1C;
   margin-bottom: 15px;
 }
 
@@ -491,7 +491,7 @@
   display: block;
   width: 35px;
   height: 2px;
-  background: #d71920;
+  background: #B71C1C;
   margin-top: 5px;
 }
 
@@ -508,7 +508,7 @@
   height: 34px;
   min-width: 34px;
   border-radius: 50%;
-  background: #d71920;
+  background: #B71C1C;
   color: white;
   display: flex;
   justify-content: center;
@@ -578,7 +578,7 @@
 .contact-merged .contact-form input:focus,
 .contact-merged .contact-form select:focus,
 .contact-merged .contact-form textarea:focus {
-  border-color: #d71920;
+  border-color: #B71C1C;
 }
 
 .contact-merged .contact-form textarea {
@@ -590,7 +590,7 @@
   align-self: center;
   margin-top: 5px;
   padding: 9px 18px;
-  background: #d71920;
+  background: #B71C1C;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -600,7 +600,7 @@
 }
 
 .contact-merged .contact-submit:hover {
-  background: #a90f16;
+  background: #7F0000;
 }
 
 /* Map */

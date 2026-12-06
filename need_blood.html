@@ -25,7 +25,6 @@
         <li><a href="need_blood.html">Need Blood?</a></li>
         <li><a href="donate.html">Donate Now</a></li>
         <li><a href="auth.html#login" class="btn btn-login">Log In</a></li>
-        <li><a href="auth.html#register" class="btn btn-red">Register</a></li>
       </ul>
     </div>
   </header>
@@ -75,7 +74,7 @@
           <div>
             <label for="f-city">City or Municipality</label>
             <div class="fb-city">
-              <input type="text" id="f-city" value="CTU Main Campus" autocomplete="off" placeholder="e.g. Mandaue City" role="combobox" aria-expanded="false" aria-controls="city-suggest" aria-autocomplete="list">
+              <input type="text" id="f-city" value="" autocomplete="off" placeholder="e.g. Mandaue City" role="combobox" aria-expanded="false" aria-controls="city-suggest" aria-autocomplete="list">
               <button type="button" class="fb-city-btn" id="city-btn">Search</button>
               <ul class="fb-suggest" id="city-suggest" role="listbox" hidden></ul>
             </div>
@@ -96,7 +95,7 @@
           <div>
             <div class="fb-head">
               <h2>Stock Distribution Map</h2>
-              <span id="map-note">Showing within 10 km of CTU Main Campus</span>
+              <span id="map-note">Showing within 10 km of Cebu City</span>
             </div>
             <div id="map" class="fb-map" role="region" aria-label="Map of hospitals with available blood units"></div>
           </div>
@@ -126,6 +125,123 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- Request units popup: hospital information + request form -->
+  <div class="modal" id="req-modal">
+    <div class="modal-box req-box" role="dialog" aria-modal="true" aria-labelledby="req-title">
+      <div class="modal-head">
+        <h3 id="req-title">Request Blood Units</h3>
+        <button type="button" class="modal-x" aria-label="Close">×</button>
+      </div>
+
+      <div class="req-grid" id="req-main">
+        <!-- Hospital information -->
+        <aside class="req-info">
+          <span class="req-label">Hospital</span>
+          <h4 id="rh-name"></h4>
+          <p class="req-area" id="rh-area"></p>
+
+          <dl class="req-facts">
+            <div><dt>Distance</dt><dd id="rh-dist"></dd></div>
+            <div><dt>Phone</dt><dd><a id="rh-phone" href="#"></a></dd></div>
+            <div><dt>Selected unit</dt><dd id="rh-avail"></dd></div>
+          </dl>
+
+          <span class="req-label">Blood stock on hand</span>
+          <div class="req-stock" id="rh-stock"></div>
+          <p class="req-note">Stock figures are sample data. Please call the hospital to confirm availability.</p>
+        </aside>
+
+        <!-- Request form -->
+        <form class="req-form" id="req-form" novalidate>
+          <div class="req-row">
+            <div class="rq-field">
+              <label for="rq-patient">Patient's full name <span class="req">*</span></label>
+              <input type="text" id="rq-patient" maxlength="60" autocomplete="off">
+            </div>
+            <div class="rq-field">
+              <label for="rq-blood">Blood type needed <span class="req">*</span></label>
+              <select id="rq-blood"></select>
+            </div>
+          </div>
+
+          <div class="req-row">
+            <div class="rq-field">
+              <label for="rq-units">Units needed <span class="req">*</span></label>
+              <input type="number" id="rq-units" min="1" step="1" value="1">
+              <span class="hint" id="rq-units-hint"></span>
+            </div>
+            <div class="rq-field">
+              <label for="rq-urgency">How soon is it needed?</label>
+              <select id="rq-urgency">
+                <option>Emergency (right now)</option>
+                <option>Within 24 hours</option>
+                <option>Within 3 days</option>
+                <option>Scheduled procedure</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="req-row">
+            <div class="rq-field">
+              <label for="rq-ward">Hospital / ward of the patient <span class="req">*</span></label>
+              <input type="text" id="rq-ward" maxlength="80" autocomplete="off">
+            </div>
+            <div class="rq-field">
+              <label for="rq-reason">Reason</label>
+              <select id="rq-reason">
+                <option value="">Select reason (optional)</option>
+                <option>Surgery</option>
+                <option>Accident / trauma</option>
+                <option>Anemia or blood disorder</option>
+                <option>Cancer treatment</option>
+                <option>Childbirth</option>
+                <option>Dengue</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="req-row">
+            <div class="rq-field">
+              <label for="rq-requester">Your name <span class="req">*</span></label>
+              <input type="text" id="rq-requester" maxlength="60" autocomplete="name">
+            </div>
+            <div class="rq-field">
+              <label for="rq-contact">Contact number <span class="req">*</span></label>
+              <input type="tel" id="rq-contact" placeholder="09XX XXX XXXX" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="rq-field">
+            <label for="rq-notes">Notes for the hospital</label>
+            <textarea id="rq-notes" rows="3" maxlength="300" placeholder="Anything the blood bank should know (optional)"></textarea>
+          </div>
+
+          <p class="rq-error" id="rq-error" role="alert" hidden></p>
+          <p class="req-note">Your details are only used to prepare this request. The hospital decides if the request can be filled.</p>
+
+          <div class="modal-actions">
+            <button type="button" class="btn modal-cancel">Cancel</button>
+            <button type="submit" class="btn modal-send">Submit Request</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Shown after the request is submitted -->
+      <div class="req-done" id="req-done" hidden>
+        <div class="req-done-icon" aria-hidden="true">✓</div>
+        <h4>Request prepared</h4>
+        <p>Reference number <strong class="req-ref" id="rd-ref"></strong></p>
+        <dl class="req-facts req-summary" id="rd-summary"></dl>
+        <p class="req-note">This is a prototype, so nothing was sent yet. Use the button below to email this request to the hospital, or call them directly.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn modal-cancel" id="rd-close">Close</button>
+          <button type="button" class="btn modal-send" id="rd-email">Email the hospital</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Footer -->

@@ -7,6 +7,9 @@
   --text: #212121;
   --pink: #FFEBEE;
   --muted: #6b6b6b;
+  --accent: #D32F2F;
+  --dark: #7F0000;
+  --grad: linear-gradient(135deg, #7F0000 0%, #B71C1C 55%, #D32F2F 100%);
   --nav-h: 72px;
 }
 
@@ -23,7 +26,8 @@ html {
 body {
   font-family: "Segoe UI", system-ui, Arial, sans-serif;
   color: var(--text);
-  background: var(--bg);
+  /* purple gradient band sits behind the floating header */
+  background: var(--grad) top / 100% calc(var(--nav-h) + 24px) no-repeat, var(--bg);
   line-height: 1.6;
 }
 
@@ -45,5 +49,40 @@ a {
 
   .container {
     padding: 0 20px;
+  }
+}
+
+/* Scroll bars: thin and soft so they blend into the page */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 130, .28) transparent;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 120, 130, .28);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(183, 28, 28, .4);
+    background-clip: padding-box;
   }
 }

@@ -123,7 +123,7 @@
     btn.addEventListener("click", function () {
       if (!getUser()) {
         showToast("Please log in to register for a campaign.");
-        setTimeout(function () { window.location.href = "auth.html#login"; }, 900);
+        setTimeout(function () { (window.goTo || function (u) { window.location.href = u; })("auth.html#login"); }, 900);
         return;
       }
       if (regs.indexOf(c.id) !== -1) { askCancel(c, function () { regs.splice(regs.indexOf(c.id), 1); saveRegs(); label(); showToast("Registration cancelled"); }); return; }

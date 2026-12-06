@@ -349,6 +349,33 @@
   var origin = CITIES["Cebu City"], originName = "Cebu City";
   var map, layer, markers = {};
 
+  // ---- remember the search, so it does not reset when you leave the page and come back ----
+  var SEARCH_STORE = "alaydugo_search"; // cleared on log out (see script.js)
+  function saveSearch() {
+    try {
+      if (getUser()) {
+        localStorage.setItem(SEARCH_STORE, JSON.stringify({
+          blood: $("blood").value, radius: $("radius").value, searched: searched, name: originName, origin: origin
+        }));
+      }
+    } catch (e) {}
+  }
+  (function restoreSearch() {
+    if (!getUser()) return;
+    try {
+      var s = JSON.parse(localStorage.getItem(SEARCH_STORE));
+      if (!s) return;
+      if (typeof s.blood === "string") $("blood").value = s.blood;
+      if (+s.radius >= 1 && +s.radius <= 50) $("radius").value = s.radius;
+      if (Array.isArray(s.origin) && s.origin.length === 2 && isFinite(s.origin[0]) && isFinite(s.origin[1])) {
+        origin = [Number(s.origin[0]), Number(s.origin[1])];
+        originName = String(s.name || "Cebu City");
+        $("city").value = originName === "your location" ? "Cebu City" : originName;
+      }
+      searched = !!s.searched;
+    } catch (e) {}
+  })();
+
   // ---- steps ----
   var HEADINGS = {
     1: ["Become a Lifesaver Today", "Check your eligibility in 60 seconds before booking a Cebu donation center."],
@@ -475,6 +502,7 @@
 
     if (!searched) box.appendChild(el("p", "dn-empty", "Choose the blood group needed and your city, then press Search to see donation centers and the blood types they need."));
     else if (!list.length) box.appendChild(el("p", "dn-empty", "No centers within this distance. Try a larger search radius."));
+    saveSearch();
     drawMap(list);
   }
 
@@ -583,7 +611,7 @@
     useCity(found);
   });
   $("radius").addEventListener("input", renderCenters);
-  $("blood").addEventListener("change", function () { updatePass(); if (searched) renderCenters(); });
+  $("blood").addEventListener("change", function () { updatePass(); saveSearch(); if (searched) renderCenters(); });
 
   $("gps").addEventListener("click", function () {
     if (!navigator.geolocation) { searchError("GPS is not available in this browser."); return; }
@@ -706,5 +734,6 @@
   }
 
   document.addEventListener("eligchange", updateSteps);
-  go(1, true);
+  // Eligibility already completed: go straight to searching instead of starting over
+  go(eligDone() ? 2 : 1, true);
 })();

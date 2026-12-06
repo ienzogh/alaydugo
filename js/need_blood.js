@@ -33,7 +33,6 @@
 
   // Places you can type (coordinates are approximate). Anything else is looked up online.
   var PLACES = {
-    "CTU Main Campus": [10.2937, 123.8945],
     "Cebu City": [10.3157, 123.8854],
     "Mandaue City": [10.3236, 123.9223],
     "Lapu-Lapu City": [10.3103, 123.9494],
@@ -91,7 +90,7 @@
     "Quezon City": [14.6760, 121.0437],
     "Davao City": [7.1907, 125.4553]
   };
-  var DEFAULT_PLACE = "CTU Main Campus";
+  var DEFAULT_PLACE = "Cebu City";
 
   // stock = units on hand, in the order of TYPES (A+, A-, B+, B-, AB+, AB-, O+, O-)
   var HOSPITALS = [
@@ -164,14 +163,140 @@
     return ["Critical (" + units + (units === 1 ? " Unit" : " Units") + ")", "crit"];
   }
 
-  function requestUnits(h, type, units) {
-    var subject = "Blood unit request (" + type + ")";
-    var body = "Good day,\n\nI would like to request " + type + " blood units from " + h.name +
-      ".\n\nPatient blood type needed: " + type + "\nUnits needed: \nContact number: \nHospital / ward of the patient: " +
-      "\n\nSent through AlayDugo. Thank you.";
-    window.location.href = "mailto:" + h.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    showToast("Your email app opened. Press send to complete the request.");
+  // ---------- request popup: hospital information + request form ----------
+  var rqModal = $("req-modal"), rqForm = $("req-form"), rqMain = $("req-main"), rqDone = $("req-done");
+  var rqError = $("rq-error"), rqCurrent = null, rqRequest = null;
+
+  function closeRequest() { rqModal.classList.remove("open"); }
+  rqModal.addEventListener("click", function (e) { if (e.target === rqModal) closeRequest(); });
+  rqModal.querySelectorAll(".modal-x, .modal-cancel").forEach(function (b) { b.addEventListener("click", closeRequest); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeRequest(); });
+
+  function fact(dt, dd) {
+    var row = el("div");
+    row.appendChild(el("dt", "", dt));
+    row.appendChild(el("dd", "", dd));
+    return row;
   }
+
+  function requestUnits(h, type, units, dist) {
+    var need = typeSel.value || type;
+    var st = status(units);
+    var me = getUser();
+    rqCurrent = { h: h, type: type, units: units };
+
+    // hospital information
+    $("rh-name").textContent = h.name;
+    $("rh-area").textContent = h.area;
+    $("rh-dist").textContent = dist.toFixed(1) + " km from " + center.label;
+    var tel = $("rh-phone");
+    tel.textContent = h.phone;
+    tel.href = "tel:+63" + h.phone.replace(/\D/g, "").slice(1);
+    $("rh-avail").textContent = type + " · " + st[0];
+
+    var stock = $("rh-stock");
+    stock.innerHTML = "";
+    TYPES.forEach(function (t, i) {
+      var n = h.stock[i];
+      var cls = n === 0 ? "" : n >= 10 ? "ok" : n >= 5 ? "low" : "crit";
+      var chip = el("div", "req-chip " + cls + (t === type ? " mine" : ""));
+      chip.appendChild(el("b", "", t));
+      chip.appendChild(el("span", "", n === 0 ? "None" : n + (n === 1 ? " unit" : " units")));
+      stock.appendChild(chip);
+    });
+
+    // form defaults
+    rqForm.reset();
+    var sel = $("rq-blood");
+    sel.innerHTML = "";
+    TYPES.forEach(function (t) {
+      var o = el("option", "", t);
+      o.value = t;
+      sel.appendChild(o);
+    });
+    sel.value = need;
+    var u = $("rq-units");
+    u.max = units;
+    u.value = 1;
+    $("rq-units-hint").textContent = "Up to " + units + (units === 1 ? " unit" : " units") + " of " + type + " listed here.";
+    if (me) {
+      $("rq-requester").value = me.name || "";
+    }
+    rqError.hidden = true;
+    rqMain.hidden = false;
+    rqDone.hidden = true;
+    rqModal.classList.add("open");
+    $("rq-patient").focus();
+  }
+
+  rqForm.addEventListener("input", function () { rqError.hidden = true; });
+
+  rqForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = {
+      patient: $("rq-patient").value.trim(),
+      blood: $("rq-blood").value,
+      units: Number($("rq-units").value),
+      urgency: $("rq-urgency").value,
+      ward: $("rq-ward").value.trim(),
+      reason: $("rq-reason").value,
+      requester: $("rq-requester").value.trim(),
+      contact: $("rq-contact").value.replace(/[\s-]/g, ""),
+      notes: $("rq-notes").value.trim()
+    };
+    var error = "";
+    if (f.patient.length < 2) error = "Please enter the patient's full name.";
+    else if (!f.blood) error = "Please select the blood type needed.";
+    else if (!(f.units >= 1) || f.units !== Math.floor(f.units)) error = "Please enter how many units are needed.";
+    else if (f.units > rqCurrent.units) error = "This hospital lists only " + rqCurrent.units + " unit(s) of " + rqCurrent.type + ". Lower the number or choose another hospital.";
+    else if (f.ward.length < 2) error = "Please enter the hospital or ward where the patient is.";
+    else if (f.requester.length < 2) error = "Please enter your name.";
+    else if (!/^(09|\+639)\d{9}$/.test(f.contact)) error = "Please enter a valid mobile number, such as 09171234567.";
+    rqError.textContent = error;
+    rqError.hidden = !error;
+    if (error) return;
+
+    f.ref = "RQ-" + Date.now().toString(36).slice(-6).toUpperCase();
+    f.hospital = rqCurrent.h;
+    f.unitType = rqCurrent.type;
+    rqRequest = f;
+
+    var sum = $("rd-summary");
+    sum.innerHTML = "";
+    sum.appendChild(fact("Hospital", f.hospital.name));
+    sum.appendChild(fact("Patient", f.patient));
+    sum.appendChild(fact("Blood type", f.blood));
+    sum.appendChild(fact("Units", String(f.units)));
+    sum.appendChild(fact("Needed", f.urgency));
+    sum.appendChild(fact("Contact", f.requester + " · " + f.contact));
+
+    $("rd-ref").textContent = f.ref;
+    rqMain.hidden = true;
+    rqDone.hidden = false;
+    showToast("Request prepared");
+  });
+
+  $("rd-close").addEventListener("click", closeRequest);
+
+  // Opens the person's email app with the request filled in
+  $("rd-email").addEventListener("click", function () {
+    var f = rqRequest;
+    if (!f) return;
+    var subject = "Blood unit request (" + f.blood + ") " + f.ref;
+    var body = "Good day,\n\nI would like to request blood units from " + f.hospital.name + ".\n\n" +
+      "Reference: " + f.ref + "\n" +
+      "Patient: " + f.patient + "\n" +
+      "Blood type needed: " + f.blood + "\n" +
+      "Units needed: " + f.units + "\n" +
+      "Needed: " + f.urgency + "\n" +
+      "Hospital / ward of the patient: " + f.ward + "\n" +
+      (f.reason ? "Reason: " + f.reason + "\n" : "") +
+      "Requested by: " + f.requester + "\n" +
+      "Contact number: " + f.contact + "\n" +
+      (f.notes ? "Notes: " + f.notes + "\n" : "") +
+      "\nSent through AlayDugo. Thank you.";
+    window.location.href = "mailto:" + f.hospital.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
 
   function render() {
     var need = typeSel.value;
@@ -226,7 +351,7 @@
       var right = el("div", "fb-card-side");
       var btn = el("button", "btn btn-register", "Request Units");
       btn.type = "button";
-      btn.addEventListener("click", function (e) { e.stopPropagation(); requestUnits(r.h, r.type, r.units); });
+      btn.addEventListener("click", function (e) { e.stopPropagation(); requestUnits(r.h, r.type, r.units, r.dist); });
       right.appendChild(btn);
       var call = el("a", "fb-phone", r.h.phone);
       call.href = "tel:+63" + r.h.phone.replace(/\D/g, "").slice(1);

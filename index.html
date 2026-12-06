@@ -24,15 +24,22 @@
         <li><a href="need_blood.html">Need Blood?</a></li>
         <li><a href="donate.html">Donate Now</a></li>
         <li><a href="auth.html#login" class="btn btn-login">Log In</a></li>
-        <li><a href="auth.html#register" class="btn btn-red">Register</a></li>
       </ul>
     </div>
   </header>
 
   <!-- Hero -->
   <section class="hero">
+    <!-- Background slideshow: save your pictures in sample_pics/ with these names
+         (or change the file names below). Add or remove slides by copying a line. -->
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide" style="background-image: url('sample_pics/hero1.jpg')"></div>
+      <div class="hero-slide" style="background-image: url('sample_pics/hero2.jpg')"></div>
+      <div class="hero-slide" style="background-image: url('sample_pics/hero3.jpg')"></div>
+    </div>
+
     <div class="container">
-      <div>
+      <div class="hero-content">
         <span class="tagline">Isang Patak, <em>Isang Buhay.</em></span>
         <h1>Donate Blood, <span>Save Lives.</span></h1>
         <p>AlayDugo connects generous blood donors with people who need life-saving blood. One donation can make a difference.</p>
@@ -41,15 +48,9 @@
           <a href="need_blood.html" class="btn btn-outline">Need Blood?</a>
         </div>
       </div>
-      <div class="hero-img scrapbook">
-        <figure class="polaroid">
-          <img src="icons/blood_donation.png" alt="Blood donation">
-          <figcaption>Every drop counts!</figcaption>
-        </figure>
-        <p class="sticky-note">Be someone's hero today</p>
-        <span class="stamp">Give Blood</span>
-      </div>
     </div>
+
+    <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Slides"></div>
   </section>
 
   <!-- Why donate blood -->
@@ -203,5 +204,6 @@
 
   <script src="js/script.js"></script>
   <script src="js/campaign.js"></script>
+  <script src="js/hero.js"></script>
 </body>
 </html>

@@ -66,8 +66,8 @@ function openLogoutConfirm() {
       if (e.key === "Escape") close();
     });
     document.getElementById("logout-yes").addEventListener("click", function () {
-      try { localStorage.removeItem("alaydugo_user"); localStorage.removeItem("alaydugo_elig"); localStorage.removeItem("alaydugo_camps"); } catch (err) {}
-      window.location.href = "index.html";
+      try { localStorage.removeItem("alaydugo_user"); localStorage.removeItem("alaydugo_elig"); localStorage.removeItem("alaydugo_camps"); localStorage.removeItem("alaydugo_search"); } catch (err) {}
+      (window.goTo || function (u) { window.location.href = u; })("index.html");
     });
   }
 
@@ -227,3 +227,172 @@ if (vgmo) {
     vgmo.classList.toggle('in-view', entry.isIntersecting);
   }, { threshold: 0.2 }).observe(vgmo);
 }
+
+// ===== Page transitions: red progress line, sliding nav line, fades and scroll animations =====
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NAV_FLAG = "alaydugo_nav";       // set while leaving a page, so the next page continues the line
+  var LINE_KEY = "alaydugo_navline";   // where the nav line was on the previous page
+  var leaving = false;
+
+  function store(key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
+  function read(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
+  function drop(key) { try { sessionStorage.removeItem(key); } catch (e) {} }
+
+  // ---- red progress line at the top ----
+  var bar = null;
+  if (!reduce) {
+    bar = document.createElement("div");
+    bar.id = "page-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+  }
+  function setBar(width, ms, opacity) {
+    if (!bar) return;
+    bar.style.transition = ms ? "width " + ms + "ms ease-out, opacity .3s ease" : "none";
+    bar.style.width = width;
+    bar.style.opacity = opacity;
+  }
+
+  // When a page opens: continue from 80% if we came from another page, then finish and fade out
+  if (bar) {
+    var continued = read(NAV_FLAG) === "1";
+    drop(NAV_FLAG);
+    setBar(continued ? "80%" : "0%", 0, 1);
+    void bar.offsetWidth;
+    setBar("100%", continued ? 350 : 600, 1);
+    setTimeout(function () {
+      bar.style.transition = "opacity .3s ease";
+      bar.style.opacity = 0;
+    }, continued ? 420 : 680);
+    setTimeout(function () { setBar("0%", 0, 0); }, 1100);
+  }
+
+  // ---- leaving a page: fade out, push the line forward, then go ----
+  window.goTo = function (href) {
+    if (leaving) return;
+    if (reduce) { window.location.href = href; return; }
+    leaving = true;
+    document.body.classList.add("leaving");
+    setBar("0%", 0, 1);
+    void bar.offsetWidth;
+    setBar("80%", 350, 1);
+    store(NAV_FLAG, "1");
+    setTimeout(function () { window.location.href = href; }, 380);
+  };
+
+  // Links to other pages of the site use the transition
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(a.href, window.location.href); } catch (err) { return; }
+    if (url.protocol !== window.location.protocol || url.host !== window.location.host) return; // mailto:, tel:, other sites
+    if (url.pathname === window.location.pathname && url.search === window.location.search) return; // same page or #link
+    e.preventDefault();
+    window.goTo(url.href);
+  });
+
+  // Back / forward button: undo the fade-out if the old page comes back from the browser cache
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    leaving = false;
+    document.body.classList.remove("leaving");
+    setBar("0%", 0, 0);
+    drop(NAV_FLAG);
+  });
+
+  // ---- red line that slides between the nav links from page to page ----
+  var links = document.getElementById("links");
+  if (links) {
+    var current = null;
+    links.querySelectorAll("a:not(.btn)").forEach(function (a) {
+      if (a.pathname === window.location.pathname) {
+        current = a;
+        a.setAttribute("aria-current", "page");
+      }
+    });
+
+    if (!reduce) {
+      var line = document.createElement("span");
+      line.className = "nav-line";
+      line.setAttribute("aria-hidden", "true");
+      links.appendChild(line);
+
+      var place = function (r, ms, opacity) {
+        line.style.transition = ms ? "left " + ms + "ms cubic-bezier(.4,0,.2,1), width " + ms + "ms cubic-bezier(.4,0,.2,1), opacity .3s ease" : "none";
+        line.style.left = r.left + "px";
+        line.style.width = r.width + "px";
+        line.style.opacity = opacity;
+      };
+      var rectOf = function (a) { return { left: a.offsetLeft, width: a.offsetWidth }; };
+
+      var prev = null;
+      try { prev = JSON.parse(read(LINE_KEY)); } catch (err) {}
+      var cur = current ? rectOf(current) : null;
+
+      if (cur) {
+        // start where the line was on the previous page (or grow from the middle), then slide
+        place(prev || { left: cur.left + cur.width / 2, width: 0 }, 0, prev ? 1 : 0);
+        void line.offsetWidth;
+        place(cur, 450, 1);
+      } else if (prev) {
+        // this page has no nav link (home): the line shrinks away
+        place(prev, 0, 1);
+        void line.offsetWidth;
+        place({ left: prev.left + prev.width / 2, width: 0 }, 350, 0);
+      }
+      store(LINE_KEY, JSON.stringify(cur));
+
+      window.addEventListener("resize", function () {
+        if (current) place(rectOf(current), 0, 1);
+      });
+    }
+  }
+
+  // ---- scroll animations: sections rise in as they come into view ----
+  var REVEAL = [
+    ".why h2", ".why .sub", ".why .card",
+    ".how-label", ".how h2", ".how .step",
+    ".campaigns h2", ".campaigns .sub", ".camp-filters", ".camp-card",
+    ".cta",
+    ".fb-intro h1", ".fb-intro p", ".fb-search", ".cg",
+    ".dn-intro h1", ".dn-intro p", ".dn-steps",
+    ".gate-card"
+  ].join(",");
+
+  function setupReveal() {
+    if (reduce || !("IntersectionObserver" in window)) return;
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var t = en.target;
+        io.unobserve(t);
+        t.classList.add("fx-in");
+        // after the animation, hand the element back to its normal styles (keeps hover effects working)
+        t.addEventListener("animationend", function done(ev) {
+          if (ev.target !== t) return;
+          t.classList.remove("fx", "fx-in");
+          t.style.removeProperty("--fx-delay");
+          t.removeEventListener("animationend", done);
+        });
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    document.querySelectorAll(REVEAL).forEach(function (el) {
+      var n = 0;
+      for (var s = el.previousElementSibling; s; s = s.previousElementSibling) {
+        if (s.matches(REVEAL)) n++;
+      }
+      el.style.setProperty("--fx-delay", Math.min(n, 5) * 0.1 + "s");
+      el.classList.add("fx");
+      io.observe(el);
+    });
+  }
+
+  // wait until every script has built its content (campaign cards, etc.)
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupReveal);
+  else setupReveal();
+})();

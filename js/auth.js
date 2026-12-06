@@ -76,10 +76,10 @@ document.querySelectorAll(".auth-card form").forEach(function (form) {
 
       if (account) {
         try {
-          localStorage.removeItem("alaydugo_elig");
+          localStorage.removeItem("alaydugo_elig"); localStorage.removeItem("alaydugo_search");
           localStorage.setItem("alaydugo_user", JSON.stringify({ role: account.role, name: account.name, email: account.email }));
         } catch (err) {}
-        window.location.href = "donate.html";
+        (window.goTo || function (u) { window.location.href = u; })("donate.html");
       } else {
         document.getElementById("login-error").hidden = false;
       }
