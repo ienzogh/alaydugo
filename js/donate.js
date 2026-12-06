@@ -4,279 +4,634 @@
 // ===== Eligibility checker (step 1) =====
 // Preliminary donor screening for step 1 of the Donate Now page.
 // A guide only: qualified blood donation staff make the final decision.
-// Answers never block booking.
+// Everything is inside (function () { ... })() so these names never clash with js/script.js.
 (function () {
-  var RULES = { minAge: 16, adultAge: 18, maxAge: 65, minKg: 50, minLb: 110, minSleep: 5, donationMonths: 3, tattooMonths: 12 };
 
-  function $(id) { return document.getElementById(id); }
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text !== undefined) n.textContent = text;
-    return n;
-  }
+  /* =====================================================
+     1. SETTINGS - the rules live here so they are easy to change
+     ===================================================== */
+  var MIN_AGE = 16;
+  var ADULT_AGE = 18;
+  var MAX_AGE = 65;
+  var MIN_WEIGHT_KG = 50;
+  var MIN_WEIGHT_LB = 110;
+  var MIN_SLEEP_HOURS = 5;
 
-  // ---- dates ----
-  function today() {
-    var d = new Date();
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  }
-  function parseDate(s) {
-    var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
-    if (!p) return null;
-    var d = new Date(+p[1], p[2] - 1, +p[3]);
-    return d.getFullYear() >= 1900 && d <= today() ? d : null;
-  }
-  // Same day some months later; 30 Nov + 3 months becomes the last day of February
-  function addMonths(d, n) {
-    var last = new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate();
-    return new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), last));
-  }
-  function longDate(d) {
-    return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-  }
+  // false = the "Find Donation Centers" button stays off while any answer doesn't meet the guide.
+  // true  = people can still continue, and staff review those answers (the old behaviour of this page).
+  var ALLOW_CONTINUE_WITH_PROBLEMS = false;
 
-  // ---- results: "met", "review" or "none" (not answered yet) ----
-  function met(text) { return { status: "met", text: text }; }
-  function defer(text) { return { status: "review", text: text }; }
-  function none(text) { return { status: "none", text: text || "" }; }
+  // The six cards, in the order they appear on the page.
+  var CARD_NAMES = ["age", "weight", "rest", "donation", "health", "tattoo"];
+  var CARD_LABELS = {
+    age: "Age",
+    weight: "Weight",
+    rest: "Rest & Hydration",
+    donation: "Last Donation",
+    health: "General Health",
+    tattoo: "Tattoos & Piercings"
+  };
 
-  function number(v) { return v === undefined || String(v).trim() === "" ? null : Number(v); }
+  // Each card is always in ONE of these states:
+  //   "incomplete" = not answered yet
+  //   "ok"         = answered and meets the guide
+  //   "unsure"     = answered "not sure": staff will review (does NOT block)
+  //   "problem"    = answered, but does not meet the guide
+  //   "error"      = the typed value is not valid (for example age 500)
+  var BADGES = {
+    incomplete: { mark: "○", text: "Not answered" },
+    ok:         { mark: "✓", text: "Ready" },
+    unsure:     { mark: "!", text: "Staff Review" },
+    problem:    { mark: "✕", text: "Doesn't meet guide" },
+    error:      { mark: "✕", text: "Check answer" }
+  };
 
-  function waitFor(a, months, what) {
-    var d = parseDate(a.date);
-    if (!d) return none(a.date ? "Enter a valid date that is not in the future." : "");
-    var next = addMonths(d, months);
-    if (next > today()) {
-      return defer("The guide is to wait " + months + " months after your last " + what + ", which would be " + longDate(next) + ".");
-    }
-    return null;
-  }
+  // Remembers the current state of each card, for example statuses.age = "ok"
+  var statuses = {};
 
-  // One entry per card, in the same order as the cards
-  var CARDS = [
-    {
-      title: "Age",
-      fields: [
-        { key: "age", type: "number", label: "How old are you?", min: 1, max: 120 },
-        { key: "consent", type: "radio", label: "Do you have written consent from a parent or guardian?", options: [["yes", "Yes"], ["no", "Not yet"]],
-          show: function (a) { var n = number(a.age); return n >= RULES.minAge && n < RULES.adultAge; } }
-      ],
-      check: function (a) {
-        var n = number(a.age);
-        if (n === null) return none();
-        if (!Number.isInteger(n) || n < 1 || n > 120) return none("Enter your age in whole years.");
-        if (n < RULES.minAge) return defer("Your age is below the 16–65 guide.");
-        if (n > RULES.maxAge) return defer("Your age is above the 16–65 guide.");
-        if (n < RULES.adultAge) {
-          if (a.consent === "yes") return met("Age guide met. Parental consent is required, so please bring it with you.");
-          if (a.consent === "no") return defer("Parental consent is required for ages 16–17.");
-          return none("Parental consent is required for donors aged 16–17.");
-        }
-        return met("Age guide met.");
-      }
-    },
-    {
-      title: "Weight",
-      fields: [
-        { key: "weight", type: "number", label: "How much do you weigh?", min: 1, step: "0.1" },
-        { key: "unit", type: "radio", label: "Unit", options: [["kg", "Kilograms (kg)"], ["lb", "Pounds (lbs)"]], value: "kg" }
-      ],
-      check: function (a) {
-        var n = number(a.weight), lb = a.unit === "lb";
-        if (n === null) return none();
-        if (!(n >= (lb ? 44 : 20) && n <= (lb ? 660 : 300))) return none("Check your weight and unit.");
-        if (n < (lb ? RULES.minLb : RULES.minKg)) return defer("Your weight is below the 50 kg (110 lbs) guide.");
-        return met("Weight guide met.");
-      }
-    },
-    {
-      title: "Rest & Hydration",
-      fields: [
-        { key: "sleep", type: "number", label: "How many hours did you sleep last night?", min: 0, max: 24, step: "0.5" },
-        { key: "alcohol", type: "radio", label: "Have you had any alcohol in the past 24 hours?", options: [["no", "No"], ["yes", "Yes"]] }
-      ],
-      check: function (a) {
-        var n = number(a.sleep), problems = [];
-        if (n !== null && !(n >= 0 && n <= 24)) return none("Enter sleep hours from 0 to 24.");
-        if (n !== null && n < RULES.minSleep) problems.push("Try to get at least 5 hours of sleep before donating.");
-        if (a.alcohol === "yes") problems.push("Avoid alcohol for 24 hours before donating.");
-        if (problems.length) return defer(problems.join(" "));
-        if (n === null || !a.alcohol) return none();
-        return met("Rest guide met. Remember to drink water.");
-      }
-    },
-    {
-      title: "Last Donation",
-      fields: [
-        { key: "history", type: "radio", label: "Have you donated blood before?", options: [["first", "No, this is my first time"], ["before", "Yes"], ["unsure", "Yes, but I don't remember when"]] },
-        { key: "date", type: "date", label: "Date of your last donation", show: function (a) { return a.history === "before"; } }
-      ],
-      check: function (a) {
-        if (a.history === "first") return met("Welcome, first-time donor!");
-        if (a.history === "unsure") { var u = defer("Staff will confirm when you last donated."); u.soft = true; return u; }
-        if (a.history !== "before") return none();
-        return waitFor(a, RULES.donationMonths, "donation") || met("3 months or more since your last donation.");
-      }
-    },
-    {
-      title: "General Health",
-      fields: [
-        { key: "symptoms", type: "checks", label: "Do you have any of these now?", options: [["fever", "Fever"], ["cough", "Cough"], ["cold", "Cold"], ["none", "None of these"], ["unsure", "I'm not sure, or I have another health concern"]] }
-      ],
-      check: function (a) {
-        var s = a.symptoms || [];
-        var sick = s.filter(function (v) { return v !== "none" && v !== "unsure"; });
-        var advice = "";
-        if (sick.length) {
-          var names = sick.map(function (v) { return v === "cough" ? "a cough" : v === "cold" ? "a cold" : "a fever"; });
-          advice = "You reported " + names.join(" and ") + ". You may need to postpone until you feel well.";
-        }
-        if (s.indexOf("unsure") !== -1) {
-          // Unsure is fine to continue with (staff review it); a reported symptom is not
-          var r = defer((advice ? advice + " " : "") + "Please discuss your health with donation staff.");
-          r.soft = !sick.length;
-          return r;
-        }
-        if (advice) return defer(advice);
-        return s.indexOf("none") !== -1 ? met("No fever, cough, or cold reported.") : none();
-      }
-    },
-    {
-      title: "Tattoos & Piercings",
-      fields: [
-        { key: "tattoo", type: "radio", label: "Have you ever had a tattoo or piercing?", options: [["never", "No"], ["yes", "Yes"], ["unsure", "I had one, but I don't remember when"]] },
-        { key: "date", type: "date", label: "Date of your most recent tattoo or piercing", show: function (a) { return a.tattoo === "yes"; } }
-      ],
-      check: function (a) {
-        if (a.tattoo === "never") return met("No recent tattoo or piercing.");
-        if (a.tattoo === "unsure") { var t = defer("Staff will review the date of your tattoo or piercing."); t.soft = true; return t; }
-        if (a.tattoo !== "yes") return none();
-        return waitFor(a, RULES.tattooMonths, "tattoo or piercing") || met("At least 12 months have passed since your last tattoo or piercing.");
+  // Remembers which weight unit was selected last (used when converting)
+  var lastUnit = "kg";
+
+
+  /* =====================================================
+     2. FINDING THINGS ON THE PAGE
+     ===================================================== */
+  var form = document.getElementById("eligibility-form");
+  var ageInput = document.getElementById("age");
+  var weightInput = document.getElementById("weight");
+  var sleepInput = document.getElementById("sleep");
+  var findButton = document.getElementById("find-btn");
+
+
+  /* =====================================================
+     3. SMALL HELPERS
+     ===================================================== */
+
+  // Returns the value of the chosen radio button in a group, or "" if none is chosen.
+  function getRadioValue(groupName) {
+    var radios = document.getElementsByName(groupName);
+    for (var i = 0; i < radios.length; i++) {
+      if (radios[i].checked) {
+        return radios[i].value;
       }
     }
-  ];
-
-  // Answers are kept in this browser while logged in, and wiped on log out
-  var STORE = "alaydugo_elig";
-  function loadAnswers() {
-    try {
-      var s = JSON.parse(localStorage.getItem(STORE));
-      if (Array.isArray(s) && s.length === CARDS.length) return s;
-    } catch (e) {}
-    return null;
-  }
-  function saveAnswers() {
-    try {
-      if (getUser()) localStorage.setItem(STORE, JSON.stringify(answers));
-    } catch (e) {}
-  }
-  var answers = (getUser() && loadAnswers()) || CARDS.map(function () { return {}; });
-  var cards = document.querySelectorAll(".dn-item");
-
-  // ---- result box under the cards ----
-  function render() {
-    var count = { met: 0, review: 0, none: 0 };
-    var soft = 0; // "not sure" answers: staff review them, so they do not block
-    var notes = [];
-    CARDS.forEach(function (c, i) {
-      var a = answers[i], r = c.check(a), card = cards[i];
-      count[r.status]++;
-      if (r.soft) soft++;
-      c.fields.forEach(function (f) {
-        $("q" + i + "-" + f.key).hidden = !!f.show && !f.show(a);
-      });
-      card.querySelector(".dn-mark").checked = r.status === "met";
-      card.classList.toggle("met", r.status === "met");
-      card.classList.toggle("review", r.status === "review");
-      var note = $("note-" + i);
-      if (note.textContent !== r.text) note.textContent = r.text;
-      if (r.status === "review") notes.push(c.title + ": " + r.text);
-    });
-
-    // Every requirement must be met before continuing
-    var complete = count.met + soft === CARDS.length;
-    window.eligComplete = complete;
-    $("to-centers").disabled = !complete;
-    saveAnswers();
-    document.dispatchEvent(new CustomEvent("eligchange"));
+    return "";
   }
 
-  // ---- questions inside each card ----
-  function field(f, i) {
-    var a = answers[i];
-    var many = f.type === "radio" || f.type === "checks";
-    var wrap = el(many ? "fieldset" : "div", "dn-q");
-    wrap.id = "q" + i + "-" + f.key;
+  // Changes an element's text only when it is different.
+  // (Screen readers re-read live text whenever it is rewritten, even if it is the same.)
+  function setText(element, text) {
+    if (element.textContent !== text) {
+      element.textContent = text;
+    }
+  }
 
-    if (!many) {
-      var label = el("label", "dn-q-label", f.label);
-      label.htmlFor = "in" + i + "-" + f.key;
-      var input = el("input");
-      input.id = label.htmlFor;
-      input.type = f.type;
-      if (f.type === "number") {
-        input.min = f.min;
-        if (f.max !== undefined) input.max = f.max;
-        input.step = f.step || "1";
-        input.inputMode = "decimal";
+  // Updates one card: its colour class, its badge, and the message under it.
+  function setCardState(cardName, status, message) {
+    var card = document.getElementById("card-" + cardName);
+    var badge = document.getElementById("badge-" + cardName);
+    var messageBox = document.getElementById("msg-" + cardName);
+
+    // Remove every old state class, then add the new one
+    card.classList.remove("dn-state-incomplete", "dn-state-ok", "dn-state-unsure", "dn-state-problem", "dn-state-error");
+    card.classList.add("dn-state-" + status);
+
+    // The badge only changes when the state changes. It always has a symbol AND words.
+    if (statuses[cardName] !== status) {
+      badge.innerHTML = '<span class="dn-badge-mark" aria-hidden="true">' + BADGES[status].mark + "</span> " + BADGES[status].text;
+    }
+
+    setText(messageBox, message);
+
+    // Remember it so the banner and the result can use it later
+    statuses[cardName] = status;
+  }
+
+  // Marks an input as invalid for screen readers (and for the red border), or clears the mark.
+  function setInvalid(inputBox, isInvalid) {
+    if (isInvalid) {
+      inputBox.setAttribute("aria-invalid", "true");
+    } else {
+      inputBox.removeAttribute("aria-invalid");
+    }
+  }
+
+  // Highlights the option cards and health chips the person has picked.
+  // (The highlight colour comes from the card's state, so it turns green, amber or red.)
+  function markSelectedOptions() {
+    var choices = document.querySelectorAll(".dn-option, .dn-chip-opt");
+    for (var i = 0; i < choices.length; i++) {
+      var input = choices[i].querySelector("input");
+      if (input.checked) {
+        choices[i].classList.add("is-selected");
       } else {
-        var now = today();
-        input.max = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+        choices[i].classList.remove("is-selected");
       }
-      if (a[f.key] !== undefined) input.value = a[f.key];
-      input.addEventListener("input", function () {
-        a[f.key] = input.value;
-        render();
-      });
-      wrap.appendChild(label);
-      wrap.appendChild(input);
-      return wrap;
     }
-
-    wrap.appendChild(el("legend", "dn-q-label", f.label));
-    if (f.value && a[f.key] === undefined) a[f.key] = f.value;
-    f.options.forEach(function (o) {
-      var row = el("label", "dn-option");
-      var input = el("input");
-      input.type = f.type === "radio" ? "radio" : "checkbox";
-      input.name = "q" + i + "-" + f.key;
-      input.value = o[0];
-      input.checked = f.type === "checks" ? (a[f.key] || []).indexOf(o[0]) !== -1 : a[f.key] === o[0];
-      input.addEventListener("change", function () {
-        if (f.type === "radio") {
-          a[f.key] = o[0];
-        } else {
-          // "None of these" cannot be combined with other answers
-          wrap.querySelectorAll("input").forEach(function (other) {
-            if (input.checked && other !== input && (o[0] === "none" || other.value === "none")) other.checked = false;
-          });
-          a[f.key] = Array.prototype.filter.call(wrap.querySelectorAll("input"), function (x) { return x.checked; })
-            .map(function (x) { return x.value; });
-        }
-        render();
-      });
-      row.appendChild(input);
-      row.appendChild(document.createTextNode(o[1]));
-      wrap.appendChild(row);
-    });
-    return wrap;
   }
 
-  CARDS.forEach(function (c, i) {
-    var box = cards[i].querySelector(".dn-answers");
-    c.fields.forEach(function (f) { box.appendChild(field(f, i)); });
-    var note = el("p", "dn-feedback");
-    note.id = "note-" + i;
-    note.setAttribute("aria-live", "polite");
-    box.appendChild(note);
-  });
-  render();
 
-  // Coming back with the Back button after logging out: show the login gate again
-  window.addEventListener("pageshow", function (e) {
-    if (e.persisted && !getUser()) window.location.reload();
+  /* =====================================================
+     4. THE SIX CHECK FUNCTIONS - one per card
+     Each one reads the answers, decides the state, and calls setCardState().
+     ===================================================== */
+
+  // ---------- AGE ----------
+  function checkAge() {
+    var text = ageInput.value.trim();
+    var consentBox = document.getElementById("consent-group");
+    var age = Number(text);
+
+    // Nothing typed yet
+    if (text === "") {
+      consentBox.hidden = true;
+      setInvalid(ageInput, false);
+      setCardState("age", "incomplete", "Enter your age in whole years.");
+      return;
+    }
+
+    // Typed something that is not a sensible whole number
+    if (isNaN(age) || age % 1 !== 0 || age < 1 || age > 120) {
+      consentBox.hidden = true;
+      setInvalid(ageInput, true);
+      setCardState("age", "error", "Error: enter your age as a whole number from 1 to 120.");
+      return;
+    }
+
+    setInvalid(ageInput, false);
+
+    if (age < MIN_AGE) {
+      consentBox.hidden = true;
+      setCardState("age", "problem", "You need to be at least 16 to donate. You can come back when you're 16.");
+      return;
+    }
+
+    if (age > MAX_AGE) {
+      consentBox.hidden = true;
+      setCardState("age", "problem", "This guide covers ages 16–65. Please ask donation staff if you are older.");
+      return;
+    }
+
+    // Ages 16 and 17 need a parent's consent, so show that extra question
+    if (age < ADULT_AGE) {
+      consentBox.hidden = false;
+      var consent = getRadioValue("consent");
+
+      if (consent === "") {
+        setCardState("age", "incomplete", "Donors aged 16–17 need parental consent. Please answer the question above.");
+      } else if (consent === "yes") {
+        setCardState("age", "ok", "Age requirement met. Bring your written parental consent.");
+      } else {
+        setCardState("age", "problem", "Parental consent is required for ages 16–17.");
+      }
+      return;
+    }
+
+    // 18 to 65: all good
+    consentBox.hidden = true;
+    setCardState("age", "ok", "Standard donor age requirement met.");
+  }
+
+  // The - and + buttons next to the age box. amount is -1 or +1.
+  function changeAge(amount) {
+    var age = Number(ageInput.value);
+
+    if (ageInput.value.trim() === "" || isNaN(age)) {
+      age = ADULT_AGE;                 // empty box: start at 18
+    } else {
+      age = Math.round(age) + amount;
+    }
+
+    if (age < 1) {
+      age = 1;
+    }
+    if (age > 120) {
+      age = 120;
+    }
+
+    ageInput.value = age;
+    checkEverything();                 // typing fires this automatically, but setting .value does not
+  }
+
+  // ---------- WEIGHT ----------
+  function checkWeight() {
+    var unit = getRadioValue("unit");
+    var text = weightInput.value.trim();
+    var weight = Number(text);
+    var minimum;
+    var unitName;
+    var ruleText;
+    var lowestSensible;
+    var highestSensible;
+
+    // Pick the numbers that match the chosen unit
+    if (unit === "lb") {
+      minimum = MIN_WEIGHT_LB;
+      unitName = "lbs";
+      ruleText = "At least 110 lbs (50 kg)";
+      lowestSensible = 44;
+      highestSensible = 660;
+    } else {
+      minimum = MIN_WEIGHT_KG;
+      unitName = "kg";
+      ruleText = "At least 50 kg (110 lbs)";
+      lowestSensible = 20;
+      highestSensible = 300;
+    }
+
+    // The small rule text under the title changes with the unit
+    setText(document.getElementById("weight-threshold"), ruleText);
+
+    if (text === "") {
+      setInvalid(weightInput, false);
+      setCardState("weight", "incomplete", "Enter your weight.");
+      return;
+    }
+
+    if (isNaN(weight) || weight < lowestSensible || weight > highestSensible) {
+      setInvalid(weightInput, true);
+      setCardState("weight", "error", "Error: check your weight and unit (" + unitName + ").");
+      return;
+    }
+
+    setInvalid(weightInput, false);
+
+    if (weight < minimum) {
+      setCardState("weight", "problem", "Below the minimum of " + minimum + " " + unitName + ".");
+    } else {
+      setCardState("weight", "ok", "Minimum weight requirement met (≥ " + minimum + " " + unitName + ").");
+    }
+  }
+
+  // When the person flips kg <-> lbs, convert the number so it stays correct.
+  function handleUnitChange() {
+    var unit = getRadioValue("unit");
+    var text = weightInput.value.trim();
+
+    if (text !== "" && !isNaN(Number(text)) && unit !== lastUnit) {
+      var weight = Number(text);
+      if (unit === "lb") {
+        weight = weight * 2.20462;   // kg -> lbs
+      } else {
+        weight = weight / 2.20462;   // lbs -> kg
+      }
+      weightInput.value = Math.round(weight * 10) / 10;   // keep 1 decimal
+    }
+
+    lastUnit = unit;
+  }
+
+  // ---------- REST & HYDRATION ----------
+  function checkRest() {
+    var sleepText = sleepInput.value.trim();
+    var sleep = Number(sleepText);
+    var alcohol = getRadioValue("alcohol");
+    var problems = "";
+
+    // Sleep typed but not sensible
+    if (sleepText !== "" && (isNaN(sleep) || sleep < 0 || sleep > 24)) {
+      setInvalid(sleepInput, true);
+      setCardState("rest", "error", "Error: enter sleep hours from 0 to 24.");
+      return;
+    }
+    setInvalid(sleepInput, false);
+
+    // Collect everything that does not meet the guide
+    if (sleepText !== "" && sleep < MIN_SLEEP_HOURS) {
+      problems = problems + "Try to sleep at least 5 hours before donating. ";
+    }
+    if (alcohol === "yes") {
+      problems = problems + "Avoid alcohol for 24 hours before donating.";
+    }
+
+    if (problems !== "") {
+      setCardState("rest", "problem", problems);
+    } else if (sleepText === "" || alcohol === "") {
+      setCardState("rest", "incomplete", "Answer both questions.");
+    } else {
+      setCardState("rest", "ok", "Rest guide met. Remember to drink plenty of water.");
+    }
+  }
+
+  // ---------- LAST DONATION ----------
+  function checkDonation() {
+    var answer = getRadioValue("donation");
+
+    if (answer === "") {
+      setCardState("donation", "incomplete", "Choose one answer.");
+    } else if (answer === "first") {
+      setCardState("donation", "ok", "Welcome, first-time donor!");
+    } else if (answer === "over3") {
+      setCardState("donation", "ok", "Donation interval requirement met.");
+    } else if (answer === "under3") {
+      setCardState("donation", "problem", "Please wait until 3 months have passed since your last donation.");
+    } else {
+      setCardState("donation", "unsure", "Staff will confirm when you last donated.");
+    }
+  }
+
+  // ---------- GENERAL HEALTH ----------
+  function checkHealth() {
+    var fever = document.getElementById("h-fever").checked;
+    var cough = document.getElementById("h-cough").checked;
+    var cold = document.getElementById("h-cold").checked;
+    var none = document.getElementById("h-none").checked;
+    var unsure = document.getElementById("h-unsure").checked;
+
+    // The optional text box only appears for "not sure / other concern"
+    document.getElementById("health-note-group").hidden = !unsure;
+
+    if (fever || cough || cold) {
+      setCardState("health", "problem", "You may need to wait until you feel well before donating.");
+    } else if (unsure) {
+      setCardState("health", "unsure", "Please talk to donation staff about your health concern.");
+    } else if (none) {
+      setCardState("health", "ok", "No fever, cough, or cold reported.");
+    } else {
+      setCardState("health", "incomplete", "Pick everything that applies, or \"None of these\".");
+    }
+  }
+
+  // Keeps the checkboxes from contradicting each other.
+  // Called whenever one of the health checkboxes is clicked.
+  function handleHealthChange(clickedBox) {
+    var fever = document.getElementById("h-fever");
+    var cough = document.getElementById("h-cough");
+    var cold = document.getElementById("h-cold");
+    var none = document.getElementById("h-none");
+    var unsure = document.getElementById("h-unsure");
+
+    if (!clickedBox.checked) {
+      return;   // un-ticking never causes a conflict
+    }
+
+    if (clickedBox === none) {
+      // "None of these" clears every other box
+      fever.checked = false;
+      cough.checked = false;
+      cold.checked = false;
+      unsure.checked = false;
+    } else {
+      // Any other box clears "None of these"
+      none.checked = false;
+    }
+  }
+
+  // ---------- TATTOOS & PIERCINGS ----------
+  function checkTattoo() {
+    var answer = getRadioValue("tattoo");
+
+    if (answer === "") {
+      setCardState("tattoo", "incomplete", "Choose one answer.");
+    } else if (answer === "none") {
+      setCardState("tattoo", "ok", "No recent tattoo or piercing.");
+    } else if (answer === "over12") {
+      setCardState("tattoo", "ok", "At least 12 months have passed since your last tattoo or piercing.");
+    } else if (answer === "within12") {
+      setCardState("tattoo", "problem", "Please wait 12 months after a tattoo or piercing.");
+    } else {
+      setCardState("tattoo", "unsure", "Staff will review when you had it done.");
+    }
+  }
+
+
+  /* =====================================================
+     5. SUMMARY: banner, bottom bar, and the button
+     ===================================================== */
+
+  // Sorts the six cards into lists by state and returns the lists of names.
+  function collectSummary() {
+    var summary = { incomplete: [], problem: [], unsure: [], ok: [] };
+
+    for (var i = 0; i < CARD_NAMES.length; i++) {
+      var name = CARD_NAMES[i];
+      var status = statuses[name];
+
+      if (status === "error") {
+        status = "problem";   // an invalid entry counts as something to fix
+      }
+      summary[status].push(CARD_LABELS[name]);
+    }
+    return summary;
+  }
+
+  // "1 item" or "3 items"
+  function countWord(number) {
+    if (number === 1) {
+      return "1 item";
+    }
+    return number + " items";
+  }
+
+  // Rewrites the summary card, the bottom bar and the button every time an answer changes.
+  function updateIncompleteCount() {
+    var summary = collectSummary();
+    var banner = document.getElementById("banner");
+    var total = CARD_NAMES.length;
+    var answered = total - summary.incomplete.length;
+    var titleText;
+    var bodyText;
+    var pillText;
+    var barTitle;
+    var barText;
+
+    banner.classList.remove("dn-banner-incomplete", "dn-banner-problem", "dn-banner-ok", "has-review");
+
+    if (summary.incomplete.length > 0) {
+      // Some questions are still unanswered: say exactly which ones
+      banner.classList.add("dn-banner-incomplete");
+      setText(document.getElementById("banner-icon"), "!");
+      if (summary.incomplete.length === 1) {
+        titleText = "1 question still needs an answer";
+      } else {
+        titleText = summary.incomplete.length + " questions still need an answer";
+      }
+      bodyText = summary.incomplete.join(", ");
+      pillText = answered + " of " + total + " done";
+      barTitle = "Screening in progress";
+      barText = "Answer the remaining questions to continue.";
+    } else if (summary.problem.length > 0) {
+      // Everything answered, but some answers do not meet the guide
+      banner.classList.add("dn-banner-problem");
+      setText(document.getElementById("banner-icon"), "✕");
+      titleText = "Some answers don't meet the guide yet";
+      bodyText = "Please review: " + summary.problem.join(", ");
+      pillText = countWord(summary.problem.length) + " to review";
+      barTitle = "Check your answers";
+      barText = "Some answers don't meet the guide yet.";
+      if (ALLOW_CONTINUE_WITH_PROBLEMS) {
+        barText = "You can still continue. Staff will review them.";
+      }
+    } else {
+      // All answered and nothing blocks the donor
+      banner.classList.add("dn-banner-ok");
+      setText(document.getElementById("banner-icon"), "✓");
+      titleText = "All " + total + " screening items answered";
+      if (summary.unsure.length > 0) {
+        banner.classList.add("has-review");
+        bodyText = "Medical staff will confirm " + summary.unsure.join(", ") + " during screening.";
+        pillText = countWord(summary.unsure.length) + " for nurse review";
+      } else {
+        bodyText = "You meet the preliminary guide. Final clearance happens at medical screening.";
+        pillText = "Ready to go";
+      }
+      barTitle = "Screening Complete";
+      barText = "Final medical clearance is confirmed on-site by donation staff.";
+    }
+
+    setText(document.getElementById("banner-title"), titleText);
+    setText(document.getElementById("banner-text"), bodyText);
+    setText(document.getElementById("banner-pill"), pillText);
+    setText(document.getElementById("sticky-count"), answered + "/" + total);
+    setText(document.getElementById("sticky-title"), barTitle);
+    setText(document.getElementById("sticky-sub"), barText);
+
+    // The button turns on when nothing is missing (and, unless allowed, nothing fails the guide)
+    var canContinue = summary.incomplete.length === 0;
+    if (summary.problem.length > 0 && !ALLOW_CONTINUE_WITH_PROBLEMS) {
+      canContinue = false;
+    }
+    findButton.disabled = !canContinue;
+  }
+
+  // Runs all six checks, then refreshes the highlights and the summary.
+  function checkEverything() {
+    checkAge();
+    checkWeight();
+    checkRest();
+    checkDonation();
+    checkHealth();
+    checkTattoo();
+    markSelectedOptions();
+    updateIncompleteCount();
+  }
+
+
+  /* =====================================================
+     6. RESULT PANEL (shown when the button is clicked)
+     The "Continue to Find a Center" button inside it is wired up in the second part of this file.
+     ===================================================== */
+  function addListItems(list, names) {
+    for (var i = 0; i < names.length; i++) {
+      var li = document.createElement("li");
+      li.textContent = names[i];
+      list.appendChild(li);
+    }
+  }
+
+  function showResult() {
+    var summary = collectSummary();
+    var panel = document.getElementById("result");
+    var title = document.getElementById("result-title");
+    var text = document.getElementById("result-text");
+    var list = document.getElementById("result-list");
+    var next = document.getElementById("result-next");
+    var continueButton = document.getElementById("to-centers");
+
+    list.innerHTML = "";
+    panel.classList.remove("dn-final-ok", "dn-final-review", "dn-final-no");
+    continueButton.hidden = false;
+
+    if (summary.incomplete.length > 0) {
+      // Safety net: the button should be off, but check again anyway
+      panel.classList.add("dn-final-no");
+      title.textContent = "Not quite yet";
+      text.textContent = "Please answer these first:";
+      addListItems(list, summary.incomplete);
+      next.textContent = "";
+      continueButton.hidden = true;
+    } else if (summary.problem.length > 0) {
+      // Only reachable when ALLOW_CONTINUE_WITH_PROBLEMS is true
+      panel.classList.add("dn-final-review");
+      title.textContent = "Needs further review";
+      text.textContent = "These answers don't meet the preliminary guide. You can still continue, and donation staff will review them:";
+      addListItems(list, summary.problem.concat(summary.unsure));
+      next.textContent = "Next: find a donation center near you.";
+    } else if (summary.unsure.length > 0) {
+      panel.classList.add("dn-final-review");
+      title.textContent = "Possibly eligible: staff will confirm";
+      text.textContent = "You can go ahead. Donation staff will double-check:";
+      addListItems(list, summary.unsure);
+      next.textContent = "Next: find a donation center near you.";
+    } else {
+      panel.classList.add("dn-final-ok");
+      title.textContent = "You meet the preliminary requirements";
+      text.textContent = "Thank you for being willing to save a life. Final eligibility is decided at medical screening.";
+      next.textContent = "Next: find a donation center near you.";
+    }
+
+    panel.hidden = false;
+    panel.focus();   // moves keyboard and screen reader users to the result
+    panel.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+
+  /* =====================================================
+     7. SCROLL PROGRESS LINE
+     ===================================================== */
+  function updateScrollBar() {
+    var scrolled = document.documentElement.scrollTop;
+    var total = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    var percent = 0;
+
+    if (total > 0) {
+      percent = (scrolled / total) * 100;
+    }
+    document.getElementById("scroll-fill").style.width = percent + "%";
+  }
+
+
+  /* =====================================================
+     8. WIRING IT ALL TOGETHER (events)
+     ===================================================== */
+
+  // Health checkboxes: fix conflicts first (this runs before the form-wide listener below)
+  var healthBoxes = document.getElementsByName("health");
+  for (var h = 0; h < healthBoxes.length; h++) {
+    healthBoxes[h].addEventListener("change", function () {
+      handleHealthChange(this);
+    });
+  }
+
+  // Unit toggle: convert the number first
+  var unitRadios = document.getElementsByName("unit");
+  for (var u = 0; u < unitRadios.length; u++) {
+    unitRadios[u].addEventListener("change", handleUnitChange);
+  }
+
+  // The - and + buttons beside the age box
+  document.getElementById("age-minus").addEventListener("click", function () {
+    changeAge(-1);
   });
+  document.getElementById("age-plus").addEventListener("click", function () {
+    changeAge(1);
+  });
+
+  // Any typing or clicking inside the form re-runs every check.
+  // (Events "bubble" up from the input to the form, so one listener covers all inputs.)
+  form.addEventListener("input", checkEverything);
+  form.addEventListener("change", checkEverything);
+
+  // Button click or Enter key
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();   // stop the browser from reloading the page
+    if (!findButton.disabled) {
+      showResult();
+    }
+  });
+
+  // "Edit my answers" hides the result and scrolls back up
+  document.getElementById("edit-answers").addEventListener("click", function () {
+    document.getElementById("result").hidden = true;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  window.addEventListener("scroll", updateScrollBar);
+  window.addEventListener("resize", updateScrollBar);
+
+  // Run once when the page opens so every card starts in a proper state
+  checkEverything();
+  updateScrollBar();
 })();
 
 // ===== Page steps, center search and booking =====
@@ -286,17 +641,11 @@
     { id: "prc-cebu", name: "Philippine Red Cross – Cebu Chapter", address: "Osmeña Blvd, Cebu City", phone: "(032) 253 9793", type: "Red Cross", lat: 10.3095, lng: 123.8929 },
     { id: "doh-visayas", name: "DOH Subnational Blood Center for Visayas", address: "Osmeña Blvd, Cebu City", phone: "0994 859 8607", type: "Blood Center", lat: 10.3052, lng: 123.8934 },
     { id: "vsmmc", name: "Vicente Sotto Memorial Medical Center", address: "B. Rodriguez St, Cebu City", phone: "(032) 253 9891", type: "Hospital Blood Bank", lat: 10.3078, lng: 123.8913 },
-    { id: "prc-mandaue", name: "Philippine Red Cross – Mandaue Blood Station", address: "Jagobiao, Mandaue City", phone: "", type: "Red Cross", lat: 10.3770, lng: 123.9580 }
+    { id: "prc-mandaue", name: "Philippine Red Cross – Mandaue Blood Station", address: "Jagobiao, Mandaue City", phone: "", type: "Red Cross", lat: 10.3770, lng: 123.9580 },
+    // Sample mobile drives
+    { id: "sample-1", name: "Community Blood Donation Drive", address: "CTU Main Campus Gymnasium, Cebu City", phone: "", type: "Mobile Drive (sample)", lat: 10.2976, lng: 123.9064, date: "2026-12-05", times: ["8:00 AM", "10:00 AM", "1:00 PM"] },
+    { id: "sample-2", name: "Barangay Blood Donation Day", address: "Liloan Municipal Gymnasium, Liloan", phone: "", type: "Mobile Drive (sample)", lat: 10.3990, lng: 123.9990, date: "2026-12-12", times: ["9:00 AM", "11:00 AM", "1:00 PM", "3:00 PM"] }
   ];
-  // Blood types each center is asking donors for: [type, "crit" | "low"]. SAMPLE data until centers are connected.
-  var NEEDS = {
-    "prc-cebu": [["O-", "crit"], ["A-", "low"], ["B-", "low"], ["AB-", "low"]],
-    "doh-visayas": [["O+", "crit"], ["O-", "crit"], ["B+", "low"]],
-    "vsmmc": [["A-", "crit"], ["B-", "crit"], ["AB-", "low"], ["O-", "low"]],
-    "prc-mandaue": [["O+", "low"], ["A+", "low"], ["B+", "low"]]
-  };
-  CENTERS.forEach(function (c) { c.needs = NEEDS[c.id] || []; });
-
   var CITIES = {
     "Cebu City": [10.3099, 123.8932], "Mandaue City": [10.3333, 123.9333], "Lapu-Lapu City": [10.3103, 123.9494],
     "Talisay City": [10.2447, 123.8494], "Consolacion": [10.3766, 123.9573], "Liloan": [10.3994, 123.9992],
@@ -340,41 +689,10 @@
 
   var booking = null; // kept only until the page is closed or reloaded
 
-  var searched = false; // centers stay hidden until Search is pressed
-
-  function eligDone() { return window.eligComplete === true; }
-
   var step = 1;
   var chosen = null, date = "", time = "";
   var origin = CITIES["Cebu City"], originName = "Cebu City";
   var map, layer, markers = {};
-
-  // ---- remember the search, so it does not reset when you leave the page and come back ----
-  var SEARCH_STORE = "alaydugo_search"; // cleared on log out (see script.js)
-  function saveSearch() {
-    try {
-      if (getUser()) {
-        localStorage.setItem(SEARCH_STORE, JSON.stringify({
-          blood: $("blood").value, radius: $("radius").value, searched: searched, name: originName, origin: origin
-        }));
-      }
-    } catch (e) {}
-  }
-  (function restoreSearch() {
-    if (!getUser()) return;
-    try {
-      var s = JSON.parse(localStorage.getItem(SEARCH_STORE));
-      if (!s) return;
-      if (typeof s.blood === "string") $("blood").value = s.blood;
-      if (+s.radius >= 1 && +s.radius <= 50) $("radius").value = s.radius;
-      if (Array.isArray(s.origin) && s.origin.length === 2 && isFinite(s.origin[0]) && isFinite(s.origin[1])) {
-        origin = [Number(s.origin[0]), Number(s.origin[1])];
-        originName = String(s.name || "Cebu City");
-        $("city").value = originName === "your location" ? "Cebu City" : originName;
-      }
-      searched = !!s.searched;
-    } catch (e) {}
-  })();
 
   // ---- steps ----
   var HEADINGS = {
@@ -385,7 +703,7 @@
   function updateSteps() {
     document.querySelectorAll(".dn-steps button").forEach(function (b) {
       var n = +b.dataset.go;
-      b.disabled = (n >= 2 && !eligDone()) || (n === 3 && !chosen && !booking);
+      b.disabled = n === 3 && !chosen && !booking;
       if (n === step) b.setAttribute("aria-current", "step");
       else b.removeAttribute("aria-current");
     });
@@ -394,7 +712,6 @@
   }
 
   function go(n, quiet) {
-    if (n >= 2 && !eligDone()) n = 1; // finish the eligibility first
     step = n;
     [1, 2, 3].forEach(function (i) { $("step-" + i).hidden = i !== n; });
     $("dn-title").textContent = HEADINGS[n][0];
@@ -433,29 +750,12 @@
       .sort(function (a, b) { return a.km - b.km; });
   }
 
-  // "Needs donors: O-  A-  B+" chips; your own blood type is highlighted
-  function needsBlock(c) {
-    var mine = $("blood").value;
-    var wrap = el("div", "dn-needs");
-    wrap.appendChild(el("span", "dn-needs-label", "Needs donors:"));
-    var hit = false;
-    c.needs.forEach(function (n) {
-      var isMine = n[0] === mine;
-      if (isMine) hit = true;
-      var chip = el("span", "dn-need " + n[1] + (isMine ? " mine" : ""), n[0]);
-      chip.title = (n[1] === "crit" ? "Critical need" : "Low stock") + ": " + n[0];
-      wrap.appendChild(chip);
-    });
-    if (hit) wrap.appendChild(el("span", "dn-match", "Your blood type is needed here"));
-    return wrap;
-  }
-
   function renderCenters() {
-    var list = searched ? nearby() : [];
+    var list = nearby();
     var box = $("center-list");
     box.innerHTML = "";
     $("radius-out").textContent = $("radius").value + " km";
-    $("center-count").textContent = searched ? "Available Centers (" + list.length + ")" : "Available Centers";
+    $("center-count").textContent = "Available Centers (" + list.length + ")";
     $("map-note").textContent = "Showing within " + $("radius").value + " km of " + originName;
 
     list.forEach(function (x, i) {
@@ -464,14 +764,12 @@
       card.appendChild(el("span", "dn-rank", String(i + 1)));
 
       var main = el("div", "dn-center-main");
-      if (i === 0) main.appendChild(el("span", "dn-flag", "Top choice"));
       main.appendChild(el("span", "dn-tag" + (c.date ? " drive" : ""), c.type));
       main.appendChild(el("h3", "", c.name));
       var line = el("p", "", c.address + " • ");
       line.appendChild(el("strong", "", x.km.toFixed(1) + " km away"));
       main.appendChild(line);
       if (c.date) main.appendChild(el("p", "", fullDate(c.date)));
-      if (c.needs && c.needs.length) main.appendChild(needsBlock(c));
       card.appendChild(main);
 
       var side = el("div", "dn-center-side");
@@ -500,9 +798,7 @@
       box.appendChild(card);
     });
 
-    if (!searched) box.appendChild(el("p", "dn-empty", "Choose the blood group needed and your city, then press Search to see donation centers and the blood types they need."));
-    else if (!list.length) box.appendChild(el("p", "dn-empty", "No centers within this distance. Try a larger search radius."));
-    saveSearch();
+    if (!list.length) box.appendChild(el("p", "dn-empty", "No centers within this distance. Try a larger search radius."));
     drawMap(list);
   }
 
@@ -540,78 +836,26 @@
     $("search-error").hidden = !text;
   }
 
-  // ---- city suggestion list (same look as the Need Blood? page) ----
-  var cityInp = $("city"), suggest = $("city-suggest"), cityItems = [], cityActive = -1;
-
-  function cityMatches(q) {
-    q = q.trim().toLowerCase();
-    var names = Object.keys(CITIES);
-    if (!q) return names;
-    return names.filter(function (n) { return n.toLowerCase().indexOf(q) !== -1; })
-      .sort(function (a, b) { return (a.toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b.toLowerCase().indexOf(q) === 0 ? 0 : 1); });
-  }
-  function closeSuggest() {
-    suggest.hidden = true;
-    suggest.innerHTML = "";
-    cityItems = []; cityActive = -1;
-    cityInp.setAttribute("aria-expanded", "false");
-  }
-  function drawSuggest() {
-    suggest.innerHTML = "";
-    cityItems.forEach(function (name, i) {
-      var li = el("li", i === cityActive ? "on" : "", name);
-      li.setAttribute("role", "option");
-      li.addEventListener("mousedown", function (e) { e.preventDefault(); useCity(name); });
-      suggest.appendChild(li);
-    });
-    suggest.hidden = cityItems.length === 0;
-    cityInp.setAttribute("aria-expanded", cityItems.length ? "true" : "false");
-  }
-  function useCity(name) {
-    searchError("");
-    cityInp.value = originName = name;
-    origin = CITIES[name];
-    closeSuggest();
-    renderCenters();
-  }
-
-  cityInp.addEventListener("focus", function () {
-    cityInp.select();
-    cityItems = cityMatches(""); cityActive = -1; drawSuggest();
-  });
-  cityInp.addEventListener("input", function () {
-    searchError("");
-    cityItems = cityMatches(cityInp.value); cityActive = -1; drawSuggest();
-  });
-  cityInp.addEventListener("blur", function () { setTimeout(closeSuggest, 150); });
-  cityInp.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      if (!cityItems.length) return;
-      e.preventDefault();
-      cityActive = (cityActive + (e.key === "ArrowDown" ? 1 : -1) + cityItems.length) % cityItems.length;
-      drawSuggest();
-      var on = suggest.querySelector(".on");
-      if (on) on.scrollIntoView({ block: "nearest" });
-    } else if (e.key === "Enter" && cityActive >= 0 && cityItems[cityActive]) {
-      e.preventDefault();
-      useCity(cityItems[cityActive]);
-    } else if (e.key === "Escape") {
-      closeSuggest();
-    }
+  Object.keys(CITIES).forEach(function (name) {
+    var o = el("option");
+    o.value = name;
+    $("city-list").appendChild(o);
   });
 
   $("search-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var q = cityInp.value.trim().toLowerCase().replace(/\s*city$/, "");
+    var q = $("city").value.trim().toLowerCase().replace(/\s*city$/, "");
     var found = Object.keys(CITIES).filter(function (n) {
       return q && n.toLowerCase().replace(/\s*city$/, "").indexOf(q) === 0;
     })[0];
-    if (!found) { closeSuggest(); searchError("We couldn't find that place. Pick a Cebu city or municipality from the suggestions."); return; }
-    searched = true;
-    useCity(found);
+    if (!found) { searchError("We couldn't find that place. Pick a Cebu city or municipality from the suggestions."); return; }
+    searchError("");
+    $("city").value = originName = found;
+    origin = CITIES[found];
+    renderCenters();
   });
   $("radius").addEventListener("input", renderCenters);
-  $("blood").addEventListener("change", function () { updatePass(); saveSearch(); if (searched) renderCenters(); });
+  $("blood").addEventListener("change", updatePass);
 
   $("gps").addEventListener("click", function () {
     if (!navigator.geolocation) { searchError("GPS is not available in this browser."); return; }
@@ -619,7 +863,6 @@
     navigator.geolocation.getCurrentPosition(function (p) {
       origin = [p.coords.latitude, p.coords.longitude];
       originName = "your location";
-      searched = true;
       renderCenters();
     }, function () {
       searchError("We couldn't get your location. Allow location access or search by city.");
@@ -733,7 +976,5 @@
     $("f-phone").value = me.phone || me.mobile || "";
   }
 
-  document.addEventListener("eligchange", updateSteps);
-  // Eligibility already completed: go straight to searching instead of starting over
-  go(eligDone() ? 2 : 1, true);
+  go(1, true);
 })();

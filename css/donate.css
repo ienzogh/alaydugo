@@ -12,7 +12,8 @@
 /* Buttons */
 .dn-primary, .dn-ghost, .dn-link, .dn-steps button, .dn-pills button { font: inherit; cursor: pointer; }
 .dn-primary { background: var(--primary); color: #fff; border: 2px solid var(--primary); border-radius: 12px; padding: 12px 22px; font-weight: 700; font-size: 15px; transition: transform .2s, box-shadow .2s; }
-.dn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(183, 28, 28,.25); }
+.dn-primary:hover:enabled { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(183,28,28,.25); }
+.dn-primary:disabled { background: #d9d9de; border-color: #d9d9de; color: #55555c; cursor: not-allowed; }
 .dn-ghost { background: #fff; color: var(--primary); border: 2px solid var(--secondary); border-radius: 999px; padding: 10px 20px; font-weight: 600; font-size: 14px; white-space: nowrap; }
 .dn-ghost:hover { background: var(--pink); }
 .dn-link { background: none; border: 0; color: var(--primary); font-weight: 700; font-size: 14px; text-decoration: underline; }
@@ -28,33 +29,135 @@
 .dn-saved { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; max-width: 760px; margin: 0 auto 20px; background: #e8f6ed; color: #14602f; border-radius: 12px; padding: 12px 18px; font-size: 14px; }
 
 /* Step 1: eligibility */
-.dn-check { max-width: 760px; margin: 0 auto; }
-.dn-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.dn-item { position: relative; display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: 18px; min-height: 130px; padding: 34px 20px 20px; background: var(--light); border: 2px solid #ddd; border-radius: 14px; transition: border-color .2s, background .2s, transform .2s; }
-.dn-item:hover { transform: translateY(-2px); border-color: var(--secondary); }
-.dn-item .dn-mark { pointer-events: none; }
-.dn-item .dn-mark { position: absolute; top: 12px; left: 12px; width: 18px; height: 18px; accent-color: #1f8a4c; }
-.dn-item.met { background: #f1faf4; border-color: #1f8a4c; }
-.dn-item.review { border-color: #c98a00; background: #fffaed; }
-.dn-answers { width: 100%; }
-.dn-q { border: 0; min-width: 0; margin-bottom: 10px; }
-.dn-q-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
-.dn-q input[type="number"], .dn-q input[type="date"] { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #ddd; border-radius: 12px; font: inherit; font-size: 15px; background: #fff; color: var(--text); }
-.dn-q input:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
-.dn-option { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; padding: 3px 0; cursor: pointer; }
-.dn-option input { width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary); }
-.dn-feedback { font-size: 13px; font-weight: 600; color: #6f4e00; }
-.dn-item.met .dn-feedback { color: #14602f; }
-.dn-item svg { width: 52px; height: 52px; flex-shrink: 0; fill: var(--primary); color: var(--primary); }
-.dn-item > span { flex: 1; min-width: 0; }
-.dn-item > span { font-size: 17px; line-height: 1.4; }
-.dn-item small { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
-.dn-result { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-top: 22px; background: #fff6e0; color: #6f4e00; border-radius: 14px; padding: 16px 20px; }
-.dn-result > div:first-child { flex: 1; }
-.dn-result strong, .dn-result span { display: block; font-size: 15px; }
-.dn-result.ok { background: #e8f6ed; color: #14602f; }
-.dn-bar { height: 6px; margin-top: 10px; background: rgba(0,0,0,.08); border-radius: 99px; overflow: hidden; }
-.dn-bar i { display: block; height: 100%; width: 0; background: currentColor; transition: width .3s; }
+/* Colors used by the status styles. Change them here. */
+.dn { --ink: #0f172a; --line: #e2e8f0; --soft: #e8ecf1; --focus: #1a73e8; }
+.dn-check { max-width: 900px; margin: 0 auto; }
+.dn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Scroll progress line, just under the sticky navbar */
+.dn-scroll { position: fixed; top: calc(var(--nav-h) + 16px); left: 0; right: 0; height: 4px; background: #eadcdc; z-index: 9; }
+.dn-scroll i { display: block; height: 100%; width: 0; background: var(--primary); }
+
+/* Summary card at the top */
+.dn-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px; padding: 16px 20px; background: #fff; border: 1px solid var(--soft); border-radius: 18px; box-shadow: 0 6px 24px rgba(15,23,42,.06); }
+.dn-banner-mark { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; font-size: 18px; font-weight: 800; }
+.dn-banner-body { flex: 1; min-width: 200px; }
+.dn-banner strong { display: block; font-size: 15px; color: var(--ink); }
+.dn-banner-text { display: block; font-size: 13px; color: var(--muted); }
+.dn-pill { flex-shrink: 0; padding: 6px 14px; border: 1px solid; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.dn-banner-incomplete .dn-banner-mark { background: #fff4d6; color: #8a4b00; }
+.dn-banner-incomplete .dn-pill { background: #fff6e0; border-color: #f6d98a; color: #8a4b00; }
+.dn-banner-problem .dn-banner-mark { background: #ffe4e8; color: #9f1239; }
+.dn-banner-problem .dn-pill { background: #fff0f2; border-color: #fbc4cc; color: #9f1239; }
+.dn-banner-ok .dn-banner-mark { background: #e3f8ed; color: #14602f; }
+.dn-banner-ok .dn-pill { background: #e3f8ed; border-color: #bfe9d3; color: #14602f; }
+.dn-banner-ok.has-review .dn-pill { background: #fff6e0; border-color: #f6d98a; color: #8a4b00; }
+
+/* The six cards. Each state sets four colors that the rest of the card reuses. */
+.dn-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.dn-item { position: relative; overflow: hidden; padding: 22px 20px 18px; background: #fff; border: 1px solid #e5e9f0; border-radius: 18px; box-shadow: 0 4px 18px rgba(15,23,42,.04); transition: background .2s, border-color .2s; --dn-accent: #64748b; --dn-text: var(--muted); --dn-line: #e5e9f0; --dn-top: linear-gradient(90deg, #cbd5e1, #e2e8f0); }
+.dn-item::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--dn-top); }
+.dn-state-ok { background: #effcf6; border-color: #bfe9d3; --dn-accent: #16a34a; --dn-text: #14602f; --dn-line: #bfe9d3; --dn-top: linear-gradient(90deg, #10b981, #14b8a6); }
+.dn-state-unsure { background: #fffaeb; border-color: #fde3a0; --dn-accent: #f59e0b; --dn-text: #8a4b00; --dn-line: #f6d98a; --dn-top: linear-gradient(90deg, #f59e0b, #fb923c); }
+.dn-state-problem, .dn-state-error { background: #fff5f6; border-color: #fbc4cc; --dn-accent: #e11d48; --dn-text: #9f1239; --dn-line: #fbc4cc; --dn-top: linear-gradient(90deg, #e11d48, #fb7185); }
+.dn-item:focus-within { box-shadow: 0 0 0 3px rgba(26,115,232,.3); }
+
+/* Card header: colored icon tile, title, status pill */
+.dn-item-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.dn-item-title { flex: 1; min-width: 0; }
+.dn-item h2 { font-size: 16px; line-height: 1.3; color: var(--ink); }
+.dn-rule { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.dn-tile { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; }
+.dn-tile svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dn-tile-blue { background: #e0efff; color: #2563eb; }
+.dn-tile-indigo { background: #e8eaff; color: #4f46e5; }
+.dn-tile-cyan { background: #d9f6fb; color: #0e7490; }
+.dn-tile-amber { background: #fff1d1; color: #b45309; }
+.dn-tile-rose { background: #ffe4e8; color: #e11d48; }
+.dn-tile-violet { background: #efe7ff; color: #7c3aed; }
+
+/* Status pill: a symbol AND words, so it never relies on color alone */
+.dn-badge { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 4px 10px; background: #fff; border: 1px solid var(--dn-line); border-radius: 999px; color: var(--dn-text); font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+/* Inputs */
+.dn-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: #475569; }
+.dn-num { width: 100%; height: 44px; padding: 0 14px; background: #fff; border: 1px solid #dbe1ea; border-radius: 12px; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; -moz-appearance: textfield; }
+.dn-num::-webkit-outer-spin-button, .dn-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.dn-num::placeholder { color: #94a3b8; font-weight: 400; }
+.dn-num[aria-invalid="true"] { border-color: #e11d48; }
+.dn-num:focus-visible, .dn-step:focus-visible, .dn-primary:focus-visible, .dn-ghost:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dn-field { position: relative; }
+.dn-suffix { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
+.dn-field .dn-num { padding-right: 60px; }
+
+/* Age: number box with - and + buttons */
+.dn-stepper { display: flex; align-items: center; gap: 8px; }
+.dn-stepper .dn-field { flex: 1; min-width: 0; }
+.dn-center { text-align: center; padding-left: 60px; }
+.dn-step { width: 44px; height: 44px; flex-shrink: 0; background: #fff; border: 1px solid #dbe1ea; border-radius: 12px; color: var(--ink); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; }
+.dn-step:hover { background: #f1f5f9; }
+
+.dn-group { border: 0; min-width: 0; margin-top: 16px; }
+.dn-group.dn-first { margin-top: 0; }
+.dn-group legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: #475569; }
+
+/* Weight: number box and kg / lbs switch on one line */
+.dn-inline { display: flex; align-items: center; gap: 10px; }
+.dn-inline .dn-num { flex: 1; min-width: 0; }
+.dn-unit { border: 0; min-width: 0; flex-shrink: 0; }
+
+/* Segmented switch (kg / lbs, No / Yes, consent). The real radios stay for keyboard and screen readers. */
+.dn-seg { display: flex; gap: 3px; padding: 3px; background: #fff; border: 1px solid #dbe1ea; border-radius: 12px; }
+.dn-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dn-seg label { display: grid; flex: 1; place-items: center; padding: 8px 16px; border-radius: 9px; color: #475569; font-size: 14px; font-weight: 600; cursor: pointer; }
+.dn-unit .dn-seg label { flex: none; }
+.dn-seg input:checked + label { background: var(--ink); color: #fff; }
+.dn-seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+/* Option cards (Last Donation, Tattoos) */
+.dn-options { display: flex; flex-direction: column; gap: 10px; }
+.dn-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .15s; }
+.dn-option:hover { border-color: #cbd5e1; }
+.dn-option strong { display: block; font-size: 14px; color: var(--ink); }
+.dn-option small { display: block; font-size: 12.5px; color: var(--muted); }
+.dn-option.is-selected { border-color: var(--dn-accent); box-shadow: 0 0 0 1px var(--dn-accent); }
+.dn-radio { -webkit-appearance: none; appearance: none; display: grid; place-content: center; flex-shrink: 0; width: 20px; height: 20px; margin: 0; background: #fff; border: 2px solid #cbd5e1; border-radius: 50%; cursor: pointer; }
+.dn-radio::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--dn-accent); transform: scale(0); transition: transform .12s; }
+.dn-radio:checked { border-color: var(--dn-accent); }
+.dn-radio:checked::before { transform: scale(1); }
+.dn-option:focus-within, .dn-chip-opt:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Health chips */
+.dn-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dn-chip-opt { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: #fff; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+.dn-chip-opt:hover { border-color: #cbd5e1; }
+.dn-dot { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; }
+.dn-chip-opt.is-selected { border-color: var(--dn-accent); box-shadow: 0 0 0 1px var(--dn-accent); color: var(--dn-text); }
+.dn-chip-opt.is-selected .dn-dot { background: var(--dn-accent); }
+.dn-extra { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--soft); }
+
+/* Message under each card */
+.dn-msg { margin-top: 14px; font-size: 14px; font-weight: 500; color: var(--dn-text); }
+.dn-msg:empty { display: none; }
+
+/* Result panel */
+.dn-final { margin-top: 22px; padding: 20px 24px; border: 2px solid; border-radius: 18px; }
+.dn-final:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
+.dn-final h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+.dn-final p { margin-bottom: 10px; }
+.dn-final ul { margin: 0 0 12px 22px; }
+.dn-final-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.dn-final-ok { background: #effcf6; border-color: #16a34a; color: #14602f; }
+.dn-final-review { background: #fffaeb; border-color: #f59e0b; color: #8a4b00; }
+.dn-final-no { background: #fff5f6; border-color: #e11d48; color: #9f1239; }
+
+/* Sticky bar at the bottom of the screen */
+.dn-sticky { position: sticky; bottom: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 22px; padding: 14px 18px; background: #fff; border: 1px solid var(--soft); border-radius: 18px; box-shadow: 0 -4px 16px rgba(15,23,42,.08), 0 6px 24px rgba(15,23,42,.06); }
+.dn-sticky-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.dn-count { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--pink); color: var(--primary); font-size: 13px; font-weight: 800; }
+.dn-sticky strong { display: block; font-size: 15px; color: var(--ink); }
+.dn-sticky-sub { display: block; font-size: 13px; color: var(--muted); }
+.dn-sticky .dn-primary { flex-shrink: 0; }
 
 /* Step 2: find a center */
 .dn-search { display: grid; grid-template-columns: 1.2fr 1.5fr 1.2fr auto; gap: 24px; align-items: end; }
@@ -76,6 +179,8 @@
 .dn-list { display: flex; flex-direction: column; gap: 14px; height: 500px; overflow-y: auto; padding: 2px 8px 2px 2px; }
 .dn-center { display: flex; gap: 14px; align-items: flex-start; flex-shrink: 0; background: #fff; border: 2px solid #eee; border-radius: 18px; padding: 16px 18px; box-shadow: 0 4px 16px rgba(0,0,0,.05); cursor: pointer; }
 .dn-center:hover, .dn-center.first { border-color: var(--secondary); }
+.dn-rank { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #6f6f76; color: #fff; font-weight: 800; }
+.dn-center.first .dn-rank { background: var(--primary); }
 .dn-center-main { flex: 1; min-width: 0; }
 .dn-tag { display: inline-block; background: var(--pink); color: var(--primary); font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 10px; margin-bottom: 6px; }
 .dn-tag.drive { background: #e8eeff; color: #2f3fa8; }
@@ -103,8 +208,8 @@
 .dn-pills button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
 .dn-input { display: block; width: 100%; height: 48px; margin-bottom: 10px; padding: 0 14px; border: 1px solid #ddd; border-radius: 12px; font: inherit; font-size: 15px; }
 .dn-input:focus { outline: none; border-color: var(--secondary); }
-.dn-side { position: sticky; top: calc(var(--nav-h) + 20px); }
-.dn-pass { overflow: hidden; border-radius: 20px; background: linear-gradient(160deg, #242428 45%, #5A1414); color: #fff; box-shadow: 0 14px 32px rgba(183, 28, 28,.2); }
+.dn-side { position: sticky; top: calc(var(--nav-h) + 28px); }
+.dn-pass { overflow: hidden; border-radius: 20px; background: linear-gradient(160deg, #242428 45%, #5a1414); color: #fff; box-shadow: 0 14px 32px rgba(183,28,28,.2); }
 .dn-pass-top { position: relative; display: flex; align-items: center; gap: 10px; padding: 24px 22px; font-weight: 800; border-bottom: 2px dashed rgba(255,255,255,.25); }
 .dn-pass-top::before, .dn-pass-top::after { content: ""; position: absolute; bottom: -11px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
 .dn-pass-top::before { left: -10px; }
@@ -129,8 +234,9 @@
   .dn-intro h1 { font-size: 28px; }
   .dn-card { padding: 20px 16px; }
   .dn-check-grid, .dn-search { grid-template-columns: minmax(0, 1fr); }
-  .dn-item { min-height: 0; }
-  .dn-result { flex-direction: column; align-items: stretch; }
+  .dn-sticky { flex-direction: column; gap: 10px; align-items: stretch; }
+  .dn-sticky .dn-primary { width: 100%; }
+  .dn-final-actions .dn-primary, .dn-final-actions .dn-ghost { width: 100%; }
   .dn-map { height: 320px; }
   .dn-list { height: auto; max-height: 520px; }
   .dn-head { flex-direction: column; gap: 2px; }
@@ -144,172 +250,4 @@
   body * { visibility: hidden; }
   .dn-pass, .dn-pass * { visibility: visible; }
   .dn-pass { position: absolute; top: 0; left: 0; width: 320px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-}
-/* Scalloped seal rank number */
-.dn-rank {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-  background: #6f6f76;
-  color: #fff;
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1;
-  clip-path: polygon(
-    50.00% 6.00%, 51.60% 4.17%, 53.32% 2.59%,
-    55.11% 1.41%, 56.92% 0.78%, 58.68% 0.76%,
-    60.33% 1.38%, 61.82% 2.60%, 63.10% 4.31%,
-    64.17% 6.39%, 65.05% 8.65%, 67.18% 7.48%,
-    69.33% 6.58%, 71.42% 6.09%, 73.34% 6.11%,
-    75.00% 6.70%, 76.34% 7.85%, 77.32% 9.50%,
-    77.94% 11.55%, 78.23% 13.87%, 78.28% 16.29%,
-    80.68% 15.92%, 83.01% 15.81%, 85.14% 16.06%,
-    86.94% 16.74%, 88.30% 17.86%, 89.17% 19.40%,
-    89.52% 21.28%, 89.40% 23.42%, 88.89% 25.70%,
-    88.11% 28.00%, 90.49% 28.47%, 92.72% 29.17%,
-    94.63% 30.13%, 96.09% 31.38%, 96.98% 32.90%,
-    97.27% 34.64%, 96.96% 36.53%, 96.11% 38.50%,
-    94.85% 40.47%, 93.33% 42.36%, 95.41% 43.62%,
-    97.27% 45.03%, 98.74% 46.59%, 99.68% 48.27%,
-    100.00% 50.00%, 99.68% 51.73%, 98.74% 53.41%,
-    97.27% 54.97%, 95.41% 56.38%, 93.33% 57.64%,
-    94.85% 59.53%, 96.11% 61.50%, 96.96% 63.47%,
-    97.27% 65.36%, 96.98% 67.10%, 96.09% 68.62%,
-    94.63% 69.87%, 92.72% 70.83%, 90.49% 71.53%,
-    88.11% 72.00%, 88.89% 74.30%, 89.40% 76.58%,
-    89.52% 78.72%, 89.17% 80.60%, 88.30% 82.14%,
-    86.94% 83.26%, 85.14% 83.94%, 83.01% 84.19%,
-    80.68% 84.08%, 78.28% 83.71%, 78.23% 86.13%,
-    77.94% 88.45%, 77.32% 90.50%, 76.34% 92.15%,
-    75.00% 93.30%, 73.34% 93.89%, 71.42% 93.91%,
-    69.33% 93.42%, 67.18% 92.52%, 65.05% 91.35%,
-    64.17% 93.61%, 63.10% 95.69%, 61.82% 97.40%,
-    60.33% 98.62%, 58.68% 99.24%, 56.92% 99.22%,
-    55.11% 98.59%, 53.32% 97.41%, 51.60% 95.83%,
-    50.00% 94.00%, 48.40% 95.83%, 46.68% 97.41%,
-    44.89% 98.59%, 43.08% 99.22%, 41.32% 99.24%,
-    39.67% 98.62%, 38.18% 97.40%, 36.90% 95.69%,
-    35.83% 93.61%, 34.95% 91.35%, 32.82% 92.52%,
-    30.67% 93.42%, 28.58% 93.91%, 26.66% 93.89%,
-    25.00% 93.30%, 23.66% 92.15%, 22.68% 90.50%,
-    22.06% 88.45%, 21.77% 86.13%, 21.72% 83.71%,
-    19.32% 84.08%, 16.99% 84.19%, 14.86% 83.94%,
-    13.06% 83.26%, 11.70% 82.14%, 10.83% 80.60%,
-    10.48% 78.72%, 10.60% 76.58%, 11.11% 74.30%,
-    11.89% 72.00%, 9.51% 71.53%, 7.28% 70.83%,
-    5.37% 69.87%, 3.91% 68.62%, 3.02% 67.10%,
-    2.73% 65.36%, 3.04% 63.47%, 3.89% 61.50%,
-    5.15% 59.53%, 6.67% 57.64%, 4.59% 56.38%,
-    2.73% 54.97%, 1.26% 53.41%, 0.32% 51.73%,
-    0.00% 50.00%, 0.32% 48.27%, 1.26% 46.59%,
-    2.73% 45.03%, 4.59% 43.62%, 6.67% 42.36%,
-    5.15% 40.47%, 3.89% 38.50%, 3.04% 36.53%,
-    2.73% 34.64%, 3.02% 32.90%, 3.91% 31.38%,
-    5.37% 30.13%, 7.28% 29.17%, 9.51% 28.47%,
-    11.89% 28.00%, 11.11% 25.70%, 10.60% 23.42%,
-    10.48% 21.28%, 10.83% 19.40%, 11.70% 17.86%,
-    13.06% 16.74%, 14.86% 16.06%, 16.99% 15.81%,
-    19.32% 15.92%, 21.72% 16.29%, 21.77% 13.87%,
-    22.06% 11.55%, 22.68% 9.50%, 23.66% 7.85%,
-    25.00% 6.70%, 26.66% 6.11%, 28.58% 6.09%,
-    30.67% 6.58%, 32.82% 7.48%, 34.95% 8.65%,
-    35.83% 6.39%, 36.90% 4.31%, 38.18% 2.60%,
-    39.67% 1.38%, 41.32% 0.76%, 43.08% 0.78%,
-    44.89% 1.41%, 46.68% 2.59%, 48.40% 4.17%
-  );
-}
-
-.dn-rank::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: repeating-conic-gradient(
-    rgba(255,255,255,.4) 0 3deg,
-    transparent 3deg 15deg
-  );
-}
-
-.dn-rank::after {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  z-index: -1;
-  border-radius: 50%;
-  background: inherit;
-  border: 1px solid rgba(255,255,255,.7);
-}
-
-.dn-center.first .dn-rank {
-  background: var(--primary);
-}
-
-/* City suggestion list */
-.dn-city { position: relative; }
-.dn-city input:focus { outline: none; border-color: var(--secondary); }
-.dn-city .dn-ghost { background: #fff; color: #000; border: 2px solid #ebebeb; box-shadow: 0 2px 10px rgba(0,0,0,.06); padding: 10px 22px; font-weight: 600; font-size: 15px; transition: transform .2s, box-shadow .2s; }
-.dn-city .dn-ghost:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(183, 28, 28,.2); }
-.dn-suggest { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 1000; list-style: none; background: #fff; border: 1px solid #eee; border-radius: 12px; box-shadow: 0 10px 28px rgba(0,0,0,.14); max-height: 260px; overflow-y: auto; padding: 6px; }
-.dn-suggest[hidden] { display: none; }
-.dn-suggest li { padding: 10px 12px; border-radius: 8px; font-size: 14px; cursor: pointer; }
-.dn-suggest li:hover, .dn-suggest li.on { background: var(--pink); color: var(--primary); }
-
-/* Continue button under the eligibility cards */
-.dn-continue { display: flex; justify-content: center; margin-top: 22px; }
-.dn-primary:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
-
-/* Center cards: same layout as the Need Blood? results */
-.dn-center { position: relative; align-items: center; padding-left: 68px; transition: border-color .2s, box-shadow .2s; }
-.dn-center:hover { box-shadow: 0 8px 22px rgba(183, 28, 28,.12); }
-.dn-center.first { box-shadow: 0 10px 30px rgba(183, 28, 28,.14); }
-.dn-flag { display: inline-block; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .5px; padding: 3px 12px; border-radius: 999px; margin: 0 8px 6px 0; }
-
-/* Blood types each center needs donors for */
-.dn-needs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
-.dn-needs-label { font-size: 12px; font-weight: 700; color: var(--text); margin-right: 2px; }
-.dn-need { min-width: 38px; text-align: center; font-size: 12px; font-weight: 800; border-radius: 8px; padding: 3px 8px; background: #FFF3D6; color: #8a6100; }
-.dn-need.crit { background: #FDE7E7; color: #b00020; }
-.dn-need.mine { outline: 2px solid #1f8a4c; outline-offset: 1px; }
-.dn-match { flex-basis: 100%; font-size: 12px; font-weight: 700; color: #14602f; }
-.dn-legend { margin-top: 10px; font-size: 12px; color: var(--muted); text-align: center; }
-
-/* Eligibility check marks */
-.dn-item .dn-mark { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #cfcfd4; background: #fff center / 10px no-repeat; transition: background-color .2s, border-color .2s, transform .2s; }
-.dn-item .dn-mark:checked { background-color: #1f8a4c; border-color: #1f8a4c; background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='white'%20stroke-width='3.5'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M5%2012.5l4.5%204.5L19%207.5'/%3E%3C/svg%3E"); transform: none; }
-.dn-item.review .dn-mark { background-color: #c98a00; border-color: #c98a00; background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='white'%20stroke-width='3.5'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12%206v7M12%2017.4v.2'/%3E%3C/svg%3E"); }
-.dn-item.met { box-shadow: 0 6px 18px rgba(31,138,76,.12); }
-.dn-item.review { box-shadow: 0 6px 18px rgba(201,138,0,.12); }
-
-@media (max-width: 640px) {
-  .dn-center { padding: 64px 18px 16px; }
-}
-
-/* Eligibility icons: use PNG masks so the icons keep the site's red color */
-.dn-item .dn-ico {
-  display: block;
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-  min-width: 52px;
-  flex-shrink: 0;
-  background: var(--primary);
-  -webkit-mask: var(--ico) center / contain no-repeat;
-  mask: var(--ico) center / contain no-repeat;
-  font-size: 0;
-}
-.ico-age { --ico: url("../icons/age.png"); }
-.ico-weight-scale { --ico: url("../icons/weight-scale.png"); }
-.ico-bed-rest { --ico: url("../icons/bed-rest.png"); }
-.ico-calendar-check { --ico: url("../icons/calendar-check.png"); }
-.ico-heart-pulse { --ico: url("../icons/heart-pulse.png"); }
-.ico-no-tattoos { --ico: url("../icons/no-tattoos.png"); }
-
-/* no red band behind the header on this page */
-body {
-  background: var(--bg);
 }

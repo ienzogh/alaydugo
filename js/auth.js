@@ -5,6 +5,11 @@ var ACCOUNTS = [
   { email: "user@gmail.com", password: "user123", role: "user", name: "User" }
 ];
 
+// Accounts created on the Register form are kept in this browser only (no database yet)
+function getSavedAccounts() {
+  try { return JSON.parse(localStorage.getItem("alaydugo_accounts")) || []; } catch (err) { return []; }
+}
+
 // Switch between Log In, Register and Forgot Password using the page link (#login, #register, #forgot)
 var views = ["login", "register", "forgot"];
 var titles = { login: "Log In", register: "Create Account", forgot: "Forgot Password" };
@@ -70,7 +75,7 @@ document.querySelectorAll(".auth-card form").forEach(function (form) {
     if (form.id === "form-login") {
       var who = document.getElementById("login-email").value.trim().toLowerCase();
       var pass = document.getElementById("login-password").value;
-      var account = ACCOUNTS.filter(function (a) {
+      var account = ACCOUNTS.concat(getSavedAccounts()).filter(function (a) {
         return a.email === who && a.password === pass;
       })[0];
 
@@ -86,11 +91,55 @@ document.querySelectorAll(".auth-card form").forEach(function (form) {
       return;
     }
 
-    // Do not continue creating the account without consent
-    if (form.id === "form-register" && !consent.checked) {
-      consentError.hidden = false;
-      consent.focus();
+    // Register
+    if (form.id === "form-register") {
+      var regError = document.getElementById("register-error");
+      regError.hidden = true;
+
+      // Do not continue creating the account without consent
+      if (!consent.checked) {
+        consentError.hidden = false;
+        consent.focus();
+        return;
+      }
+
+      var email = document.getElementById("reg-email").value.trim().toLowerCase();
+      var password = document.getElementById("reg-password").value;
+
+      // Password rule: 8+ characters with upper-case, lower-case and a number
+      if (password.length < 8 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) {
+        regError.textContent = "Password needs 8+ characters with upper-case, lower-case and a number.";
+        regError.hidden = false;
+        document.getElementById("reg-password").focus();
+        return;
+      }
+      if (password !== document.getElementById("reg-confirm").value) {
+        regError.textContent = "The two passwords do not match.";
+        regError.hidden = false;
+        document.getElementById("reg-confirm").focus();
+        return;
+      }
+      var saved = getSavedAccounts();
+      if (ACCOUNTS.concat(saved).some(function (a) { return a.email === email; })) {
+        regError.textContent = "That email is already registered. Please log in instead.";
+        regError.hidden = false;
+        return;
+      }
+
+      var name = document.getElementById("reg-name").value.trim();
+      saved.push({ email: email, password: password, role: "user", name: name });
+      try {
+        localStorage.setItem("alaydugo_accounts", JSON.stringify(saved));
+        localStorage.removeItem("alaydugo_elig"); localStorage.removeItem("alaydugo_search");
+        localStorage.setItem("alaydugo_user", JSON.stringify({ role: "user", name: name, email: email }));
+      } catch (err) {}
+      (window.goTo || function (u) { window.location.href = u; })("donate.html");
       return;
+    }
+
+    // Forgot password (no email is sent yet, so just confirm on screen)
+    if (form.id === "form-forgot") {
+      document.getElementById("forgot-done").hidden = false;
     }
   });
 });
