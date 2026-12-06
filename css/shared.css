@@ -163,34 +163,40 @@
   position: fixed;
   right: 0;
   top: 22vh;
-  height: 58px;
-  padding: 0 24px 0 30px;
-  border: 3px solid #fff;
-  border-right: 0;
+  height: 56px;
+  min-width: 96px;
+  padding: 0 24px 0 28px;
+  border: 0;
   border-radius: 999px 0 0 999px;
-  background: #d50000;
+  background: linear-gradient(135deg, #FF3B30 0%, #D50000 55%, #A30000 100%);
   color: #fff;
   font: inherit;
+  font-size: 20px;
   font-weight: 900;
-  font-size: 18px;
-  letter-spacing: 1.5px;
+  letter-spacing: 3px;
+  text-shadow: 0 1px 2px rgba(80, 0, 0, .35);
   cursor: pointer;
   z-index: 90;
-  box-shadow: 0 6px 18px rgba(213,0,0,.4);
-  animation: sos-pulse 1.8s infinite;
+  box-shadow: 0 8px 22px rgba(213, 0, 0, .5);
+  transform: translateX(8px);
+  transition: transform .25s ease, filter .25s ease;
+  animation: sos-pulse 2.2s infinite;
 }
 
-.sos-btn:hover {
-  background: var(--primary);
+.sos-btn:hover,
+.sos-btn:focus-visible {
+  transform: translateX(0);
+  filter: brightness(1.1) saturate(1.1);
 }
 
 @keyframes sos-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(213,0,0,.55);
+    box-shadow: 0 8px 22px rgba(213, 0, 0, .5), 0 0 0 0 rgba(255, 59, 48, .55);
   }
 
+  70%,
   100% {
-    box-shadow: 0 0 0 14px rgba(213,0,0,0);
+    box-shadow: 0 8px 22px rgba(213, 0, 0, .5), 0 0 0 14px rgba(255, 59, 48, 0);
   }
 }
 
@@ -489,8 +495,10 @@
 
   .sos-btn {
     height: 44px;
-    padding: 0 14px 0 20px;
-    font-size: 14px;
+    min-width: 76px;
+    padding: 0 16px 0 20px;
+    font-size: 16px;
+    top: 30vh;
   }
 }
 /* ===== Page transitions and animations ===== */
@@ -517,27 +525,10 @@
   }
 }
 
-.nav-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 3px;
-  opacity: 0;
-  pointer-events: none;
-  border-radius: 999px;
-  /* soft rounded ends that fade into the white header */
-  background: linear-gradient(90deg, rgba(229, 57, 53, 0), rgba(229, 57, 53, .8) 25%, rgba(183, 28, 28, .9) 50%, rgba(229, 57, 53, .8) 75%, rgba(229, 57, 53, 0));
-}
+
 
 .nav ul a[aria-current="page"]:not(.btn) {
   color: var(--primary);
-}
-
-@media (max-width: 800px) {
-  .nav-line {
-    display: none;
-  }
 }
 
 /* Keyframes */
@@ -610,14 +601,6 @@ body.leaving header ~ footer {
 .dn-primary:active,
 .dn-ghost:active {
   transform: translateY(0) scale(.97);
-}
-
-header .brand-logo {
-  transition: transform .3s ease;
-}
-
-header .brand:hover .brand-logo {
-  transform: rotate(-8deg) scale(1.08);
 }
 
 @media (prefers-reduced-motion: reduce) {

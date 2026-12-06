@@ -126,7 +126,7 @@ function showToast(message) {
   box.className = "modal";
   box.innerHTML =
     '<div class="modal-box confirm-box" role="dialog" aria-modal="true" aria-labelledby="sos-title">' +
-      '<div class="modal-head"><h3 id="sos-title">\uD83D\uDEA8 Urgent blood needed?</h3>' +
+      '<div class="modal-head"><h3 id="sos-title">Urgent blood needed?</h3>' +
       '<button type="button" class="modal-x" aria-label="Close">\u00D7</button></div>' +
       '<p>Tap a number to call. If a life is in danger, call 911 first.</p>' +
       '<div class="sos-list">' +
@@ -314,51 +314,12 @@ if (vgmo) {
       }
     });
 
-    if (!reduce) {
-      var line = document.createElement("span");
-      line.className = "nav-line";
-      line.setAttribute("aria-hidden", "true");
-      links.appendChild(line);
-
-      var place = function (r, ms, opacity) {
-        line.style.transition = ms ? "left " + ms + "ms cubic-bezier(.4,0,.2,1), width " + ms + "ms cubic-bezier(.4,0,.2,1), opacity .3s ease" : "none";
-        line.style.left = r.left + "px";
-        line.style.width = r.width + "px";
-        line.style.opacity = opacity;
-      };
-      var rectOf = function (a) { return { left: a.offsetLeft, width: a.offsetWidth }; };
-      // sit just under the link text, whatever the height of the menu
-      var snug = function (a) { line.style.top = (a.offsetTop + a.offsetHeight + 1) + "px"; };
-      var anchor = current || links.querySelector("a:not(.btn)");
-      if (anchor) snug(anchor);
-
-      var prev = null;
-      try { prev = JSON.parse(read(LINE_KEY)); } catch (err) {}
-      var cur = current ? rectOf(current) : null;
-
-      if (cur) {
-        // start where the line was on the previous page (or grow from the middle), then slide
-        place(prev || { left: cur.left + cur.width / 2, width: 0 }, 0, prev ? 1 : 0);
-        void line.offsetWidth;
-        place(cur, 450, 1);
-      } else if (prev) {
-        // this page has no nav link (home): the line shrinks away
-        place(prev, 0, 1);
-        void line.offsetWidth;
-        place({ left: prev.left + prev.width / 2, width: 0 }, 350, 0);
-      }
-      store(LINE_KEY, JSON.stringify(cur));
-
-      window.addEventListener("resize", function () {
-        if (current) { snug(current); place(rectOf(current), 0, 1); }
-      });
-    }
   }
 
   // ---- scroll animations: sections rise in as they come into view ----
   var REVEAL = [
-    ".why h2", ".why .sub", ".why .card",
-    ".how-label", ".how h2", ".how .step",
+    ".why h2", ".why .sub",
+    ".bt h2", ".bt .sub", ".bt-types", ".bt-panel", ".hour h2", ".hour .sub", ".hour-steps li",
     ".campaigns h2", ".campaigns .sub", ".camp-filters", ".camp-card",
     ".cta",
     ".fb-intro h1", ".fb-intro p", ".fb-search", ".cg",
@@ -367,6 +328,8 @@ if (vgmo) {
   ].join(",");
 
   function setupReveal() {
+    var h0 = document.querySelector(".cards");
+    if (h0 && (reduce || !("IntersectionObserver" in window))) h0.classList.add("dealt");
     if (reduce || !("IntersectionObserver" in window)) return;
 
     var io = new IntersectionObserver(function (entries) {
@@ -384,6 +347,17 @@ if (vgmo) {
         });
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    // cards: closed deck that fans out when scrolled into view
+    var hand = document.querySelector(".cards");
+    if (hand) {
+      var dealIo = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        dealIo.disconnect();
+        hand.classList.add("dealt");
+      }, { threshold: 0.35 });
+      dealIo.observe(hand);
+    }
 
     document.querySelectorAll(REVEAL).forEach(function (el) {
       var n = 0;

@@ -10,7 +10,7 @@
   --accent: #D32F2F;
   --dark: #7F0000;
   --grad: linear-gradient(135deg, #7F0000 0%, #B71C1C 55%, #D32F2F 100%);
-  --nav-h: 72px;
+  --nav-h: 60px;
 }
 
 * {
@@ -44,7 +44,7 @@ a {
 
 @media (max-width: 800px) {
   :root {
-    --nav-h: 64px;
+    --nav-h: 56px;
   }
 
   .container {
@@ -52,21 +52,28 @@ a {
   }
 }
 
-/* Scroll bars: thin and soft so they blend into the page */
+/* Scroll bars: thin, same colour as the page, so they blend in */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(183, 28, 28, .22) transparent;
+}
+
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(120, 120, 130, .28) transparent;
+  scrollbar-color: rgba(183, 28, 28, .22) transparent;
 }
 
 @supports selector(::-webkit-scrollbar) {
+  html,
   * {
     scrollbar-width: auto;
     scrollbar-color: auto;
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
+    background: transparent;
   }
 
   ::-webkit-scrollbar-track,
@@ -75,14 +82,14 @@ a {
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(120, 120, 130, .28);
-    border: 2px solid transparent;
+    background: rgba(183, 28, 28, .2);
+    border: 3px solid transparent;
     border-radius: 999px;
     background-clip: padding-box;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(183, 28, 28, .4);
+    background: rgba(183, 28, 28, .45);
     background-clip: padding-box;
   }
 }

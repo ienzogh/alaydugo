@@ -2,6 +2,18 @@
 
 /* AlayDugo intro */
 
+body > header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+
+}
+.story { border-top: none; }
+.about-header {
+  height: 280px; /* a bit taller so the navbar doesn't cover the title */
+}
 .about-header {
   display: block;
   width: 100%;
@@ -28,20 +40,16 @@
   font-size: 0.8rem;
   font-weight: bold;
   letter-spacing: 0.14em;
-  color: rgb(230, 230, 230);
+  color: 255, 255, 255;
   justify-content: center;
 }
 
 .details-header h1 {
   margin: 0;
-  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 750;
   line-height: 1.1;
-  color: rgb(230, 230, 230);
-}
-
-.details-header h1 span {
-  color: rgb(230, 230, 230);
+  color: rgb(255, 243, 243);
 }
 
 .story {

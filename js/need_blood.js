@@ -164,13 +164,16 @@
   }
 
   // ---------- request popup: hospital information + request form ----------
-  var rqModal = $("req-modal"), rqForm = $("req-form"), rqMain = $("req-main"), rqDone = $("req-done");
+  var rqModal = $("req-modal"), rqForm = $("req-form"), tkModal = $("ticket-modal");
   var rqError = $("rq-error"), rqCurrent = null, rqRequest = null;
 
   function closeRequest() { rqModal.classList.remove("open"); }
   rqModal.addEventListener("click", function (e) { if (e.target === rqModal) closeRequest(); });
   rqModal.querySelectorAll(".modal-x, .modal-cancel").forEach(function (b) { b.addEventListener("click", closeRequest); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeRequest(); });
+  function closeTicket() { tkModal.classList.remove("open"); }
+  tkModal.addEventListener("click", function (e) { if (e.target === tkModal) closeTicket(); });
+  tkModal.querySelector(".modal-x").addEventListener("click", closeTicket);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeRequest(); closeTicket(); } });
 
   // Units this hospital can give a patient of the chosen blood type (exact + compatible donor types)
   function availableFor(h, bloodType) {
@@ -237,8 +240,6 @@
       $("rq-email").value = me.email || "";
     }
     rqError.hidden = true;
-    rqMain.hidden = false;
-    rqDone.hidden = true;
     rqModal.classList.add("open");
     $("rq-patient").focus();
   }
@@ -280,67 +281,27 @@
     f.phone = "+63 " + digits.slice(1, 4) + " " + digits.slice(4, 7) + " " + digits.slice(7);
     rqRequest = f;
 
-    // Fill the request ticket and show it (nothing is sent until Send via Gmail is pressed)
-    var unitWord = f.units === 1 ? "unit" : "units";
+    // Fill the request ticket and pop it up
     $("t-patient").textContent = f.patient;
     $("t-blood").textContent = f.blood;
-    $("t-units").textContent = f.units + " " + unitWord;
+    $("t-units").textContent = f.units + (f.units === 1 ? " unit" : " units");
     $("t-urgency").textContent = f.urgency;
     $("t-hospital").textContent = f.hospital.name;
+    $("t-ward").textContent = f.ward;
     $("t-requester").textContent = f.requester;
     $("t-contact").textContent = f.phone;
-    rqMain.hidden = true;
-    rqDone.hidden = false;
-    showToast("Request ticket created");
+    $("t-email").textContent = f.email;
+    closeRequest();
+    tkModal.classList.add("open");
   });
 
-  $("t-close").addEventListener("click", closeRequest);
+  $("t-close").addEventListener("click", closeTicket);
+  // Back to the form with everything still filled in
   $("t-edit").addEventListener("click", function () {
-    rqDone.hidden = true;
-    rqMain.hidden = false;
+    closeTicket();
+    rqModal.classList.add("open");
   });
-
-  // Separate step: opens Gmail with the request already written
-  $("t-gmail").addEventListener("click", function () {
-    var f = rqRequest;
-    if (!f) return;
-    var unitWord = f.units === 1 ? "unit" : "units";
-    var subject = "Request for " + f.units + " " + unitWord + " of " + f.blood + " Blood - " + f.urgency;
-    var lines = [
-      "Dear Blood Bank Team,",
-      "",
-      "Good day. I am writing to request " + f.units + " " + unitWord + " of " + f.blood + " blood from " + f.hospital.name + " through AlayDugo.",
-      "",
-      "REQUEST DETAILS",
-      "Patient: " + f.patient,
-      "Blood type needed: " + f.blood,
-      "Units needed: " + f.units,
-      "Urgency: " + f.urgency,
-      "Patient's location: " + f.ward
-    ];
-    if (f.reason) lines.push("Reason: " + f.reason);
-    if (f.notes) lines.push("Additional notes: " + f.notes);
-    lines.push(
-      "",
-      "REQUESTER",
-      "Name: " + f.requester,
-      "Contact number: " + f.phone,
-      "Email: " + f.email,
-      "",
-      "Kindly confirm availability and let me know the next steps for releasing the blood units. Thank you very much for your assistance.",
-      "",
-      "Sincerely,",
-      f.requester,
-      f.phone,
-      f.email
-    );
-    var url = "https://mail.google.com/mail/?view=cm&fs=1" +
-      "&to=" + encodeURIComponent(f.hospital.email) +
-      "&su=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(lines.join("\n"));
-    window.open(url, "_blank", "noopener");
-    showToast("Gmail opened with your request");
-  });
+  $("t-print").addEventListener("click", function () { window.print(); });
 
   function render() {
     var need = typeSel.value;
@@ -393,7 +354,7 @@
       card.appendChild(left);
 
       var right = el("div", "fb-card-side");
-      var btn = el("button", "btn btn-register", "Request Units");
+      var btn = el("button", "btn btn-register", "Request Blood");
       btn.type = "button";
       btn.addEventListener("click", function (e) { e.stopPropagation(); requestUnits(r.h, r.type, r.units, r.dist); });
       right.appendChild(btn);

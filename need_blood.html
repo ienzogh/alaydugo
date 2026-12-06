@@ -131,7 +131,7 @@
   <div class="modal" id="req-modal">
     <div class="modal-box req-box" role="dialog" aria-modal="true" aria-labelledby="req-title">
       <div class="modal-head">
-        <h3 id="req-title">Request Blood Units</h3>
+        <h3 id="req-title">Request Blood</h3>
         <button type="button" class="modal-x" aria-label="Close">×</button>
       </div>
 
@@ -238,8 +238,18 @@
         </form>
       </div>
 
-      <!-- Request ticket: shown after the form is filled in -->
-      <div class="req-done" id="req-done" hidden>
+    </div>
+  </div>
+
+  <!-- Request ticket popup: opens after "Create Request Ticket" -->
+  <div class="modal" id="ticket-modal">
+    <div class="modal-box ticket-box" role="dialog" aria-modal="true" aria-labelledby="ticket-title">
+      <div class="modal-head">
+        <h3 id="ticket-title">Your Request Ticket</h3>
+        <button type="button" class="modal-x" aria-label="Close">×</button>
+      </div>
+
+      <div class="req-done">
         <div class="req-pass">
           <div class="req-pass-top">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg>
@@ -250,14 +260,16 @@
             <div><dt>Blood Type</dt><dd><span class="req-pass-type" id="t-blood"></span></dd></div>
             <div><dt>Units</dt><dd id="t-units"></dd></div>
             <div><dt>Needed</dt><dd id="t-urgency"></dd></div>
-            <div><dt>Hospital</dt><dd id="t-hospital"></dd></div>
+            <div><dt>Requested from</dt><dd id="t-hospital"></dd></div>
+            <div><dt>Hospital / Ward of the patient</dt><dd id="t-ward"></dd></div>
             <div><dt>Requested by</dt><dd id="t-requester"></dd></div>
             <div><dt>Contact</dt><dd id="t-contact"></dd></div>
+            <div><dt>Email</dt><dd id="t-email"></dd></div>
           </dl>
-          <p>Ticket ready. Nothing has been sent yet. Use Send via Gmail to email this request.</p>
+          <p>Preview only. The hospital decides if the request can be filled.</p>
         </div>
         <div class="req-pass-actions">
-          <button type="button" class="btn modal-send" id="t-gmail">Send via Gmail</button>
+          <button type="button" class="btn modal-send" id="t-print">Save / Print as PDF</button>
           <button type="button" class="btn modal-cancel" id="t-edit">Edit request</button>
           <button type="button" class="btn modal-cancel" id="t-close">Close</button>
         </div>

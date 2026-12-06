@@ -74,6 +74,18 @@
   color: #FFCDD2;
 }
 
+/* hero buttons: rectangular */
+.hero-buttons .btn {
+  border-radius: 6px;
+  padding: 14px 30px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.hero-buttons .btn-outline {
+  padding: 12px 28px;
+}
+
 .hero h1 {
   font-size: 54px;
   line-height: 1.1;
@@ -154,31 +166,96 @@
 }
 
 
-/* Cards */
+/* Cards: a hand of playing cards that fans out when you scroll to it */
 .cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 64px auto 0;
+  padding-bottom: 20px;
 }
 
 .card {
-  border: 1px solid #ddd;
-  border-radius: 16px;
-  padding: 30px 24px;
+  --x: 0px;
+  --r: 0deg;
+  position: relative;
+  flex: 0 0 290px;
+  width: 290px;
+  min-height: 380px;
+  margin: 0 -34px;
+  padding: 12px;
+  border-radius: 18px;
   background: #fff;
-  transition: transform .2s, box-shadow .2s, border-color .2s;
+  border: 2px solid var(--primary);
+  box-shadow: 0 10px 26px rgba(127, 0, 0, .18);
+  text-align: center;
+  transform-origin: 50% 130%;
+  transform: translateX(var(--x)) rotate(var(--r));
+  transition: transform .9s cubic-bezier(.2, .8, .25, 1), translate .25s ease, box-shadow .25s ease;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(0,0,0,.08);
-  border-color: var(--secondary);
+/* closed deck: all three stacked in the middle */
+.cards:not(.dealt) .card:nth-child(1) { --x: 256px; }
+.cards:not(.dealt) .card:nth-child(3) { --x: -256px; }
+
+/* dealt: fanned out */
+.cards.dealt .card:nth-child(1) { --r: -9deg; transition-delay: .1s; }
+.cards.dealt .card:nth-child(2) { --r: 0deg; }
+.cards.dealt .card:nth-child(3) { --r: 9deg; transition-delay: .1s; }
+
+.card:nth-child(1) { z-index: 1; }
+.card:nth-child(2) { z-index: 3; margin-bottom: 14px; }
+.card:nth-child(3) { z-index: 2; }
+
+.cards.dealt .card:hover {
+  translate: 0 -14px;
+  z-index: 5;
+  box-shadow: 0 22px 38px rgba(127, 0, 0, .28);
+  transition-delay: 0s;
+}
+
+/* inner frame */
+.card-face {
+  height: 100%;
+  min-height: 354px;
+  border: 1.5px solid #E7B9BC;
+  border-radius: 10px;
+  padding: 40px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(45deg, rgba(198, 40, 40, .05) 0 2px, transparent 2px 12px),
+    #FFF8F8;
+}
+
+.card-no {
+  font-family: "Oswald", sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 14px;
 }
 
 .card h3 {
-  font-size: 16px;
-  margin-bottom: 8px;
+  font-family: "Oswald", "Arial Narrow", Impact, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.card h3::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin: 12px auto 0;
+  background: var(--secondary);
 }
 
 .card p {
@@ -186,126 +263,171 @@
   color: var(--muted);
 }
 
-
-/* Card Icons */
-.icon {
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 14px;
-  border: 1px solid #ddd;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--pink);
+/* the middle card is the dark one */
+.card-dark {
+  background: var(--dark, #7F0000);
+  border-color: var(--dark, #7F0000);
 }
 
-.icon img {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  display: block;
+.card-dark .card-face {
+  border-color: rgba(255, 255, 255, .35);
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, .06) 0 2px, transparent 2px 12px),
+    linear-gradient(160deg, var(--primary), var(--dark, #7F0000));
 }
 
-.icon svg {
-  width: 26px;
-  height: 26px;
-  fill: var(--primary);
-}
+.card-dark h3,
+.card-dark p,
+.card-dark .card-no { color: #fff; }
 
-/* How It Works Section */
-.how {
+.card-dark h3::after { background: #FF8A80; }
+
+/* Blood type chart */
+.bt {
   padding: 70px 0;
-  text-align: center;
   background: #FCFCFD;
 }
 
-.how-label {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 14px;
+.bt-types {
+  grid-template-columns: repeat(2, 1fr);
 }
 
-.how h2 {
+.bt h2,
+.hour h2 {
   font-size: 36px;
   font-weight: 900;
-  margin: 0;
+  margin: 0 0 10px;
 }
 
-.steps {
-  list-style: none;
-  margin: 56px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
+.bt .sub,
+.hour .sub {
+  max-width: 640px;
+  font-size: 15px;
+  color: var(--muted);
 }
 
-.step {
-  position: relative;
+.bt-types {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+  max-width: 760px;
 }
 
-/* Connecting line from this step number to the next */
-.step:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  top: 17px;
-  left: 50%;
-  width: calc(100% + 16px);
-  height: 2px;
-  background: #F3C9CC;
-  z-index: 0;
-}
-
-.step.active:not(:last-child)::before {
-  background: var(--primary);
-}
-
-.step-num {
-  position: relative;
-  z-index: 1;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
+.bt-types button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #e5e5e5;
   background: #fff;
-  color: var(--primary);
-  border: 2px solid #F3C9CC;
-  font-weight: 800;
-  font-size: 16px;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
 }
 
-.step.active .step-num {
+.bt-types button:hover {
+  transform: translateY(-1px);
+  border-color: var(--secondary);
+}
+
+.bt-types button.can {
+  border-style: dashed;
+  border-color: var(--secondary);
+  background: var(--pink);
+  color: var(--dark);
+}
+
+.bt-types button.on {
   background: var(--primary);
+  border-style: solid;
   border-color: var(--primary);
   color: #fff;
 }
 
-.step-icon {
-  height: 64px;
-  margin: 26px 0 14px;
+.bt-panels {
   display: grid;
-  place-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 28px;
+  max-width: 900px;
 }
 
-.step-icon img {
-  max-height: 64px;
-  width: auto;
-  object-fit: contain;
-  display: block;
+.bt-panel {
+  background: #fff;
+  border: 1px solid #eadcdc;
+  border-radius: 16px;
+  padding: 22px 24px 26px;
 }
 
-.step p {
+.bt-panel h3 {
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+
+.bt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.bt-chips span {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.bt-note {
+  margin: 22px 0 0;
+  max-width: 760px;
   font-size: 14px;
   color: var(--muted);
-  max-width: 190px;
+}
+
+/* What happens when you donate */
+.hour {
+  padding: 70px 0 80px;
+}
+
+.hour-steps {
+  list-style: none;
+  margin: 44px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.hour-steps li {
+  border-top: 3px solid var(--secondary);
+  padding-top: 20px;
+}
+
+.hour-num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.hour-steps h3 {
+  font-size: 18px;
+  margin: 16px 0 6px;
+}
+
+.hour-steps p {
+  font-size: 14px;
+  color: var(--muted);
   margin: 0;
 }
 
@@ -416,30 +538,31 @@
   }
 
   .cards {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
   }
+
+  .card { margin: 0 !important; transform: none !important; }
+  .cards:not(.dealt) .card { opacity: 0; translate: 0 30px; }
+  .cards.dealt .card { opacity: 1; translate: 0 0; transition: opacity .6s ease, translate .6s ease; }
 
   .cta h2 {
     font-size: 28px;
   }
 
-  /* How It Works: stack vertically on mobile */
-  .how h2 {
+  .bt h2,
+  .hour h2 {
     font-size: 28px;
   }
 
-  .steps {
-    grid-template-columns: 1fr;
-    gap: 36px;
-    margin-top: 40px;
+  .bt-types {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .step:not(:last-child)::before {
-    top: 36px;
-    left: 50%;
-    width: 2px;
-    height: 100%;
-    transform: translateX(-1px);
+  .bt-panels,
+  .hour-steps {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -683,31 +806,6 @@
 /* slow zoom on the picture that is showing */
 .hero-slide.active {
   animation: kenburns 9s ease-out forwards;
-}
-
-/* card icons and step icons react on hover */
-.icon {
-  transition: transform .3s ease, background .3s ease;
-}
-
-.card:hover .icon {
-  transform: translateY(-4px) scale(1.08) rotate(-4deg);
-}
-
-.step-icon img {
-  transition: transform .3s ease;
-}
-
-.step:hover .step-icon img {
-  transform: translateY(-5px) scale(1.08);
-}
-
-.step-num {
-  transition: transform .25s ease, background .25s ease, color .25s ease;
-}
-
-.step:hover .step-num {
-  transform: scale(1.12);
 }
 
 @media (prefers-reduced-motion: reduce) {

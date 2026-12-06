@@ -918,13 +918,13 @@
   }
 }
 /* Request ticket (shown after the form is filled in) */
+.ticket-box {
+  max-width: 440px;
+}
+
 .req-done {
   max-width: 360px;
   margin: 0 auto;
-}
-
-.req-done[hidden] {
-  display: none;
 }
 
 .req-pass {
@@ -1018,4 +1018,24 @@
   border-radius: 12px;
   padding: 12px 22px;
   font-weight: 700;
+}
+
+/* Save / Print as PDF: print only the request ticket */
+@media print {
+  body * { visibility: hidden; }
+  .req-pass, .req-pass * { visibility: visible; }
+  .req-pass {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 360px;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* no red band behind the header on this page */
+body {
+  background: var(--bg);
 }

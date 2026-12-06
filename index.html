@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AlayDugo – Isang Patak, Isang Buhay</title>
   <link rel="icon" type="image/png" href="icons/favicon-circle.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/buttons.css">
   <link rel="stylesheet" href="css/navbar.css">
@@ -40,7 +43,7 @@
 
     <div class="container">
       <div class="hero-content">
-        <span class="tagline">Isang Patak, <em>Isang Buhay.</em></span>
+        <span class="tagline">Isang Patak, <em>Isang Buhay</em></span>
         <h1>Donate Blood, <span>Save Lives.</span></h1>
         <p>AlayDugo connects generous blood donors with people who need life-saving blood. One donation can make a difference.</p>
         <div class="hero-buttons">
@@ -60,56 +63,79 @@
       <p class="sub">Blood donation is a simple act that can help save lives and support people in need.</p>
 
       <div class="cards">
-        <div class="card">
-          <div class="icon"><img src="icons/heart.png" alt="Save lives"></div>
-          <h3>Save Lives</h3>
-          <p>Your blood donation can help patients who need blood emergencies, surgeries, and treatment.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><img src="icons/cross.png" alt="Help others"></div>
-          <h3>Help Others</h3>
-          <p>Supporting people facing serious medical conditions by giving them access to donated blood.</p>
-        </div>
-        <div class="card">
-          <div class="icon"><img src="icons/community.png" alt="Caring community"></div>
-          <h3>Build a Caring Community</h3>
-          <p>Encourage kindness and inspire others to become blood donors in your community.</p>
-        </div>
+        <article class="card">
+          <div class="card-face">
+            <span class="card-no">No. 01</span>
+            <h3>Save Lives</h3>
+            <p>Your blood donation can help patients who need blood emergencies, surgeries, and treatment.</p>
+          </div>
+        </article>
+        <article class="card card-dark">
+          <div class="card-face">
+            <span class="card-no">No. 02</span>
+            <h3>Help Others</h3>
+            <p>Supporting people facing serious medical conditions by giving them access to donated blood.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-face">
+            <span class="card-no">No. 03</span>
+            <h3>Build a Caring Community</h3>
+            <p>Encourage kindness and inspire others to become blood donors in your community.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- How it works -->
-  <section class="how" id="how">
+  <!-- Blood type chart -->
+  <section class="bt" id="bloodtype">
     <div class="container">
-      <span class="how-label">How It Works</span>
-      <h2>Five simple steps to save a life</h2>
+      <h2>Pick your blood type</h2>
+      <p class="sub">See who you can give blood to, and who can give blood to you. Not sure of your type? A first donation will tell you.</p>
 
-      <ol class="steps">
-        <li class="step active">
-          <span class="step-num">1</span>
-          <div class="step-icon"><img src="icons/step-register.png" alt=""></div>
-          <p>Register as a donor.</p>
+      <div class="bt-types" id="bt-types" role="group" aria-label="Blood type"></div>
+
+      <div class="bt-panels">
+        <div class="bt-panel">
+          <h3>You can give to</h3>
+          <div class="bt-chips" id="bt-give"></div>
+        </div>
+        <div class="bt-panel">
+          <h3>You can receive from</h3>
+          <div class="bt-chips" id="bt-get"></div>
+        </div>
+      </div>
+      <p class="bt-note" id="bt-note"></p>
+    </div>
+  </section>
+
+  <!-- What happens when you donate -->
+  <section class="hour" id="hour">
+    <div class="container">
+      <h2>Giving blood takes about an hour</h2>
+      <p class="sub">The donation itself is short. Most of the time goes to checks that keep you and the patient safe.</p>
+
+      <ol class="hour-steps">
+        <li>
+          <span class="hour-num">1</span>
+          <h3>Register</h3>
+          <p>Show a valid ID and fill out a short health form.</p>
         </li>
-        <li class="step">
-          <span class="step-num">2</span>
-          <div class="step-icon"><img src="icons/step-profile.png" alt=""></div>
-          <p>Complete your donor profile.</p>
+        <li>
+          <span class="hour-num">2</span>
+          <h3>Get screened</h3>
+          <p>Staff check your blood pressure, pulse, and hemoglobin, and ask a few private questions.</p>
         </li>
-        <li class="step">
-          <span class="step-num">3</span>
-          <div class="step-icon"><img src="icons/step-find.png" alt=""></div>
-          <p>Find blood donation opportunities or receive matching requests.</p>
+        <li>
+          <span class="hour-num">3</span>
+          <h3>Donate</h3>
+          <p>You sit or lie down while a bag fills. This takes about 10 to 15 minutes.</p>
         </li>
-        <li class="step">
-          <span class="step-num">4</span>
-          <div class="step-icon"><img src="icons/step-hospital.png" alt=""></div>
-          <p>Coordinate with the requesting hospital or authorized organization.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">5</span>
-          <div class="step-icon"><img src="icons/step-save.png" alt=""></div>
-          <p>Help save lives through blood donation.</p>
+        <li>
+          <span class="hour-num">4</span>
+          <h3>Rest and refuel</h3>
+          <p>Have a snack and a drink. Stay about 15 minutes before you leave.</p>
         </li>
       </ol>
     </div>
@@ -205,5 +231,6 @@
   <script src="js/script.js"></script>
   <script src="js/campaign.js"></script>
   <script src="js/hero.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
