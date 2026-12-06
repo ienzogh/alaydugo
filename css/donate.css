@@ -289,14 +289,22 @@
   .dn-center { padding: 64px 18px 16px; }
 }
 
-/* Eligibility icons: the PNG is used as a mask so it is always drawn in the site red */
-.dn-item .dn-ico { display: block; width: 52px; height: 52px; flex-shrink: 0; background: var(--primary); -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+/* Eligibility icons: use PNG masks so the icons keep the site's red color */
+.dn-item .dn-ico {
+  display: block;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  min-width: 52px;
+  flex-shrink: 0;
+  background: var(--primary);
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+  font-size: 0;
+}
 .ico-age { --ico: url("../icons/age.png"); }
 .ico-weight-scale { --ico: url("../icons/weight-scale.png"); }
 .ico-bed-rest { --ico: url("../icons/bed-rest.png"); }
 .ico-calendar-check { --ico: url("../icons/calendar-check.png"); }
 .ico-heart-pulse { --ico: url("../icons/heart-pulse.png"); }
 .ico-no-tattoos { --ico: url("../icons/no-tattoos.png"); }
-
-/* Keep the icon 52px wide: ".dn-item > span" would otherwise stretch it like the text */
-.dn-item > .dn-ico { flex: 0 0 52px; min-width: 52px; font-size: 0; }
