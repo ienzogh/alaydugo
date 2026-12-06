@@ -884,51 +884,24 @@
   display: none;
 }
 
-/* Submitted view */
-.req-done {
-  max-width: 480px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.req-done[hidden] {
-  display: none;
-}
-
-.req-done-icon {
-  width: 64px;
-  height: 64px;
-  margin: 4px auto 14px;
-  border-radius: 50%;
-  background: #E6F6EC;
-  color: #167a3e;
-  font-size: 32px;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-}
-
-.req-done h4 {
-  font-size: 22px;
-  margin-bottom: 6px;
-}
-
-.req-ref {
-  font-family: Consolas, monospace;
-  letter-spacing: 2px;
-  color: var(--primary);
-}
-
-.req-summary {
-  text-align: left;
-  background: var(--pink);
+/* Hospital photo in the request popup */
+.req-photo {
+  height: 160px;
+  margin-bottom: 16px;
   border-radius: 14px;
-  padding: 8px 18px;
-  margin: 16px 0 6px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
 }
 
-.req-done .modal-actions {
-  justify-content: center;
+.req-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.req-photo.off {
+  display: none;
 }
 
 @media (max-width: 800px) {

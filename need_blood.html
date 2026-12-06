@@ -138,6 +138,9 @@
       <div class="req-grid" id="req-main">
         <!-- Hospital information -->
         <aside class="req-info">
+          <div class="req-photo" id="rh-photo">
+            <img id="rh-img" alt="">
+          </div>
           <span class="req-label">Hospital</span>
           <h4 id="rh-name"></h4>
           <p class="req-area" id="rh-area"></p>
@@ -150,7 +153,6 @@
 
           <span class="req-label">Blood stock on hand</span>
           <div class="req-stock" id="rh-stock"></div>
-          <p class="req-note">Stock figures are sample data. Please call the hospital to confirm availability.</p>
         </aside>
 
         <!-- Request form -->
@@ -224,22 +226,9 @@
 
           <div class="modal-actions">
             <button type="button" class="btn modal-cancel">Cancel</button>
-            <button type="submit" class="btn modal-send">Submit Request</button>
+            <button type="submit" class="btn modal-send">Open in Gmail</button>
           </div>
         </form>
-      </div>
-
-      <!-- Shown after the request is submitted -->
-      <div class="req-done" id="req-done" hidden>
-        <div class="req-done-icon" aria-hidden="true">✓</div>
-        <h4>Request prepared</h4>
-        <p>Reference number <strong class="req-ref" id="rd-ref"></strong></p>
-        <dl class="req-facts req-summary" id="rd-summary"></dl>
-        <p class="req-note">This is a prototype, so nothing was sent yet. Use the button below to email this request to the hospital, or call them directly.</p>
-        <div class="modal-actions">
-          <button type="button" class="btn modal-cancel" id="rd-close">Close</button>
-          <button type="button" class="btn modal-send" id="rd-email">Email the hospital</button>
-        </div>
       </div>
     </div>
   </div>
