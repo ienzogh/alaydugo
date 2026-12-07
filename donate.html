@@ -304,10 +304,10 @@
             <div>
               <label for="city">City or Municipality</label>
               <div class="dn-city">
-                <input type="text" id="city" list="city-list" value="Cebu City" autocomplete="off">
-                <button type="submit" class="dn-ghost">Search</button>
+                <input type="text" id="city" value="" placeholder="e.g. Mandaue City" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="city-suggest" aria-autocomplete="list">
+                <button type="submit" class="dn-city-btn">Search</button>
+                <ul class="dn-suggest" id="city-suggest" role="listbox" hidden></ul>
               </div>
-              <datalist id="city-list"></datalist>
             </div>
             <div>
               <div class="dn-radius"><label for="radius">Search Radius</label><output id="radius-out">20 km</output></div>
@@ -423,7 +423,7 @@
 
       <div class="footer-bottom">
         <p><strong>Important:</strong> AlayDugo is a community based platform. It is not a hospital or a licensed blood bank. For urgent blood needs, contact your hospital or an authorized blood service facility (such as the Philippine Red Cross) immediately. Blood compatibility and donor eligibility are assessed only by qualified healthcare professionals.</p>
-        <p>© 2026 AlayDugo – Isang Patak, Isang Buhay.</p>
+        <p><center>© 2026 AlayDugo – Isang Patak, Isang Buhay. </center></p>
       </div>
     </div>
   </footer>

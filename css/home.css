@@ -367,44 +367,116 @@
 
 /* What happens when you donate */
 .hour {
-  padding: 70px 0 80px;
+  padding: 90px 0;
+  background: #fff;
 }
 
+.hour-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 48px;
+}
+
+.hour-big {
+  font-family: "Oswald", Impact, sans-serif;
+  font-size: 180px;
+  font-weight: 700;
+  line-height: .8;
+  color: var(--primary);
+}
+
+.hour-big small {
+  font-size: 22px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-left: 8px;
+}
+
+.hour-head h2 {
+  font-family: "Oswald", Impact, sans-serif;
+  font-size: 48px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.hour-head .sub {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* column widths match the minutes: 10 / 20 / 15 / 15 */
 .hour-steps {
   list-style: none;
-  margin: 44px 0 0;
+  margin: 56px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  grid-template-columns: 10fr 20fr 15fr 15fr;
+  gap: 6px;
 }
 
 .hour-steps li {
-  border-top: 3px solid var(--secondary);
-  padding-top: 20px;
+  border-top: 12px solid #EDE6E6;
+  padding: 22px 20px 0 0;
+}
+
+.hour-steps li.is-key {
+  border-top-color: var(--primary);
 }
 
 .hour-num {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #fff;
-  font-weight: 800;
-  font-size: 15px;
+  font-family: "Oswald", sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hour-steps li.is-key .hour-num {
+  color: var(--primary);
 }
 
 .hour-steps h3 {
-  font-size: 18px;
-  margin: 16px 0 6px;
+  font-family: "Oswald", Impact, sans-serif;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 10px 0 6px;
 }
 
 .hour-steps p {
+  margin: 0;
   font-size: 14px;
   color: var(--muted);
-  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .hour-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .hour-big { font-size: 110px; }
+  .hour-head h2 { font-size: 32px; }
+
+  .hour-steps {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hour-steps li {
+    border-top: 0;
+    border-left: 6px solid #EDE6E6;
+    padding: 0 0 0 20px;
+  }
+
+  .hour-steps li.is-key {
+    border-left-color: var(--primary);
+  }
 }
 
 /* Call to Action Section */
