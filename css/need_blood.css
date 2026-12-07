@@ -13,12 +13,6 @@
   color: var(--muted);
 }
 
-.donor-count {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 28px 0 14px;
-}
-
 .fb-intro {
   padding: 56px 0 8px;
   text-align: center;
@@ -430,10 +424,6 @@
   padding-left: 18px;
 }
 
-.cg-table thead th.sel {
-  background: #FDE7E9;
-}
-
 .cg-table tr.sel th,
 .cg-table tr.sel td {
   background: #FDEEF0;
@@ -458,7 +448,7 @@
 }
 
 .cg-table td.no {
-  color: #bbb;
+  color: #aaa;
 }
 
 /* City search suggestions */
@@ -525,16 +515,6 @@
   height: 22px;
   object-fit: contain;
   margin: 0 auto;
-}
-
-.cg-table td.yes {
-  font-size: 14px;
-}
-
-.cg-table td.no {
-  font-size: 14px;
-  color: #aaa;
-  font-weight: 500;
 }
 
 .fb-city .fb-city-btn {
@@ -1033,9 +1013,4 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-}
-
-/* no red band behind the header on this page */
-body {
-  background: var(--bg);
 }

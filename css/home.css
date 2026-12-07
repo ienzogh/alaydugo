@@ -1,24 +1,5 @@
 /* Home page */
 
-/* Logo */
-.know-logo {
-  position: relative;
-  display: block;
-  flex-shrink: 0;
-  border-radius: 50%;
-  overflow: hidden;
-}
-
-.know-logo img {
-  position: absolute;
-  display: block;
-  max-width: none;
-  width: 209.84%;
-  height: auto;
-  left: -54.92%;
-  top: -21.52%;
-}
-
 /* Hero Section: full-width picture slideshow (runs behind the floating header) */
 .hero {
   position: relative;
@@ -26,8 +7,8 @@
   display: flex;
   align-items: center;
   min-height: 620px;
-  margin-top: calc(-1 * (var(--nav-h) + 12px));
-  padding: calc(var(--nav-h) + 12px + 80px) 0 110px;
+  margin-top: calc(-1 * var(--nav-space));
+  padding: calc(var(--nav-space) + 80px) 0 110px;
   background: var(--grad); /* shows until your pictures are added */
   color: #fff;
 }
@@ -165,7 +146,6 @@
   font-weight: 500;
 }
 
-
 /* Cards: a hand of playing cards that fans out when you scroll to it */
 .cards {
   display: flex;
@@ -286,10 +266,6 @@
 .bt {
   padding: 70px 0;
   background: #FCFCFD;
-}
-
-.bt-types {
-  grid-template-columns: repeat(2, 1fr);
 }
 
 .bt h2,
@@ -431,47 +407,6 @@
   margin: 0;
 }
 
-/* Know Section */
-.know {
-  padding: 60px 0;
-  background: #FCFCFD;
-}
-
-.know .container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-.know-logo {
-  width: 340px;
-  height: 340px;
-  justify-self: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,.08);
-}
-
-.know h2 {
-  font-size: 36px;
-  font-weight: 900;
-  margin: 0 0 24px;
-}
-
-.know h3 {
-  font-size: 18px;
-  margin-bottom: 6px;
-}
-
-.know p {
-  color: var(--muted);
-  max-width: 440px;
-  margin-bottom: 22px;
-}
-
-.know .btn {
-  margin-top: 8px;
-}
-
 /* Call to Action Section */
 .cta-section {
   padding: 0 0 60px;
@@ -506,32 +441,16 @@
   box-shadow: 0 2px 10px rgba(0,0,0,.06);
 }
 
-
 @media (max-width: 800px) {
-
-  .know .container {
-    grid-template-columns: 1fr;
-  }
-
-  .know-logo {
-    width: 240px;
-    height: 240px;
-  }
-
 
   .hero {
     min-height: 560px;
-    margin-top: calc(-1 * (var(--nav-h) + 8px));
-    padding: calc(var(--nav-h) + 8px + 56px) 0 90px;
+    padding: calc(var(--nav-space) + 56px) 0 90px;
   }
 
   .hero::after {
     background: linear-gradient(180deg, rgba(90, 0, 0, .8) 0%, rgba(90, 0, 0, .6) 100%);
   }
-
-
-
-
 
   .hero h1 {
     font-size: 40px;
@@ -554,10 +473,6 @@
   .bt h2,
   .hour h2 {
     font-size: 28px;
-  }
-
-  .bt-types {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .bt-panels,
@@ -767,7 +682,6 @@
   margin-top: 28px;
   color: var(--muted);
 }
-
 
 @media (max-width: 800px) {
   .campaigns h2 {

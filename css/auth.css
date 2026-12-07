@@ -33,40 +33,6 @@
   margin-bottom: 6px;
 }
 
-.role {
-  display: block;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  padding: 14px 16px;
-  cursor: pointer;
-  transition: background .2s, border-color .2s;
-}
-
-.role input {
-  display: block;
-  margin: 0 auto 8px;
-  accent-color: var(--primary);
-}
-
-.role strong {
-  display: block;
-  font-size: 14px;
-}
-
-.role span {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.role.selected {
-  background: var(--pink);
-  border-color: var(--primary);
-}
-
-.auth-card a.red {
-  color: var(--primary);
-}
-
 .btn-auth {
   display: block;
   width: 100%;

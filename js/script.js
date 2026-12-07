@@ -19,6 +19,11 @@ function getUser() {
 
 var currentUser = getUser();
 
+// Remember the last page visited (not the login page), so logging in can return there
+if (!/auth\.html$/.test(window.location.pathname)) {
+  try { sessionStorage.setItem("alaydugo_return", window.location.pathname.split("/").pop() || "index.html"); } catch (e) {}
+}
+
 // Admin accounts no longer exist: sign out any old admin login saved in this browser
 if (currentUser && currentUser.role === "admin") {
   try { localStorage.removeItem("alaydugo_user"); } catch (e) {}
@@ -67,17 +72,11 @@ function openLogoutConfirm() {
     });
     document.getElementById("logout-yes").addEventListener("click", function () {
       try { localStorage.removeItem("alaydugo_user"); localStorage.removeItem("alaydugo_elig"); localStorage.removeItem("alaydugo_camps"); localStorage.removeItem("alaydugo_search"); } catch (err) {}
-      (window.goTo || function (u) { window.location.href = u; })("index.html");
+      goTo("index.html");
     });
   }
 
   box.classList.add("open");
-}
-
-// Nav: no Register button once logged in
-var registerLink = document.querySelector(".nav .btn-red");
-if (registerLink && currentUser) {
-  registerLink.parentNode.hidden = true;
 }
 
 // Home page: hide the whole "Your Blood Can Save Someone's Life" banner once logged in
@@ -202,37 +201,10 @@ function showToast(message) {
   });
 })();
 
-// Scroll reveal for about team css
-const revealEls = document.querySelectorAll('.reveal');
-
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      } else {
-        entry.target.classList.remove('visible');
-      }
-    });
-  }, { threshold: 0.2 });
-
-  revealEls.forEach(el => observer.observe(el));
-} else {
-  revealEls.forEach(el => el.classList.add('visible'));
-}
-
-const vgmo = document.querySelector('.vgmo');
-if (vgmo) {
-  new IntersectionObserver(([entry]) => {
-    vgmo.classList.toggle('in-view', entry.isIntersecting);
-  }, { threshold: 0.2 }).observe(vgmo);
-}
-
 // ===== Page transitions: red progress line, sliding nav line, fades and scroll animations =====
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var NAV_FLAG = "alaydugo_nav";       // set while leaving a page, so the next page continues the line
-  var LINE_KEY = "alaydugo_navline";   // where the nav line was on the previous page
   var leaving = false;
 
   function store(key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
@@ -303,17 +275,12 @@ if (vgmo) {
     drop(NAV_FLAG);
   });
 
-  // ---- red line that slides between the nav links from page to page ----
+  // ---- mark the current page in the nav ----
   var links = document.getElementById("links");
   if (links) {
-    var current = null;
     links.querySelectorAll("a:not(.btn)").forEach(function (a) {
-      if (a.pathname === window.location.pathname) {
-        current = a;
-        a.setAttribute("aria-current", "page");
-      }
+      if (a.pathname === window.location.pathname) a.setAttribute("aria-current", "page");
     });
-
   }
 
   // ---- scroll animations: sections rise in as they come into view ----
@@ -373,4 +340,101 @@ if (vgmo) {
   // wait until every script has built its content (campaign cards, etc.)
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupReveal);
   else setupReveal();
+})();
+
+// ===== About Us page (about.html): scroll animations, contact form popup and the "Other" subject box =====
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canWatch = "IntersectionObserver" in window;
+
+  // ---- Scroll animations ----
+  // Each section animates in once, the first time it scrolls into view, and then stays visible.
+  function revealOnce(elements, className, threshold) {
+    if (!elements.length) return;
+    if (reduce || !canWatch) {
+      elements.forEach(function (el) { el.classList.add(className); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add(className);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: threshold });
+    elements.forEach(function (el) { io.observe(el); });
+  }
+
+  // Our Story and Meet the Team
+  revealOnce(Array.prototype.slice.call(document.querySelectorAll(".reveal")), "visible", 0.15);
+
+  // Our Core Values
+  revealOnce(Array.prototype.slice.call(document.querySelectorAll(".vgmo")), "in-view", 0.15);
+
+  // Contact section: the banner and the three cards
+  var contact = document.getElementById("contact");
+  if (contact && !reduce && canWatch) {
+    contact.classList.add("anim-ready");
+    revealOnce(
+      Array.prototype.slice.call(contact.querySelectorAll(".contact-banner-text, .contact-banner-image, .contact-card")),
+      "contact-in",
+      0.15
+    );
+  }
+
+  // ---- Contact form: success popup ----
+  var form = document.getElementById("contact-form");
+  var popup = document.getElementById("contact-success");
+  var closeBtn = document.getElementById("success-close");
+  if (!form || !popup || !closeBtn) return;
+
+  function openPopup() {
+    popup.classList.add("show");
+    popup.setAttribute("aria-hidden", "false");
+    closeBtn.focus();
+  }
+
+  function closePopup() {
+    popup.classList.remove("show");
+    popup.setAttribute("aria-hidden", "true");
+  }
+
+  // Frontend prototype: the message is not sent anywhere yet.
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    form.reset();
+    openPopup();
+  });
+
+  closeBtn.addEventListener("click", closePopup);
+  popup.addEventListener("click", function (e) {
+    if (e.target === popup) closePopup();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && popup.classList.contains("show")) closePopup();
+  });
+
+  // ---- "Other" subject: show a text box so the person can type their own subject ----
+  var subject = document.getElementById("contact-subject");
+  var other = document.getElementById("contact-subject-other");
+  if (!subject || !other) return;
+
+  function syncOther() {
+    var isOther = subject.value === "Other";
+    other.hidden = !isOther;
+    other.required = isOther;
+    if (!isOther) other.value = "";
+  }
+
+  subject.addEventListener("change", function () {
+    syncOther();
+    if (subject.value === "Other") other.focus();
+  });
+  form.addEventListener("reset", function () {
+    setTimeout(syncOther, 0); // after the form has finished resetting
+  });
 })();
