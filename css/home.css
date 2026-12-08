@@ -1,24 +1,5 @@
 /* Home page */
 
-/* Logo */
-.know-logo {
-  position: relative;
-  display: block;
-  flex-shrink: 0;
-  border-radius: 50%;
-  overflow: hidden;
-}
-
-.know-logo img {
-  position: absolute;
-  display: block;
-  max-width: none;
-  width: 209.84%;
-  height: auto;
-  left: -54.92%;
-  top: -21.52%;
-}
-
 /* Hero Section: full-width picture slideshow (runs behind the floating header) */
 .hero {
   position: relative;
@@ -26,8 +7,8 @@
   display: flex;
   align-items: center;
   min-height: 620px;
-  margin-top: calc(-1 * (var(--nav-h) + 12px));
-  padding: calc(var(--nav-h) + 12px + 80px) 0 110px;
+  margin-top: calc(-1 * var(--nav-space));
+  padding: calc(var(--nav-space) + 80px) 0 110px;
   background: var(--grad); /* shows until your pictures are added */
   color: #fff;
 }
@@ -165,7 +146,6 @@
   font-weight: 500;
 }
 
-
 /* Cards: a hand of playing cards that fans out when you scroll to it */
 .cards {
   display: flex;
@@ -288,10 +268,6 @@
   background: #FCFCFD;
 }
 
-.bt-types {
-  grid-template-columns: repeat(2, 1fr);
-}
-
 .bt h2,
 .hour h2 {
   font-size: 36px;
@@ -391,85 +367,116 @@
 
 /* What happens when you donate */
 .hour {
-  padding: 70px 0 80px;
+  padding: 90px 0;
+  background: #fff;
 }
 
+.hour-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 48px;
+}
+
+.hour-big {
+  font-family: "Oswald", Impact, sans-serif;
+  font-size: 180px;
+  font-weight: 700;
+  line-height: .8;
+  color: var(--primary);
+}
+
+.hour-big small {
+  font-size: 22px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-left: 8px;
+}
+
+.hour-head h2 {
+  font-family: "Oswald", Impact, sans-serif;
+  font-size: 48px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.hour-head .sub {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* column widths match the minutes: 10 / 20 / 15 / 15 */
 .hour-steps {
   list-style: none;
-  margin: 44px 0 0;
+  margin: 56px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  grid-template-columns: 10fr 20fr 15fr 15fr;
+  gap: 6px;
 }
 
 .hour-steps li {
-  border-top: 3px solid var(--secondary);
-  padding-top: 20px;
+  border-top: 12px solid #EDE6E6;
+  padding: 22px 20px 0 0;
+}
+
+.hour-steps li.is-key {
+  border-top-color: var(--primary);
 }
 
 .hour-num {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #fff;
-  font-weight: 800;
-  font-size: 15px;
+  font-family: "Oswald", sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hour-steps li.is-key .hour-num {
+  color: var(--primary);
 }
 
 .hour-steps h3 {
-  font-size: 18px;
-  margin: 16px 0 6px;
+  font-family: "Oswald", Impact, sans-serif;
+  font-size: 22px;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 10px 0 6px;
 }
 
 .hour-steps p {
+  margin: 0;
   font-size: 14px;
   color: var(--muted);
-  margin: 0;
 }
 
-/* Know Section */
-.know {
-  padding: 60px 0;
-  background: #FCFCFD;
-}
+@media (max-width: 800px) {
+  .hour-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
 
-.know .container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
-}
+  .hour-big { font-size: 110px; }
+  .hour-head h2 { font-size: 32px; }
 
-.know-logo {
-  width: 340px;
-  height: 340px;
-  justify-self: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,.08);
-}
+  .hour-steps {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 
-.know h2 {
-  font-size: 36px;
-  font-weight: 900;
-  margin: 0 0 24px;
-}
+  .hour-steps li {
+    border-top: 0;
+    border-left: 6px solid #EDE6E6;
+    padding: 0 0 0 20px;
+  }
 
-.know h3 {
-  font-size: 18px;
-  margin-bottom: 6px;
-}
-
-.know p {
-  color: var(--muted);
-  max-width: 440px;
-  margin-bottom: 22px;
-}
-
-.know .btn {
-  margin-top: 8px;
+  .hour-steps li.is-key {
+    border-left-color: var(--primary);
+  }
 }
 
 /* Call to Action Section */
@@ -506,32 +513,16 @@
   box-shadow: 0 2px 10px rgba(0,0,0,.06);
 }
 
-
 @media (max-width: 800px) {
-
-  .know .container {
-    grid-template-columns: 1fr;
-  }
-
-  .know-logo {
-    width: 240px;
-    height: 240px;
-  }
-
 
   .hero {
     min-height: 560px;
-    margin-top: calc(-1 * (var(--nav-h) + 8px));
-    padding: calc(var(--nav-h) + 8px + 56px) 0 90px;
+    padding: calc(var(--nav-space) + 56px) 0 90px;
   }
 
   .hero::after {
     background: linear-gradient(180deg, rgba(90, 0, 0, .8) 0%, rgba(90, 0, 0, .6) 100%);
   }
-
-
-
-
 
   .hero h1 {
     font-size: 40px;
@@ -554,10 +545,6 @@
   .bt h2,
   .hour h2 {
     font-size: 28px;
-  }
-
-  .bt-types {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .bt-panels,
@@ -767,7 +754,6 @@
   margin-top: 28px;
   color: var(--muted);
 }
-
 
 @media (max-width: 800px) {
   .campaigns h2 {

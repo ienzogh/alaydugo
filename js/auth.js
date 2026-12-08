@@ -10,6 +10,13 @@ function getSavedAccounts() {
   try { return JSON.parse(localStorage.getItem("alaydugo_accounts")) || []; } catch (err) { return []; }
 }
 
+// After logging in or registering, go back to the page the person came from
+function returnPage() {
+  var page = "";
+  try { page = sessionStorage.getItem("alaydugo_return") || ""; } catch (err) {}
+  return /^[\w-]+\.html$/.test(page) ? page : "donate.html";
+}
+
 // Switch between Log In, Register and Forgot Password using the page link (#login, #register, #forgot)
 var views = ["login", "register", "forgot"];
 var titles = { login: "Log In", register: "Create Account", forgot: "Forgot Password" };
@@ -59,7 +66,7 @@ citySel.addEventListener("change", function () {
   if (citySel.value) addOptions(barangaySel, ADDRESSES[citySel.value]);
 });
 
-// Forms do nothing yet (no database)
+// Consent checkbox: hide the error once it is ticked
 var consent = document.getElementById("reg-consent");
 var consentError = document.getElementById("consent-error");
 
@@ -84,7 +91,7 @@ document.querySelectorAll(".auth-card form").forEach(function (form) {
           localStorage.removeItem("alaydugo_elig"); localStorage.removeItem("alaydugo_search");
           localStorage.setItem("alaydugo_user", JSON.stringify({ role: account.role, name: account.name, email: account.email }));
         } catch (err) {}
-        (window.goTo || function (u) { window.location.href = u; })("donate.html");
+        goTo(returnPage());
       } else {
         document.getElementById("login-error").hidden = false;
       }
@@ -133,7 +140,7 @@ document.querySelectorAll(".auth-card form").forEach(function (form) {
         localStorage.removeItem("alaydugo_elig"); localStorage.removeItem("alaydugo_search");
         localStorage.setItem("alaydugo_user", JSON.stringify({ role: "user", name: name, email: email }));
       } catch (err) {}
-      (window.goTo || function (u) { window.location.href = u; })("donate.html");
+      goTo(returnPage());
       return;
     }
 

@@ -9,7 +9,7 @@
       id: "sample-1",
       title: "Community Blood Donation Drive",
       image: "sample_pics/sample1.jpg",
-      date: "2026-12-05",
+      date: "2026-12-19",
       organizer: "AlayDugo Volunteers",
       start: "08:00",
       end: "15:00",
@@ -123,7 +123,7 @@
     btn.addEventListener("click", function () {
       if (!getUser()) {
         showToast("Please log in to register for a campaign.");
-        setTimeout(function () { (window.goTo || function (u) { window.location.href = u; })("auth.html#login"); }, 900);
+        setTimeout(function () { goTo("auth.html#login"); }, 900);
         return;
       }
       if (regs.indexOf(c.id) !== -1) { askCancel(c, function () { regs.splice(regs.indexOf(c.id), 1); saveRegs(); label(); showToast("Registration cancelled"); }); return; }

@@ -13,12 +13,6 @@
   color: var(--muted);
 }
 
-.donor-count {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 28px 0 14px;
-}
-
 .fb-intro {
   padding: 56px 0 8px;
   text-align: center;
@@ -294,173 +288,6 @@
   background: #1a73e8;
 }
 
-/* Blood compatibility table */
-.cg {
-  margin-top: 60px;
-  background: #fff;
-  border: 1px solid #eee;
-  border-radius: 22px;
-  padding: 30px 32px;
-  box-shadow: 0 6px 24px rgba(0,0,0,.05);
-}
-
-.cg-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-.cg-top h2 {
-  font-size: 24px;
-  font-weight: 800;
-}
-
-.cg-top p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.cg-types {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.cg-type {
-  border: 1px solid #ebebeb;
-  background: #fff;
-  border-radius: 8px;
-  padding: 7px 14px;
-  font: inherit;
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background .2s, color .2s;
-}
-
-.cg-type:hover {
-  background: var(--pink);
-}
-
-.cg-type.on {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-}
-
-.cg-profile {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  background: var(--pink);
-  border-radius: 16px;
-  padding: 22px 26px;
-  margin-bottom: 24px;
-}
-
-.cg-badge {
-  background: var(--primary);
-  color: #fff;
-  font-size: 24px;
-  font-weight: 800;
-  border-radius: 14px;
-  min-width: 78px;
-  height: 66px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.cg-profile h3 {
-  color: var(--primary);
-  font-size: 19px;
-  margin-bottom: 2px;
-}
-
-.cg-profile p {
-  font-size: 15px;
-}
-
-.cg-line {
-  margin-top: 8px;
-  font-size: 15px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-}
-
-.cg-pair {
-  display: inline-block;
-}
-
-.cg-from {
-  color: #167a3e;
-  font-weight: 700;
-}
-
-.cg-scroll {
-  overflow-x: auto;
-}
-
-.cg-table {
-  width: 100%;
-  min-width: 720px;
-  border-collapse: collapse;
-}
-
-.cg-table th,
-.cg-table td {
-  padding: 14px 10px;
-  text-align: center;
-  border-bottom: 1px solid #eee;
-  font-size: 15px;
-}
-
-.cg-table thead th {
-  background: #f1f4f8;
-  font-weight: 700;
-}
-
-.cg-table thead th:first-child,
-.cg-table tbody th {
-  text-align: left;
-  padding-left: 18px;
-}
-
-.cg-table thead th.sel {
-  background: #FDE7E9;
-}
-
-.cg-table tr.sel th,
-.cg-table tr.sel td {
-  background: #FDEEF0;
-}
-
-.cg-table tr.sel td.yes {
-  background: #E8F8EE;
-}
-
-.cg-rowtype {
-  display: inline-block;
-  background: var(--pink);
-  color: var(--primary);
-  font-weight: 800;
-  border-radius: 8px;
-  padding: 5px 12px;
-}
-
-.cg-table td.yes {
-  color: #167a3e;
-  font-weight: 800;
-}
-
-.cg-table td.no {
-  color: #bbb;
-}
-
 /* City search suggestions */
 .fb-city {
   position: relative;
@@ -525,16 +352,6 @@
   height: 22px;
   object-fit: contain;
   margin: 0 auto;
-}
-
-.cg-table td.yes {
-  font-size: 14px;
-}
-
-.cg-table td.no {
-  font-size: 14px;
-  color: #aaa;
-  font-weight: 500;
 }
 
 .fb-city .fb-city-btn {
@@ -1033,9 +850,4 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-}
-
-/* no red band behind the header on this page */
-body {
-  background: var(--bg);
 }
