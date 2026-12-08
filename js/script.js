@@ -19,6 +19,11 @@ function getUser() {
 
 var currentUser = getUser();
 
+// Remember the last page visited (not the login page), so logging in can return there
+if (!/auth\.html$/.test(window.location.pathname)) {
+  try { sessionStorage.setItem("alaydugo_return", window.location.pathname.split("/").pop() || "index.html"); } catch (e) {}
+}
+
 // Admin accounts no longer exist: sign out any old admin login saved in this browser
 if (currentUser && currentUser.role === "admin") {
   try { localStorage.removeItem("alaydugo_user"); } catch (e) {}
@@ -67,17 +72,11 @@ function openLogoutConfirm() {
     });
     document.getElementById("logout-yes").addEventListener("click", function () {
       try { localStorage.removeItem("alaydugo_user"); localStorage.removeItem("alaydugo_elig"); localStorage.removeItem("alaydugo_camps"); localStorage.removeItem("alaydugo_search"); } catch (err) {}
-      (window.goTo || function (u) { window.location.href = u; })("index.html");
+      goTo("index.html");
     });
   }
 
   box.classList.add("open");
-}
-
-// Nav: no Register button once logged in
-var registerLink = document.querySelector(".nav .btn-red");
-if (registerLink && currentUser) {
-  registerLink.parentNode.hidden = true;
 }
 
 // Home page: hide the whole "Your Blood Can Save Someone's Life" banner once logged in
@@ -202,37 +201,10 @@ function showToast(message) {
   });
 })();
 
-// Scroll reveal for about team css
-const revealEls = document.querySelectorAll('.reveal');
-
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      } else {
-        entry.target.classList.remove('visible');
-      }
-    });
-  }, { threshold: 0.2 });
-
-  revealEls.forEach(el => observer.observe(el));
-} else {
-  revealEls.forEach(el => el.classList.add('visible'));
-}
-
-const vgmo = document.querySelector('.vgmo');
-if (vgmo) {
-  new IntersectionObserver(([entry]) => {
-    vgmo.classList.toggle('in-view', entry.isIntersecting);
-  }, { threshold: 0.2 }).observe(vgmo);
-}
-
 // ===== Page transitions: red progress line, sliding nav line, fades and scroll animations =====
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var NAV_FLAG = "alaydugo_nav";       // set while leaving a page, so the next page continues the line
-  var LINE_KEY = "alaydugo_navline";   // where the nav line was on the previous page
   var leaving = false;
 
   function store(key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
@@ -303,17 +275,12 @@ if (vgmo) {
     drop(NAV_FLAG);
   });
 
-  // ---- red line that slides between the nav links from page to page ----
+  // ---- mark the current page in the nav ----
   var links = document.getElementById("links");
   if (links) {
-    var current = null;
     links.querySelectorAll("a:not(.btn)").forEach(function (a) {
-      if (a.pathname === window.location.pathname) {
-        current = a;
-        a.setAttribute("aria-current", "page");
-      }
+      if (a.pathname === window.location.pathname) a.setAttribute("aria-current", "page");
     });
-
   }
 
   // ---- scroll animations: sections rise in as they come into view ----
@@ -373,4 +340,216 @@ if (vgmo) {
   // wait until every script has built its content (campaign cards, etc.)
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupReveal);
   else setupReveal();
+})();
+
+// ===== About Us page (about.html): scroll animations, contact form popup and the "Other" subject box =====
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canWatch = "IntersectionObserver" in window;
+
+  // ---- Scroll animations ----
+  // Each section animates in once, the first time it scrolls into view, and then stays visible.
+  function revealOnce(elements, className, threshold) {
+    if (!elements.length) return;
+    if (reduce || !canWatch) {
+      elements.forEach(function (el) { el.classList.add(className); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add(className);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: threshold });
+    elements.forEach(function (el) { io.observe(el); });
+  }
+
+  // Our Story and Meet the Team
+  revealOnce(Array.prototype.slice.call(document.querySelectorAll(".reveal")), "visible", 0.15);
+
+  // Our Core Values
+  revealOnce(Array.prototype.slice.call(document.querySelectorAll(".vgmo")), "in-view", 0.15);
+
+  // Contact section: the banner and the three cards
+  var contact = document.getElementById("contact");
+  if (contact && !reduce && canWatch) {
+    contact.classList.add("anim-ready");
+    revealOnce(
+      Array.prototype.slice.call(contact.querySelectorAll(".contact-banner-text, .contact-banner-image, .contact-card")),
+      "contact-in",
+      0.15
+    );
+  }
+
+  // ---- Contact form: success popup ----
+  var form = document.getElementById("contact-form");
+  var popup = document.getElementById("contact-success");
+  var closeBtn = document.getElementById("success-close");
+  if (!form || !popup || !closeBtn) return;
+
+  function openPopup() {
+    popup.classList.add("show");
+    popup.setAttribute("aria-hidden", "false");
+    closeBtn.focus();
+  }
+
+  function closePopup() {
+    popup.classList.remove("show");
+    popup.setAttribute("aria-hidden", "true");
+  }
+
+  // Frontend prototype: the message is not sent anywhere yet.
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    form.reset();
+    openPopup();
+  });
+
+  closeBtn.addEventListener("click", closePopup);
+  popup.addEventListener("click", function (e) {
+    if (e.target === popup) closePopup();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && popup.classList.contains("show")) closePopup();
+  });
+
+  // ---- "Other" subject: show a text box so the person can type their own subject ----
+  var subject = document.getElementById("contact-subject");
+  var other = document.getElementById("contact-subject-other");
+  if (!subject || !other) return;
+
+  function syncOther() {
+    var isOther = subject.value === "Other";
+    other.hidden = !isOther;
+    other.required = isOther;
+    if (!isOther) other.value = "";
+  }
+
+  subject.addEventListener("change", function () {
+    syncOther();
+    if (subject.value === "Other") other.focus();
+  });
+  form.addEventListener("reset", function () {
+    setTimeout(syncOther, 0); // after the form has finished resetting
+  });
+})();
+// ===== Card spotlight (design only): a soft light follows the mouse over the cards =====
+// It just tells the CSS where the mouse is, using two variables: --mx and --my.
+// The glow itself is drawn in css/theme.css (section "SPOTLIGHT").
+(function () {
+  // Phones and tablets have no mouse, so skip it there
+  if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
+
+  // Every box that gets the glow
+  var BOXES = ".bt-panel, .camp-card, .fb-card, .dn-center, .member, .hour-steps li, .vgmo .card, " +
+              ".contact-card, .gate-card, .auth-card, .dn-item, .camp-filters, .fb-search";
+
+  document.addEventListener("pointermove", function (e) {
+    var box = e.target.closest ? e.target.closest(BOXES) : null;
+    if (!box) return;
+    var r = box.getBoundingClientRect();
+    box.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    box.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+})();
+
+// ===== Home page: click a "Why Donate Blood?" card to read it in a popup =====
+(function () {
+  var cards = document.querySelectorAll(".why .card");
+  if (!cards.length) return;
+
+  var current = 0;        // which card is showing in the popup
+  var opener = null;      // the card that was clicked (focus goes back to it on close)
+
+  // Build the popup once (it reuses the site's .modal styles)
+  var box = document.createElement("div");
+  box.className = "modal why-modal";
+  box.innerHTML =
+    '<div class="modal-box why-box" role="dialog" aria-modal="true" aria-labelledby="why-title">' +
+      '<button type="button" class="modal-x" aria-label="Close">×</button>' +
+      '<div class="why-body">' +
+        '<span class="why-no" id="why-no"></span>' +
+        '<h3 id="why-title"></h3>' +
+        '<p id="why-text"></p>' +
+      '</div>' +
+      '<div class="why-nav">' +
+        '<button type="button" class="why-arrow why-prev" aria-label="Previous">‹</button>' +
+        '<div class="why-dots"></div>' +
+        '<button type="button" class="why-arrow why-next" aria-label="Next">›</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(box);
+
+  var dialog = box.querySelector(".why-box");
+  var body = box.querySelector(".why-body");
+  var dotsBox = box.querySelector(".why-dots");
+  var dots = [];
+
+  // One dot per card
+  cards.forEach(function (c, i) {
+    var d = document.createElement("button");
+    d.type = "button";
+    d.className = "why-dot";
+    d.setAttribute("aria-label", "Show card " + (i + 1));
+    d.addEventListener("click", function () { show(i); });
+    dotsBox.appendChild(d);
+    dots.push(d);
+  });
+
+  // Fill the popup with the text of card number n (the text is copied from the page)
+  function show(n) {
+    current = (n + cards.length) % cards.length;
+    var card = cards[current];
+    document.getElementById("why-no").textContent = card.querySelector(".card-no").textContent;
+    document.getElementById("why-title").textContent = card.querySelector("h3").textContent;
+    document.getElementById("why-text").textContent = card.querySelector("p").textContent;
+    dialog.classList.toggle("why-dark", card.classList.contains("card-dark"));
+    dots.forEach(function (d, i) {
+      d.classList.toggle("on", i === current);
+      d.setAttribute("aria-current", i === current ? "true" : "false");
+    });
+    // restart the small slide-in animation
+    body.classList.remove("why-swap");
+    void body.offsetWidth;
+    body.classList.add("why-swap");
+  }
+
+  function open(n) {
+    opener = cards[n];
+    show(n);
+    box.classList.add("open");
+    box.querySelector(".modal-x").focus();
+  }
+
+  function close() {
+    if (!box.classList.contains("open")) return;
+    box.classList.remove("open");
+    if (opener) opener.focus();
+  }
+
+  // Make each card clickable and keyboard friendly
+  cards.forEach(function (card, i) {
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.addEventListener("click", function () { open(i); });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); }
+    });
+  });
+
+  box.querySelector(".why-prev").addEventListener("click", function () { show(current - 1); });
+  box.querySelector(".why-next").addEventListener("click", function () { show(current + 1); });
+  box.querySelector(".modal-x").addEventListener("click", close);
+  box.addEventListener("click", function (e) { if (e.target === box) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!box.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
 })();

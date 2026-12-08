@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/shared.css">
   <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 
 <body>
@@ -32,18 +33,18 @@
 
   <!-- Header banner -->
   <div class="header">
-    <img src="sample_pics/about_logo.png" alt="about_header" class="about-header">
+    <img src="sample_pics/about_logo.png" alt="" class="about-header">
     <div class="details-header">
-      <h1><BR> GET TO KNOW US </h1>
+      <h1>GET TO KNOW US</h1>
     </div>
   </div>
 
   <!-- Details for story -->
-  <section class="story"><br>
+  <section class="story">
     <div class="container reveal">
-      <div class="container story-grid">
+      <div class="story-grid">
         <div class="story-img">
-          <img src="sample_pics/blood.jpg" alt="AlayDugo logo">
+          <img src="sample_pics/blood.jpg" alt="Blood donation">
         </div>
 
         <div class="story-text">
@@ -54,7 +55,7 @@
 
           <p>The name AlayDugo comes from the Filipino words "Alay," meaning offering, and "Dugo," meaning blood. It represents kindness, generosity, and the importance of helping others, especially during emergencies.</p>
 
-          <p>As students, we believe that technology is not only about creating systems and websites but also about finding ways to solve real-world problems. Through AlayDugo, we hope to raise awareness about blood donation, make finding potential donors easier, and encourage people to become part of a community that values saving lives.</p><br>
+          <p>As students, we believe that technology is not only about creating systems and websites but also about finding ways to solve real-world problems. Through AlayDugo, we hope to raise awareness about blood donation, make finding potential donors easier, and encourage people to become part of a community that values saving lives.</p>
         </div>
       </div>
     </div>
@@ -135,7 +136,7 @@
         </div>
 
         <div class="contact-banner-image">
-          <img src="sample_pics/contact-banner.jpg" alt="Contact Us Banner">
+          <img src="sample_pics/contact-banner.jpg" alt="">
         </div>
       </div>
     </div>
@@ -175,7 +176,7 @@
 
           <div class="contact-detail">
             <div class="contact-icon contact-icon-img">
-              <img src="icons/fb_icon.png" alt="Facebook">
+              <img src="icons/fb_icon.png" alt="">
             </div>
             <div>
               <h3>Facebook</h3>
@@ -192,7 +193,7 @@
 
           <div class="contact-detail">
             <div class="contact-icon contact-icon-img">
-              <img src="icons/instagram_icon.png" alt="Instagram">
+              <img src="icons/instagram_icon.png" alt="">
             </div>
             <div>
               <h3>Instagram</h3>
@@ -314,163 +315,39 @@
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="about-footer">
-    <div class="container about-footer-grid">
-      <div class="af-brand">
-        <a href="index.html" class="af-logo">
-          <img src="icons/alaydugo-logo.jpg" alt="">
-          <span>AlayDugo</span>
-        </a>
-        <p>Isang Patak, Isang Buhay! Connecting blood donors with people who need blood.</p>
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="brand"><span class="brand-logo"><img src="icons/alaydugo-logo.jpg" alt=""></span><span class="brand-name">AlayDugo</span></a>
+          <p class="tag">Isang Patak, Isang Buhay.<br>Connecting generous blood donors with people who need life-saving blood.</p>
+        </div>
+        <div class="footer-contact">
+          <h4>Get in touch</h4>
+          <ul>
+          <li>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alaydugo@gmail.com" target="_blank" rel="noopener noreferrer">alaydugo@gmail.com</a>
+          </li>
+          <li>
+          <a href="tel:+639167607908">0916 760 7908</a>
+          </li>
+          <li>
+          <a href="https://www.instagram.com/alaydugo/" target="_blank" rel="noopener noreferrer">alaydugoinsta</a>
+          </li>
+          <li>
+          <a href="https://www.facebook.com/profile.php?id=61597195678768" target="_blank" rel="noopener noreferrer">alaydugofb</a>
+          </li>
+          </ul>
+        </div>
       </div>
 
-      <div class="af-col">
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="need_blood.html">Need Blood?</a></li>
-          <li><a href="donate.html">Donate Now</a></li>
-        </ul>
-      </div>
-
-      <div class="af-col">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+639167607908">0916 760 7908</a></li>
-          <li><a href="mailto:alaydugo@gmail.com">alaydugo@gmail.com</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <p><strong>Important:</strong> AlayDugo is a community based platform. It is not a hospital or a licensed blood bank. For urgent blood needs, contact your hospital or an authorized blood service facility (such as the Philippine Red Cross) immediately. Blood compatibility and donor eligibility are assessed only by qualified healthcare professionals.</p>
+        <p><center>© 2026 AlayDugo – Isang Patak, Isang Buhay. </center></p>
       </div>
     </div>
-    <div class="af-bottom">© 2026 AlayDugo. All rights reserved.</div>
   </footer>
 
-
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-
-    const revealElements = document.querySelectorAll(".reveal");
-    const vgmoSection = document.querySelector(".vgmo");
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-
-          if (entry.target.classList.contains("reveal")) {
-            entry.target.classList.add("visible");
-          }
-
-          if (entry.target.classList.contains("vgmo")) {
-            entry.target.classList.add("in-view");
-          }
-
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.15
-    });
-
-    revealElements.forEach((element) => {
-      observer.observe(element);
-    });
-
-    if (vgmoSection) {
-      observer.observe(vgmoSection);
-    }
-
-  });
-</script>
-
-<!-- Contact form: success popup -->
-<script>
-  (function () {
-    var form = document.getElementById("contact-form");
-    var popup = document.getElementById("contact-success");
-    var closeBtn = document.getElementById("success-close");
-    if (!form || !popup || !closeBtn) return;
-
-    function openPopup() {
-      popup.classList.add("show");
-      popup.setAttribute("aria-hidden", "false");
-      closeBtn.focus();
-    }
-
-    function closePopup() {
-      popup.classList.remove("show");
-      popup.setAttribute("aria-hidden", "true");
-    }
-
-    form.addEventListener("submit", function (e) {
-      if (e.defaultPrevented) return;      // already handled by shared.js
-      e.preventDefault();
-      e.stopImmediatePropagation();        // stops shared.js from handling it twice
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-      form.reset();
-      openPopup();
-    });
-
-    // "Other" subject: show a text box so the user can type their own subject
-    var subject = document.getElementById("contact-subject");
-    var other = document.getElementById("contact-subject-other");
-
-    function syncOther() {
-      if (!subject || !other) return;
-      var isOther = subject.value === "Other";
-      other.hidden = !isOther;
-      other.required = isOther;
-      if (!isOther) other.value = "";
-    }
-
-    if (subject && other) {
-      subject.addEventListener("change", function () {
-        syncOther();
-        if (subject.value === "Other") other.focus();
-      });
-      form.addEventListener("reset", function () {
-        setTimeout(syncOther, 0);          // after the form has finished resetting
-      });
-    }
-
-    closeBtn.addEventListener("click", closePopup);
-    popup.addEventListener("click", function (e) {
-      if (e.target === popup) closePopup();
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && popup.classList.contains("show")) closePopup();
-    });
-  })();
-</script>
-
-
-<!-- Contact section: scroll animation -->
-<script>
-  (function () {
-    var section = document.getElementById("contact");
-    if (!section) return;
-
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) return;   // content just stays visible
-
-    var items = section.querySelectorAll(".contact-banner-text, .contact-banner-image, .contact-card");
-
-    section.classList.add("anim-ready");
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("contact-in");
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.15 });
-
-    items.forEach(function (el) { io.observe(el); });
-  })();
-</script>
-
+  <script src="js/script.js"></script>
 </body>
 </html>
