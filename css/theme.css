@@ -1,0 +1,1854 @@
+/* =========================================================
+   AlayDugo THEME: "Flowy & modern"
+   ---------------------------------------------------------
+   This file only changes how things LOOK (colors, shapes,
+   shadows, fonts, wave edges). It does not change any text,
+   picture or page structure.
+
+   It is loaded LAST on every page, so it wins over the other
+   CSS files. To go back to the old look, remove the
+   <link rel="stylesheet" href="css/theme.css"> line from the
+   HTML pages.
+   ========================================================= */
+
+/* A modern rounded font. If it can't load, the system font is used. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+/* ---------- 1. Colors, fonts and shared values (change them here) ---------- */
+:root {
+  --primary: #C8102E;
+  --secondary: #E8283C;
+  --accent: #D7192D;
+  --dark: #6E0614;
+  --ink: #1B0B0E;
+  --pink: #FFEEF0;
+  --soft: #FFF4F5;          /* very light pink used for alternating sections */
+  --muted: #6E6468;
+  --grad: linear-gradient(135deg, #5E0412 0%, #A50E22 50%, #E02A3D 100%);
+  --grad-btn: linear-gradient(135deg, #C8102E 0%, #E8283C 100%);
+  --font: "Poppins", "Segoe UI", system-ui, Arial, sans-serif;
+  --radius: 26px;
+  --shadow: 0 18px 40px -18px rgba(160, 14, 34, .35);
+  --shadow-soft: 0 10px 30px -14px rgba(160, 14, 34, .22);
+
+  /* wave edges (SVG shapes). The color is written inside each one. */
+  --wave-white-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0 0h1440v38c-180 58-330 56-520 18S560 6 380 30 110 86 0 62z'/%3E%3C/svg%3E");
+  --wave-soft-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath fill='%23fff4f5' d='M0 0h1440v38c-180 58-330 56-520 18S560 6 380 30 110 86 0 62z'/%3E%3C/svg%3E");
+  --wave-white-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0 110V58c140-50 300-52 470-14s330 62 520 24 300-60 450-34v76z'/%3E%3C/svg%3E");
+  --wave-dark-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath fill='%23170709' d='M0 90V46C180 4 330 6 520 40s380 52 560 18 250-50 360-34v66z'/%3E%3C/svg%3E");
+  --ecg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M0 50h120l16-30 22 62 20-48 14 16h208'/%3E%3C/svg%3E");
+  --ecg-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90'%3E%3Cpath fill='none' stroke='%23e8283c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M0 50h120l16-30 22 62 20-48 14 16h208'/%3E%3C/svg%3E");
+}
+
+::selection { background: rgba(232, 40, 60, .22); }
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: #fff;
+}
+
+h1, h2, h3, h4 { font-family: var(--font); letter-spacing: -.01em; }
+
+/* ---------- 2. Navbar: glossy white pill ---------- */
+header {
+  box-shadow: 0 14px 34px -12px rgba(110, 6, 20, .35), 0 2px 0 rgba(255, 255, 255, .8) inset;
+}
+
+header .brand { color: var(--dark); }
+
+.nav ul a { font-weight: 600; color: #2a1a1d; position: relative; }
+
+/* a small red dot under the page you are on */
+.nav ul a[aria-current="page"]:not(.btn) { color: var(--primary); }
+.nav ul a[aria-current="page"]:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  transform: translateX(-50%);
+}
+
+.nav .btn.btn-login,
+.nav .btn.btn-red {
+  background: var(--grad-btn);
+  box-shadow: 0 8px 20px -6px rgba(200, 16, 46, .55);
+}
+.nav .btn.btn-login:hover,
+.nav .btn.btn-red:hover { background: linear-gradient(135deg, #8E0A1E, #C8102E); }
+
+/* ---------- 3. Buttons: soft glowing pills ---------- */
+.btn { font-family: var(--font); }
+
+.btn-red {
+  background: var(--grad-btn);
+  box-shadow: 0 10px 24px -8px rgba(200, 16, 46, .6);
+}
+.btn-red:hover { background: linear-gradient(135deg, #A50E22, #E8283C); }
+
+.btn-white { box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .35); }
+
+.btn-outline {
+  border: 2px solid rgba(255, 255, 255, .85);
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  box-shadow: none;
+}
+.btn-outline:hover { background: #fff; color: var(--primary); }
+
+.btn-register,
+.btn-solid,
+.btn-auth,
+.modal-send,
+.dn-primary {
+  background: var(--grad-btn);
+  border-color: transparent;
+}
+.btn-register { border-radius: 999px; box-shadow: 0 10px 22px -10px rgba(200, 16, 46, .6); }
+.btn-register.registered { background: #fff; color: var(--ink); border: 2px solid #f1d9dc; box-shadow: none; }
+.btn-solid:hover,
+.btn-auth:hover { background: linear-gradient(135deg, #A50E22, #E8283C); }
+.btn-ring { border-color: var(--primary); }
+.dn-primary { border-radius: 999px; box-shadow: 0 10px 22px -10px rgba(200, 16, 46, .6); }
+.dn-primary:disabled { background: #e4dfe0; box-shadow: none; color: #6d6568; }
+.dn-ghost, .fb-search .btn-reset { border-color: var(--secondary); }
+
+.camp-reset,
+.fb-city .fb-city-btn,
+.dn-city .dn-city-btn { border-color: #f0dcdf; }
+
+/* ---------- 4. Home hero: deep red, glowing blood cells, wavy bottom edge ---------- */
+.hero {
+  min-height: 680px;
+  padding-bottom: 170px;
+  background: linear-gradient(135deg, #4F030F 0%, #8E0A1E 45%, #D2192E 100%);
+}
+
+/* soft red glow + dark red tint on top of the slideshow pictures */
+.hero::after {
+  background:
+    radial-gradient(circle at 80% 32%, rgba(255, 96, 108, .38), transparent 36%),
+    radial-gradient(circle at 96% 82%, rgba(255, 255, 255, .14), transparent 28%),
+    radial-gradient(circle at 55% 105%, rgba(35, 0, 6, .55), transparent 45%),
+    linear-gradient(90deg, rgba(80, 2, 12, .88) 0%, rgba(120, 8, 22, .62) 55%, rgba(70, 0, 10, .2) 100%);
+}
+
+/* floating blood cells */
+.hero-slides::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 150, 158, .7), rgba(210, 25, 46, .45) 55%, transparent 58%) 62% 14% / 150px 150px no-repeat,
+    radial-gradient(circle at 50% 38%, rgba(255, 150, 158, .55), rgba(210, 25, 46, .4) 55%, transparent 58%) 86% 58% / 220px 220px no-repeat,
+    radial-gradient(circle at 50% 38%, rgba(255, 150, 158, .5), rgba(210, 25, 46, .35) 55%, transparent 58%) 48% 74% / 96px 96px no-repeat,
+    radial-gradient(circle at 50% 38%, rgba(255, 150, 158, .45), rgba(210, 25, 46, .3) 55%, transparent 58%) 94% 12% / 110px 110px no-repeat;
+  filter: blur(1.5px);
+  animation: dgFloat 9s ease-in-out infinite alternate;
+}
+
+@keyframes dgFloat {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-18px) scale(1.03); }
+}
+
+/* the wave that melts the hero into the page */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 120px;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--wave-white-bottom) center bottom / 100% 100% no-repeat;
+}
+
+/* a heartbeat line on the right */
+.hero .container::after {
+  content: "";
+  position: absolute;
+  right: 4%;
+  top: 46%;
+  width: 380px;
+  height: 90px;
+  opacity: .55;
+  pointer-events: none;
+  background: var(--ecg) center / contain no-repeat;
+}
+
+.hero-dots { bottom: 120px; }
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+.hero h1 span { color: #FFB3BA; }
+.hero p { font-weight: 400; }
+
+.tagline {
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  background: rgba(255, 255, 255, .12);
+  backdrop-filter: blur(6px);
+  color: #fff;
+}
+.tagline em { color: #FFC9CE; }
+.hero .tagline em { color: #FFC9CE; }
+
+.hero-buttons .btn { border-radius: 999px; padding: 14px 32px; }
+.hero-buttons .btn-outline { padding: 12px 30px; }
+
+/* ---------- 5. Section backgrounds with wavy tops ---------- */
+.why, .bt, .hour, .campaigns, .cta-section { position: relative; }
+.why > .container, .bt > .container, .hour > .container,
+.campaigns > .container, .cta-section > .container { position: relative; z-index: 1; }
+
+.bt, .campaigns { background: linear-gradient(180deg, var(--soft) 0%, #fff 100%); }
+.hour { background: #fff; }
+
+.bt::before, .hour::before, .campaigns::before, .cta-section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 80px;
+  z-index: 0;
+  pointer-events: none;
+  background-position: center top;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.bt::before { background-image: var(--wave-white-top); }
+.hour::before { background-image: var(--wave-soft-top); transform: scaleX(-1); }
+.campaigns::before { background-image: var(--wave-white-top); }
+.cta-section::before { background-image: var(--wave-soft-top); transform: scaleX(-1); }
+.cta-section { padding-top: 90px; }
+
+.bt, .hour, .campaigns { padding-top: 120px; }
+
+/* Section titles: bold, with a small red wave bar underneath */
+.why h2, .bt h2, .hour h2, .campaigns h2,
+.team h1, .vgmo_text > h1,
+.fb-head h2, .dn-head h2 { font-weight: 800; letter-spacing: -.02em; }
+
+.why h2::after, .campaigns h2::after, .team h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 6px;
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), #ff8a95);
+}
+.bt h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 6px;
+  margin: 14px 0 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), #ff8a95);
+}
+
+/* "Giving blood takes about an hour": no more all-caps condensed font */
+.hour-big, .hour-num, .card-no, .hour-steps h3, .hour-head h2 {
+  font-family: var(--font);
+}
+.hour-big { font-weight: 800; letter-spacing: -.04em; color: var(--primary); }
+.hour-head h2 { text-transform: none; font-size: clamp(28px, 4vw, 44px); line-height: 1.12; letter-spacing: -.02em; }
+.hour-steps h3 { text-transform: none; font-size: 20px; font-weight: 700; }
+.hour-steps li { border-top: 10px solid #f6e3e5; border-radius: 6px 6px 0 0; }
+.hour-steps li.is-key { border-top-color: var(--primary); }
+
+/* ---------- 6. "Why donate" cards: soft, rounded, with a red swoosh ---------- */
+.card {
+  border: 0;
+  border-radius: 30px;
+  padding: 0;
+  margin: 0 -6px;            /* the three cards only just touch, so no text is hidden */
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.cards.dealt .card:nth-child(1) { --r: -5deg; }
+.cards.dealt .card:nth-child(3) { --r: 5deg; }
+.cards:not(.dealt) .card:nth-child(1) { --x: 300px; }
+.cards:not(.dealt) .card:nth-child(3) { --x: -300px; }
+.card-face {
+  border: 0;
+  min-height: 380px;
+  padding: 40px 34px;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(232, 40, 60, .16), transparent 52%),
+    radial-gradient(circle at 0% 100%, rgba(232, 40, 60, .08), transparent 50%),
+    #fff;
+}
+.card h3 { font-family: var(--font); text-transform: none; letter-spacing: -.01em; font-size: 24px; font-weight: 800; }
+.card h3::after { height: 4px; width: 44px; border-radius: 999px; background: linear-gradient(90deg, var(--primary), #ff8a95); }
+.card-no { color: var(--primary); font-weight: 600; }
+.card-dark { background: var(--dark); }
+.card-dark .card-face {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 120, 130, .35), transparent 55%),
+    linear-gradient(160deg, #C8102E, #6E0614);
+}
+.card-dark h3::after { background: #ffb3ba; }
+
+/* ---------- 7. Blood-type chart, steps, campaign cards, CTA ---------- */
+.bt-panel, .camp-filters, .camp-card, .gate-card, .auth-card,
+.fb-search, .fb-card, .dn-card, .dn-center, .contact-merged .contact-card, .vgmo .card {
+  border-radius: var(--radius);
+}
+
+.bt-panel, .camp-filters, .fb-search, .gate-card, .auth-card, .dn-card {
+  border: 1px solid rgba(200, 16, 46, .08);
+  box-shadow: var(--shadow-soft);
+}
+
+.bt-types button { border-radius: 999px; padding: 9px 18px; font-family: var(--font); }
+.bt-types button.on { background: var(--grad-btn); border-color: transparent; box-shadow: 0 8px 18px -8px rgba(200, 16, 46, .6); }
+.bt-chips span { background: var(--pink); }
+
+.camp-card { box-shadow: var(--shadow-soft); border: 1px solid rgba(200, 16, 46, .06); }
+.camp-card:hover { box-shadow: var(--shadow); }
+.camp-img { background: linear-gradient(135deg, #E8283C, #8E0A1E); }
+.camp-date { border-radius: 14px; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .3); }
+.camp-filters input { border-radius: 14px; }
+
+/* the big red call-to-action: flowing circles and a heartbeat line */
+.cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at 12% 120%, rgba(255, 255, 255, .22), transparent 40%),
+    radial-gradient(circle at 92% -10%, rgba(255, 255, 255, .2), transparent 38%),
+    linear-gradient(135deg, #8E0A1E 0%, #C8102E 55%, #E8283C 100%);
+  box-shadow: 0 30px 60px -24px rgba(160, 14, 34, .6);
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 360px;
+  height: 60px;
+  transform: translateX(-50%);
+  opacity: .22;
+  pointer-events: none;
+  background: var(--ecg) center / contain no-repeat;
+}
+.cta > * { position: relative; z-index: 1; }
+.cta h2 { font-weight: 800; letter-spacing: -.02em; }
+.cta .btn-white { border-radius: 999px; padding: 14px 36px; }
+
+/* ---------- 8. Inner pages: Need Blood, Donate, Log in ---------- */
+/* a soft pink glow behind the page instead of a flat fade */
+.fade {
+  background:
+    radial-gradient(circle at 94% 640px, rgba(232, 40, 60, .06), transparent 420px),
+    radial-gradient(circle at 4% 1100px, rgba(232, 40, 60, .05), transparent 420px),
+    #fff;
+}
+/* the Log in / Register page has no red banner, so its glow sits at the top */
+.auth {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(232, 40, 60, .10), transparent 380px),
+    radial-gradient(circle at 6% 55%, rgba(232, 40, 60, .07), transparent 360px);
+}
+
+/* Need Blood and Donate: the title area becomes a red banner with a wavy bottom */
+.fb-intro, .dn-intro {
+  position: relative;
+  margin-top: calc(-1 * var(--nav-space));
+  padding: calc(var(--nav-space) + 46px) 0 120px;
+  background:
+    radial-gradient(circle at 85% 30%, rgba(255, 110, 120, .4), transparent 38%),
+    radial-gradient(circle at 8% 110%, rgba(255, 255, 255, .14), transparent 36%),
+    linear-gradient(135deg, #4F030F 0%, #8E0A1E 48%, #D2192E 100%);
+  color: #fff;
+}
+.fb-intro::before, .dn-intro::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 100px;
+  pointer-events: none;
+  background: var(--wave-white-bottom) center bottom / 100% 100% no-repeat;
+}
+.fb-intro::after, .dn-intro::after {
+  content: "";
+  position: absolute;
+  right: 6%;
+  top: 40%;
+  width: 300px;
+  height: 70px;
+  opacity: .35;
+  pointer-events: none;
+  background: var(--ecg) center / contain no-repeat;
+}
+.fb-intro .container, .dn-intro .container { position: relative; z-index: 1; }
+.fb-intro h1, .dn-intro h1 { color: #fff; font-weight: 800; letter-spacing: -.02em; }
+.fb-intro p, .dn-intro p { color: rgba(255, 255, 255, .9); }
+
+/* cards just below the banner pull up a little so the wave flows into them */
+.fb-main { padding-top: 10px; }
+.dn { padding-top: 6px; }
+.gate-section { padding-top: 10px; }
+
+/* Log in / Register */
+.auth { padding-top: calc(var(--nav-gap) + 52px); }
+.auth-card { position: relative; overflow: hidden; }
+.auth-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #8E0A1E, #E8283C, #ff8a95);
+}
+.auth-card h1 { letter-spacing: -.02em; }
+
+/* inputs: softer and rounder everywhere */
+.field input, .field select, .fb-search select, .fb-search input[type="text"],
+.rq-field input, .rq-field select, .rq-field textarea, .dn-input,
+.dn-search select, .dn-search input[type="text"], .camp-filters input { border-color: #eadadd; }
+.field input:focus, .field select:focus, .fb-search select:focus, .fb-search input:focus,
+.rq-field input:focus, .rq-field select:focus, .rq-field textarea:focus, .dn-input:focus,
+.dn-search select:focus, .dn-search input:focus, .camp-filters input:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 4px rgba(232, 40, 60, .12);
+}
+
+/* Need Blood result cards, donation centers */
+.fb-card, .dn-center { border: 1px solid rgba(200, 16, 46, .08); box-shadow: var(--shadow-soft); }
+.fb-card.top, .dn-center.first { border: 2px solid var(--secondary); box-shadow: var(--shadow); }
+.fb-map, .dn-map { border-radius: var(--radius); box-shadow: var(--shadow-soft); }
+.fb-flag { background: var(--grad-btn); }
+.fb-type { border-radius: 12px; }
+
+/* Donate step pills and eligibility cards */
+.dn-steps button { border-color: #f0dcdf; box-shadow: var(--shadow-soft); }
+.dn-steps button[aria-current] b { background: var(--grad-btn); }
+.dn-item { border-radius: 22px; }
+.dn-banner { border-radius: 22px; }
+.dn-sticky { border-radius: 22px; }
+.dn-seg input:checked + label { background: var(--ink); }
+.dn-count { background: var(--pink); color: var(--primary); }
+.dn-pass, .req-pass { background: linear-gradient(160deg, #1d0a0d 45%, #7a0a1a); }
+
+/* Popups */
+.modal-box { border-radius: 28px; box-shadow: 0 30px 70px -20px rgba(60, 0, 10, .55); }
+.toast { background: #2a0f14; border-radius: 18px; }
+.sos-list a { border-radius: 16px; }
+
+/* ---------- 9. About Us ---------- */
+body > header { z-index: 20; }
+
+.about-header {
+  height: 340px;
+  background: linear-gradient(135deg, #4F030F 0%, #8E0A1E 48%, #D2192E 100%);
+}
+.header { position: relative; overflow: hidden; }
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 82% 35%, rgba(255, 110, 120, .4), transparent 36%),
+    linear-gradient(90deg, rgba(80, 2, 12, .78), rgba(120, 8, 22, .4));
+}
+.header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 100px;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--wave-white-bottom) center bottom / 100% 100% no-repeat;
+}
+.details-header { z-index: 3; transform: translate(-50%, -45%); }
+.details-header h1 { font-weight: 800; letter-spacing: -.02em; font-size: clamp(2rem, 5vw, 3.2rem); }
+
+.story { background: linear-gradient(180deg, #fff 0%, var(--soft) 100%); border-top: 0; position: relative; padding-top: 40px; }
+.story-img img { border-radius: 30px; box-shadow: var(--shadow); }
+.story-text h3 { color: var(--primary); }
+.story-text h2 { letter-spacing: -.02em; }
+
+.team, .vgmo, .contact-merged { position: relative; }
+.team::before, .vgmo::before, .contact-merged::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 80px;
+  z-index: 0;
+  pointer-events: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.team::before { background-image: var(--wave-soft-top); }
+.vgmo::before { background-image: var(--wave-white-top); transform: scaleX(-1); }
+.contact-merged::before { background-image: var(--wave-white-top); z-index: 3; display: none; }
+.team { padding-top: 120px; }
+.team > .container, .vgmo > .vgmo_text { position: relative; z-index: 1; }
+.vgmo { padding-top: 150px; }
+.vgmo_text > h3, .story-text h3 { letter-spacing: .16em; }
+
+/* team cards with a red swoosh behind the photo */
+.member {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(200, 16, 46, .08);
+  border-radius: 26px;
+  background: linear-gradient(165deg, #fff 50%, var(--pink) 100%);
+  box-shadow: var(--shadow-soft);
+}
+.member::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -50px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 40, 60, .22), transparent 68%);
+}
+.member > * { position: relative; }
+.avatar img { border-radius: 20px; }
+.member:hover { box-shadow: var(--shadow); }
+
+.vgmo { background: linear-gradient(180deg, var(--soft) 0%, #fff 100%); }
+.vgmo .card {
+  border: 1px solid rgba(200, 16, 46, .08);
+  padding: 30px 24px 32px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(232, 40, 60, .12), transparent 55%),
+    #fff;
+  box-shadow: var(--shadow-soft);
+}
+.vgmo .card h3 { text-transform: none; font-size: 18px; font-weight: 700; letter-spacing: 0; }
+.vgmo .card h3::after { display: none; }
+
+.contact-merged .contact-banner { background: linear-gradient(135deg, #FFE9EC, #FFF6F7); }
+.contact-merged .contact-banner-text h1 span { color: var(--primary); }
+.contact-merged .contact-card { box-shadow: var(--shadow-soft); border-color: rgba(200, 16, 46, .08); }
+.contact-merged .contact-card h2 { color: var(--primary); }
+.contact-merged .contact-icon { background: var(--grad-btn); }
+.contact-merged .contact-submit { background: var(--grad-btn); border-radius: 999px; }
+.contact-merged .contact-submit:hover { background: linear-gradient(135deg, #A50E22, #E8283C); }
+.contact-merged .contact-form input,
+.contact-merged .contact-form select,
+.contact-merged .contact-form textarea { border-radius: 14px; }
+.contact-success .success-box { border-radius: 28px; }
+.contact-success .success-box button { background: var(--grad-btn); border-radius: 999px; }
+
+/* ---------- 10. Footer: dark with a curved top edge and a glowing heartbeat ---------- */
+footer {
+  position: relative;
+  margin-top: 90px;
+  padding: 60px 0 30px;
+  color: #e9dcdf;
+  background:
+    radial-gradient(circle at 8% 120%, rgba(232, 40, 60, .32), transparent 42%),
+    linear-gradient(180deg, #170709 0%, #0f0406 100%);
+}
+footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -89px;
+  height: 90px;
+  pointer-events: none;
+  background: var(--wave-dark-top) center bottom / 100% 100% no-repeat;
+}
+footer::after {
+  content: "";
+  position: absolute;
+  left: 42%;
+  top: 70px;
+  width: 300px;
+  height: 70px;
+  opacity: .5;
+  pointer-events: none;
+  background: var(--ecg-red) center / contain no-repeat;
+}
+footer .container { position: relative; z-index: 1; }
+footer .tag { color: #cdbdc1; }
+.footer-contact h4 { color: #fff; font-weight: 700; letter-spacing: .04em; }
+.footer-contact a { color: #e3d5d8; transition: color .2s; }
+.footer-contact a:hover { color: #ff8a95; }
+.footer-bottom { border-top-color: rgba(255, 255, 255, .1); color: #b9a8ac; }
+.footer-bottom strong { color: #fff; }
+
+/* ---------- 11. Phones ---------- */
+@media (max-width: 800px) {
+  .hero { min-height: 600px; padding-bottom: 130px; }
+  .hero::before { height: 70px; }
+  .hero .container::after,
+  .fb-intro::after, .dn-intro::after, footer::after { display: none; }
+  .hero-dots { bottom: 84px; }
+  .hero h1 { font-size: 40px; }
+
+  .bt::before, .hour::before, .campaigns::before, .cta-section::before,
+  .team::before, .vgmo::before { height: 44px; }
+  .bt, .hour, .campaigns { padding-top: 90px; }
+  .team { padding-top: 84px; }
+  .vgmo { padding-top: 100px; }
+
+  .fb-intro, .dn-intro { padding-bottom: 84px; }
+  .fb-intro::before, .dn-intro::before { height: 56px; }
+
+  .about-header { height: 260px; }
+  .header::after { height: 56px; }
+
+  footer { margin-top: 60px; }
+  footer::before { height: 56px; top: -55px; }
+  .cta { border-radius: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slides::after { animation: none; }
+}
+
+/* =========================================================
+   12. THEMED CONTAINERS (the boxes that used to be plain white)
+   Every box gets: a red gradient border, soft pink corner glows,
+   and a faint blood-drop watermark. Change the look of ALL of them
+   by editing the one rule right below.
+   ========================================================= */
+:root {
+  --drop-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e8283c' fill-opacity='.10' d='M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z'/%3E%3C/svg%3E");
+  --drop-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z'/%3E%3C/svg%3E");
+  --drop-white-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' fill-opacity='.13' d='M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z'/%3E%3C/svg%3E");
+  --box-border: linear-gradient(135deg, #f0525f 0%, #ffd5da 45%, #d6203a 100%);
+}
+
+.bt-panel,
+.camp-filters,
+.fb-search,
+.gate-card,
+.auth-card,
+.dn-card,
+.dn-banner,
+.dn-sticky,
+.fb-card,
+.dn-center,
+.modal-box,
+.contact-merged .contact-card,
+.vgmo .card,
+.hour-steps li:not(.is-key) {
+  border: 1.5px solid transparent;
+  background:
+    var(--drop-faint) right -22px bottom -26px / 170px no-repeat padding-box,
+    radial-gradient(circle at 100% 0%, rgba(232, 40, 60, .16), transparent 46%) padding-box,
+    radial-gradient(circle at 0% 100%, rgba(232, 40, 60, .08), transparent 44%) padding-box,
+    linear-gradient(180deg, #ffffff 0%, #fff6f7 100%) padding-box,
+    var(--box-border) border-box;
+  box-shadow: var(--shadow-soft);
+}
+
+/* smaller watermark on the small result cards */
+.fb-card, .dn-center, .dn-sticky, .dn-banner {
+  background:
+    var(--drop-faint) right -10px bottom -14px / 90px no-repeat padding-box,
+    radial-gradient(circle at 100% 0%, rgba(232, 40, 60, .12), transparent 46%) padding-box,
+    linear-gradient(180deg, #ffffff 0%, #fff7f8 100%) padding-box,
+    var(--box-border) border-box;
+}
+/* the "top choice" cards keep their strong red outline */
+.fb-card.top, .dn-center.first { border: 2px solid var(--secondary); }
+
+/* ----- "You can give to / receive from" boxes ----- */
+.bt-panel { padding: 26px 28px 30px; transition: transform .25s ease, box-shadow .25s ease; }
+.bt-panel:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+/* red drop badge in front of the box titles */
+.bt-panel h3, .vgmo .card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+.bt-panel h3::before, .vgmo .card h3::before {
+  content: "";
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--drop-white) center 55% / 15px no-repeat, var(--grad-btn);
+  box-shadow: 0 6px 14px -4px rgba(200, 16, 46, .6);
+}
+
+/* glossy red blood-type chips */
+.bt-chips span {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--grad-btn);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 8px 16px -8px rgba(200, 16, 46, .65), 0 1px 0 rgba(255, 255, 255, .35) inset;
+}
+
+/* ----- "Giving blood takes about an hour": the steps become cards ----- */
+.hour-steps { gap: 14px; }
+.hour-steps li {
+  position: relative;
+  overflow: hidden;
+  border-top: 0;
+  border-radius: 24px;
+  padding: 26px 22px 24px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.hour-steps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 7px;
+  background: linear-gradient(90deg, #f0525f, #ffb3ba);
+}
+.hour-steps li:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.hour-steps li.is-key {
+  border: 0;
+  color: #fff;
+  background:
+    var(--drop-white-faint) right -22px bottom -26px / 170px no-repeat,
+    radial-gradient(circle at 100% 0%, rgba(255, 140, 150, .4), transparent 55%),
+    linear-gradient(160deg, #C8102E 0%, #6E0614 100%);
+  box-shadow: 0 24px 40px -18px rgba(160, 14, 34, .7);
+}
+.hour-steps li.is-key::before { background: linear-gradient(90deg, #ffd5da, #fff); }
+.hour-steps li.is-key .hour-num { color: #ffd5da; }
+.hour-steps li.is-key h3 { color: #fff; }
+.hour-steps li.is-key p { color: rgba(255, 255, 255, .88); }
+
+/* ----- search / filter bars ----- */
+.camp-filters, .fb-search { padding: 28px 30px; }
+.camp-filters label, .fb-search label, .dn-search label { color: var(--dark); font-weight: 700; }
+
+/* ----- Donate: eligibility cards that are still unanswered ----- */
+.dn-item.dn-state-incomplete {
+  background:
+    var(--drop-faint) right -14px bottom -18px / 110px no-repeat,
+    linear-gradient(180deg, #fff 0%, #fff7f8 100%);
+  border-color: #f3d5d9;
+}
+
+/* ----- Donate: appointment form and place box ----- */
+.dn-place { background: linear-gradient(135deg, #fff1f3, #fff); border: 1px solid #f6d3d8; border-radius: 18px; }
+.dn-saved { border-radius: 18px; }
+
+/* ----- empty-result messages ----- */
+.res-none, .dn-empty, .camp-empty {
+  background: var(--drop-faint) right 14px center / 56px no-repeat, linear-gradient(135deg, #fff5f6, #fff);
+  border: 1.5px dashed #f0b5bd;
+  border-radius: 22px;
+  padding: 22px 80px 22px 24px;
+  color: #7a5a60;
+}
+.camp-empty { margin-top: 28px; }
+
+/* ----- popups: a red bar on top ----- */
+.modal-box { position: relative; padding-top: 34px; }
+.modal-box::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 7px;
+  background: linear-gradient(90deg, #8E0A1E, #E8283C, #ff8a95);
+}
+.modal-box .modal-head h3 { color: var(--dark); font-weight: 800; }
+.call-pop { border-radius: 26px; border-top: 7px solid var(--secondary); }
+
+/* ----- About: contact cards and the team swoosh get the same glow ----- */
+.contact-merged .contact-card { padding: 34px 30px; }
+.vgmo .card { padding: 30px 24px 32px; }
+
+/* ----- the log in / register card ----- */
+.auth-card { box-shadow: var(--shadow); }
+.gate-card { box-shadow: var(--shadow); }
+.gate-icon { background: var(--grad-btn); box-shadow: 0 14px 26px -10px rgba(200, 16, 46, .65); }
+.gate-icon img { filter: brightness(0) invert(1); }
+
+@media (max-width: 800px) {
+  .hour-steps li { border-left: 0; padding: 24px 20px 22px; }
+  .res-none, .dn-empty, .camp-empty { padding-right: 24px; background-position: right -8px bottom -8px; }
+}
+
+/* =========================================================
+   13. EXTRAORDINARY: motion, light and depth
+   Everything here is decoration. It switches off automatically
+   for people who prefer reduced motion (see the bottom).
+   ========================================================= */
+
+/* A property the browser can animate, used for the spinning glow border */
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+@keyframes dgShine   { to { background-position: 200% 0; } }
+@keyframes dgSpin    { to { --ang: 360deg; } }
+@keyframes dgBeat    { 0% { box-shadow: 0 10px 24px -8px rgba(200,16,46,.6), 0 0 0 0 rgba(255,255,255,.5); }
+                       70% { box-shadow: 0 10px 24px -8px rgba(200,16,46,.6), 0 0 0 18px rgba(255,255,255,0); }
+                       100% { box-shadow: 0 10px 24px -8px rgba(200,16,46,.6), 0 0 0 0 rgba(255,255,255,0); } }
+@keyframes dgEcg     { 0% { clip-path: inset(0 100% 0 0); opacity: 0; }
+                       15% { opacity: var(--ecg-o, .5); }
+                       60% { clip-path: inset(0 0 0 0); opacity: var(--ecg-o, .5); }
+                       100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+@keyframes dgDrift   { from { transform: translate(0, 0) scale(1); } to { transform: translate(-50px, 40px) scale(1.12); } }
+@keyframes dgDrift2  { from { transform: translate(0, 0) scale(1.05); } to { transform: translate(40px, -36px) scale(.94); } }
+@keyframes dgBob     { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+
+/* ----- Glass navbar ----- */
+header {
+  background: rgba(255, 255, 255, .95);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+/* nav links: a red line slides in under the link you point at */
+.nav ul a:not(.btn)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad-btn);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+.nav ul a:not(.btn):hover::before { transform: scaleX(1); }
+
+/* thin red progress line at the very top while you scroll (browsers that support it) */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    z-index: 9998;
+    pointer-events: none;
+    background: linear-gradient(90deg, #8E0A1E, #E8283C, #ff8a95);
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: dgScroll linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes dgScroll { to { transform: scaleX(1); } }
+}
+
+/* red scroll bar */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #E8283C, #8E0A1E); background-clip: padding-box; }
+}
+
+/* ----- Hero: shimmering headline, drifting cells, beating button ----- */
+.hero h1 span {
+  background: linear-gradient(90deg, #ffd0d5, #ffffff, #ff8a95, #ffd0d5);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: dgShine 6s linear infinite;
+}
+.hero-slides::after { animation: dgDrift 11s ease-in-out infinite alternate; }
+
+/* a second set of cells that drifts the other way */
+.hero .container::before {
+  content: "";
+  position: absolute;
+  inset: -60px -40px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 170, 178, .5), rgba(210, 25, 46, .3) 55%, transparent 58%) 74% 22% / 80px 80px no-repeat,
+    radial-gradient(circle at 50% 38%, rgba(255, 170, 178, .4), rgba(210, 25, 46, .28) 55%, transparent 58%) 58% 68% / 130px 130px no-repeat,
+    radial-gradient(circle at 50% 38%, rgba(255, 170, 178, .45), rgba(210, 25, 46, .3) 55%, transparent 58%) 98% 40% / 70px 70px no-repeat;
+  filter: blur(1px);
+  animation: dgDrift2 8s ease-in-out infinite alternate;
+}
+.hero-buttons .btn-red { animation: dgBeat 2.6s ease-out infinite; }
+
+/* heartbeat lines draw themselves, then fade and start again */
+.hero .container::after,
+.fb-intro::after, .dn-intro::after,
+.cta::after, footer::after {
+  animation: dgEcg 4.2s ease-in-out infinite;
+}
+.hero .container::after { --ecg-o: .5; }
+.fb-intro::after, .dn-intro::after { --ecg-o: .35; }
+.cta::after { --ecg-o: .3; }
+footer::after { --ecg-o: .5; }
+
+/* ----- Shine sweep across buttons ----- */
+.btn-red, .btn-solid, .btn-auth, .modal-send, .dn-primary,
+.nav .btn.btn-login, .nav .btn.btn-red, .btn-register, .contact-merged .contact-submit {
+  position: relative;
+  overflow: hidden;
+  vertical-align: middle;   /* keeps the text lined up while the shine is clipped */
+}
+.btn-red::after, .btn-solid::after, .btn-auth::after, .modal-send::after, .dn-primary::after,
+.nav .btn.btn-login::after, .nav .btn.btn-red::after, .btn-register::after,
+.contact-merged .contact-submit::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 40%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent);
+  pointer-events: none;
+  transition: left .7s ease;
+}
+.btn-red:hover::after, .btn-solid:hover::after, .btn-auth:hover::after, .modal-send:hover::after,
+.dn-primary:hover:enabled::after, .nav .btn.btn-login:hover::after, .nav .btn.btn-red:hover::after,
+.btn-register:hover::after, .contact-merged .contact-submit:hover::after { left: 135%; }
+.btn-register.registered::after { display: none; }
+
+/* ----- Gradient titles ----- */
+.why h2, .campaigns h2, .team h1, .bt h2, .hour-head h2 {
+  width: fit-content;
+  background: linear-gradient(100deg, #1B0B0E 0%, #1B0B0E 40%, #C8102E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.why h2, .campaigns h2, .team h1 { margin-left: auto; margin-right: auto; }
+.hour-big {
+  background: linear-gradient(160deg, #E8283C 0%, #8E0A1E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 14px 18px rgba(160, 14, 34, .25));
+}
+.hour-big small { -webkit-text-fill-color: var(--ink); color: var(--ink); filter: none; }
+
+/* ----- Floating aurora glows behind sections ----- */
+.why, .bt, .hour, .campaigns, .cta-section { overflow-x: clip; }
+.why::after, .campaigns::after, .hour::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(232, 40, 60, .16), transparent 68%);
+  filter: blur(30px);
+}
+.why::after { top: -40px; right: -140px; animation: dgDrift 13s ease-in-out infinite alternate; }
+.campaigns::after { top: 120px; left: -160px; animation: dgDrift2 15s ease-in-out infinite alternate; }
+.hour::after { bottom: -100px; right: -120px; animation: dgDrift 12s ease-in-out infinite alternate; }
+
+/* ----- SPOTLIGHT: a soft light follows the mouse over the boxes (needs js/fx.js) ----- */
+.bt-panel, .camp-card, .fb-card, .dn-center, .member, .hour-steps li, .vgmo .card,
+.contact-merged .contact-card, .gate-card, .auth-card, .dn-item, .camp-filters, .fb-search { position: relative; }
+
+.bt-panel::after, .camp-card::after, .fb-card::after, .dn-center::after, .member::after,
+.hour-steps li::after, .vgmo .card::after, .contact-merged .contact-card::after,
+.gate-card::after, .auth-card::after, .dn-item::after, .camp-filters::after, .fb-search::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+  background:
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 40, 60, .09), transparent 65%),
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .12), transparent 55%);
+}
+.bt-panel:hover::after, .camp-card:hover::after, .fb-card:hover::after, .dn-center:hover::after,
+.member:hover::after, .hour-steps li:hover::after, .vgmo .card:hover::after,
+.contact-merged .contact-card:hover::after, .gate-card:hover::after, .auth-card:hover::after,
+.dn-item:hover::after, .camp-filters:hover::after, .fb-search:hover::after { opacity: 1; }
+
+/* ----- Pictures zoom gently when you point at them ----- */
+.story-img, .avatar, .camp-img { overflow: hidden; border-radius: 20px; }
+.story-img { border-radius: 30px; }
+.story-img img, .avatar img, .camp-img > img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.story-img:hover img, .member:hover .avatar img, .camp-card:hover .camp-img > img { transform: scale(1.07); }
+
+/* ----- The big call-to-action gets a glowing border that circles it ----- */
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2.5px;
+  pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 55%, rgba(255, 255, 255, .95) 75%, transparent 90%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: dgSpin 6s linear infinite;
+}
+
+/* the dark "Donate" step breathes */
+.hour-steps li.is-key { animation: dgBob 3.2s ease-in-out infinite alternate; }
+
+/* gentle float on the red drop badges and the gate lock */
+.gate-icon { animation: dgBob 3s ease-in-out infinite alternate; }
+
+/* ----- Footer: a soft red glow breathes in the corner ----- */
+footer .footer-top::before {
+  content: "";
+  position: absolute;
+  left: -120px;
+  bottom: -230px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(232, 40, 60, .22), transparent 68%);
+  animation: dgDrift2 10s ease-in-out infinite alternate;
+}
+footer .footer-top { position: relative; }
+
+/* ----- People who prefer less motion get the calm version ----- */
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 span, .hero-slides::after, .hero .container::before, .hero-buttons .btn-red,
+  .hero .container::after, .fb-intro::after, .dn-intro::after, .cta::after, footer::after,
+  .why::after, .campaigns::after, .hour::after, .cta::before, .hour-steps li.is-key,
+  .gate-icon, footer .footer-top::before { animation: none !important; }
+  .hero .container::after, .fb-intro::after, .dn-intro::after, .cta::after, footer::after { opacity: .4; }
+  body::before { display: none; }
+}
+
+/* =========================================================
+   14. "WHY DONATE BLOOD?" CARD POPUP (opens when a card is clicked)
+   ========================================================= */
+.why .card { cursor: pointer; }
+.why .card:focus-visible { outline: 3px solid var(--secondary); outline-offset: 6px; }
+
+@keyframes whyIn { from { opacity: 0; transform: translateY(14px); } }
+
+.modal-box.why-box {
+  position: relative;
+  max-width: 560px;
+  padding: 56px 46px 30px;
+  border-radius: 34px;
+  text-align: center;
+  overflow: hidden;
+  transition: background .3s ease;
+}
+.why-box .modal-x {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 26px;
+  transition: background .2s, color .2s;
+}
+.why-box .modal-x:hover { background: rgba(200, 16, 46, .1); color: var(--primary); }
+
+.why-body.why-swap { animation: whyIn .4s cubic-bezier(.2, .7, .3, 1); }
+.why-no {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.modal-box.why-box h3 {
+  margin: 12px 0 0;
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.why-box h3::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 5px;
+  margin: 18px auto 20px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), #ff8a95);
+}
+.why-box .why-body p {
+  max-width: 420px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* arrows and dots */
+.why-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 34px;
+}
+.why-arrow {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--grad-btn);
+  color: #fff;
+  font: inherit;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -8px rgba(200, 16, 46, .6);
+  transition: transform .2s, box-shadow .2s;
+}
+.why-arrow:hover { transform: scale(1.1); }
+.why-dots { display: flex; gap: 10px; }
+.why-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #f0cdd2;
+  cursor: pointer;
+  transition: width .3s, background .3s;
+}
+.why-dot.on { width: 30px; background: var(--primary); }
+
+/* the dark card gets the dark popup */
+.modal-box.why-box.why-dark {
+  border-color: transparent;
+  background:
+    var(--drop-white-faint) right -30px bottom -40px / 260px no-repeat padding-box,
+    radial-gradient(circle at 100% 0%, rgba(255, 140, 150, .38), transparent 55%) padding-box,
+    linear-gradient(160deg, #C8102E 0%, #6E0614 100%) padding-box,
+    linear-gradient(135deg, #ff8a95, #6E0614) border-box;
+}
+.why-dark .why-no { color: #ffd5da; }
+.modal-box.why-box.why-dark h3 { color: #fff; }
+.why-dark h3::after { background: #ffb3ba; }
+.why-box.why-dark .why-body p { color: rgba(255, 255, 255, .9); }
+.why-dark .modal-x { color: #fff; }
+.why-dark .modal-x:hover { background: rgba(255, 255, 255, .18); color: #fff; }
+.why-dark .why-arrow { background: #fff; color: var(--primary); box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .4); }
+.why-dark .why-dot { background: rgba(255, 255, 255, .35); }
+.why-dark .why-dot.on { background: #fff; }
+.why-dark::before { background: linear-gradient(90deg, #ffd5da, #fff, #ffd5da); }
+
+@media (max-width: 800px) {
+  .modal-box.why-box { padding: 52px 26px 26px; border-radius: 28px; }
+  .why-box .why-body p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .why-body.why-swap { animation: none; }
+}
+
+/* =========================================================
+   15. FIXES (written defensively: these win even if other CSS
+   files changed how these parts are sized)
+   ========================================================= */
+
+/* "Giving blood takes about an hour": the small label ("01 · ~10 min")
+   is always a roomy pill, never a tiny circle that cuts the text. */
+.hour-steps li .hour-num {
+  display: inline-block !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 0 6px !important;
+  padding: 6px 14px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--pink) !important;
+  color: var(--primary) !important;
+  font: 700 12px/1.3 var(--font) !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+}
+.hour-steps li.is-key .hour-num {
+  background: rgba(255, 255, 255, .2) !important;
+  color: #fff !important;
+}
+.hour-steps li h3 { margin-top: 12px; clear: both; }
+
+/* Need Blood and Donate banners: the wave stays BEHIND the title and the sentence,
+   and the banner is always tall enough to show both. */
+.fade > .fb-intro,
+.fade > .dn-intro {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  padding-bottom: 140px !important;
+}
+.fb-intro > *, .dn-intro > * { position: relative; z-index: 2; }
+.fb-intro::before, .dn-intro::before { z-index: 1; height: 90px; }
+.fb-intro::after, .dn-intro::after { z-index: 1; }
+.fb-intro h1, .fb-intro p, .dn-intro h1, .dn-intro p { text-shadow: 0 2px 14px rgba(60, 0, 10, .35); }
+
+@media (max-width: 800px) {
+  .fade > .fb-intro,
+  .fade > .dn-intro { padding-bottom: 100px !important; }
+  .fb-intro::before, .dn-intro::before { height: 56px; }
+}
+
+/* Banner text sits lower, clear of the navbar */
+.fade > .fb-intro,
+.fade > .dn-intro {
+  padding-top: calc(var(--nav-space) + 100px) !important;
+  padding-bottom: 150px !important;
+}
+@media (max-width: 800px) {
+  .fade > .fb-intro,
+  .fade > .dn-intro {
+    padding-top: calc(var(--nav-space) + 80px) !important;
+    padding-bottom: 110px !important;
+  }
+}
+
+/* Banner text: fixed distances (no variables) so the navbar can never cover it */
+.fb-intro, .dn-intro,
+.fade > .fb-intro, .fade > .dn-intro {
+  padding-top: 200px !important;
+  padding-bottom: 150px !important;
+}
+.fb-intro h1, .dn-intro h1 { margin-top: 0 !important; }
+@media (max-width: 800px) {
+  .fb-intro, .dn-intro,
+  .fade > .fb-intro, .fade > .dn-intro {
+    padding-top: 170px !important;
+    padding-bottom: 110px !important;
+  }
+}
+
+/* Banner spacing: balanced (clear of the navbar, not too tall) */
+.fb-intro, .dn-intro,
+.fade > .fb-intro, .fade > .dn-intro {
+  padding-top: 140px !important;
+  padding-bottom: 115px !important;
+}
+@media (max-width: 800px) {
+  .fb-intro, .dn-intro,
+  .fade > .fb-intro, .fade > .dn-intro {
+    padding-top: 120px !important;
+    padding-bottom: 90px !important;
+  }
+}
+
+/* Banner: about 3/4 of the previous height, text centered in the red area */
+.fb-intro, .dn-intro,
+.fade > .fb-intro, .fade > .dn-intro {
+  box-sizing: border-box !important;
+  min-height: 260px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding-top: 82px !important;
+  padding-bottom: 72px !important;
+}
+.fb-intro .container, .dn-intro .container { width: 100%; }
+@media (max-width: 800px) {
+  .fb-intro, .dn-intro,
+  .fade > .fb-intro, .fade > .dn-intro {
+    min-height: 290px !important;
+    padding-top: 74px !important;
+    padding-bottom: 58px !important;
+  }
+}
+
+/* Banner fine-tune: slimmer wave so the centered text has room */
+.fb-intro::before, .dn-intro::before { height: 70px !important; }
+.fb-intro, .dn-intro,
+.fade > .fb-intro, .fade > .dn-intro {
+  min-height: 272px !important;
+  padding-top: 100px !important;
+  padding-bottom: 58px !important;
+}
+@media (max-width: 800px) {
+  .fb-intro::before, .dn-intro::before { height: 48px !important; }
+  .fb-intro, .dn-intro,
+  .fade > .fb-intro, .fade > .dn-intro {
+    min-height: 300px !important;
+    padding-top: 98px !important;
+    padding-bottom: 48px !important;
+  }
+}
+
+/* ---------- 16. "Our Story" text as a designed container ---------- */
+.story-text {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 42px 38px;
+  border: 1.5px solid transparent;
+  border-radius: 30px;
+  background:
+    var(--drop-faint) right -26px bottom -30px / 200px no-repeat padding-box,
+    linear-gradient(160deg, #fff 0%, #fff5f6 100%) padding-box,
+    var(--box-border) border-box;
+  box-shadow: 0 22px 50px -20px rgba(200, 16, 46, .35), 0 4px 14px rgba(110, 6, 20, .06);
+}
+.story-text::before {            /* red bar across the top */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 7px;
+  background: var(--grad-btn);
+}
+.story-text h3 {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--primary);
+}
+.story-text p { position: relative; }
+.story-text p:first-of-type::first-letter { color: var(--primary); font-weight: 700; }
+@media (max-width: 800px) {
+  .story-text { padding: 32px 22px 28px; border-radius: 24px; }
+}
+
+/* ---------- 17. "Our Story" typography ---------- */
+.story-text h2 {
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1.12;
+  margin: 4px 0 26px;
+  padding-bottom: 18px;
+  position: relative;
+  background: linear-gradient(100deg, #1a0a0d 0%, #1a0a0d 38%, #C8102E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.story-text h2::after {          /* heartbeat-style underline */
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 84px; height: 5px;
+  border-radius: 99px;
+  background: var(--grad-btn);
+  box-shadow: 92px 0 0 -1px #ffd5da, 106px 0 0 -1px #ffd5da;
+}
+/* lead paragraph */
+.story-text p:nth-of-type(1) {
+  font-size: 1.08em;
+  line-height: 1.75;
+  color: #2a1418;
+  font-weight: 500;
+}
+.story-text p:nth-of-type(1)::first-letter {
+  float: left;
+  font-size: 3.4em;
+  line-height: .82;
+  margin: 6px 12px 0 0;
+  padding: 6px 10px 8px;
+  border-radius: 14px;
+  background: var(--grad-btn);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 10px 20px -8px rgba(200, 16, 46, .55);
+}
+/* the meaning of the name, like a quote */
+.story-text p:nth-of-type(2) {
+  margin: 22px 0;
+  padding: 16px 20px;
+  border-left: 5px solid var(--primary);
+  border-radius: 4px 16px 16px 4px;
+  background: linear-gradient(90deg, #ffe9ec, rgba(255, 233, 236, .25));
+  color: #4a1a22;
+  font-style: italic;
+  font-weight: 500;
+}
+.story-text p:nth-of-type(3) { color: #4a3a3d; }
+.story-text p { transition: transform .3s ease; }
+.story-text p:hover { transform: translateX(4px); }
+@media (max-width: 800px) {
+  .story-text p:nth-of-type(1)::first-letter { font-size: 3em; }
+  .story-text p:nth-of-type(2) { padding: 14px 16px; }
+}
+
+/* =========================================================
+   18. LIVING BACKGROUND (whole website)
+   Two fixed layers sit behind everything:
+   - html::before = slowly drifting colour glows (aurora)
+   - html::after  = a faint dotted grid + floating blood drops
+   ========================================================= */
+html { background: #fff; }
+body { background: transparent; }
+
+html::before {
+  content: "";
+  position: fixed;
+  inset: -18%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 30% at 14% 18%, rgba(255, 92, 110, .26), transparent 70%),
+    radial-gradient(30% 34% at 86% 12%, rgba(255, 170, 120, .20), transparent 70%),
+    radial-gradient(36% 32% at 78% 70%, rgba(232, 40, 60, .20), transparent 70%),
+    radial-gradient(32% 30% at 18% 82%, rgba(255, 120, 150, .22), transparent 70%),
+    radial-gradient(26% 26% at 50% 46%, rgba(255, 214, 220, .55), transparent 70%),
+    linear-gradient(180deg, #fff 0%, #fff6f7 100%);
+  animation: dgAurora 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes dgAurora {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(3%, -2%, 0) rotate(4deg) scale(1.08); }
+  100% { transform: translate3d(-3%, 3%, 0) rotate(-3deg) scale(1.03); }
+}
+
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    var(--drop-faint) 8% 20% / 54px no-repeat,
+    var(--drop-faint) 92% 34% / 80px no-repeat,
+    var(--drop-faint) 20% 78% / 70px no-repeat,
+    var(--drop-faint) 74% 88% / 44px no-repeat,
+    var(--drop-faint) 50% 8% / 36px no-repeat,
+    radial-gradient(circle, rgba(200, 16, 46, .16) 1.3px, transparent 1.7px) 0 0 / 30px 30px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .35) 60%, #000 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .35) 60%, #000 100%);
+  animation: dgDrops 18s ease-in-out infinite alternate;
+}
+@keyframes dgDrops {
+  from { background-position: 8% 20%, 92% 34%, 20% 78%, 74% 88%, 50% 8%, 0 0; }
+  to   { background-position: 9% 26%, 91% 28%, 22% 72%, 72% 92%, 52% 12%, 30px 30px; }
+}
+
+/* let the living background show through the sections */
+.hour, .why, .about, .team, .contact { background-color: transparent; }
+.hour { background: transparent; }
+.bt, .campaigns { background: linear-gradient(180deg, rgba(255, 238, 240, .55) 0%, rgba(255, 255, 255, .25) 100%); }
+.fade { background: transparent; }
+.story { background: linear-gradient(180deg, rgba(255, 255, 255, .35), rgba(255, 238, 240, .5)); }
+.cta-section { background: transparent; }
+/* the wavy edges keep a soft frosted look instead of flat white */
+.bt::before, .campaigns::before { opacity: .55; }
+
+@media (prefers-reduced-motion: reduce) {
+  html::before, html::after { animation: none; }
+}
+@media (max-width: 800px) {
+  html::before { animation-duration: 40s; }
+  html::after { opacity: .7; }
+}
+
+/* blend the section edges: no hard line where one section meets the next */
+.bt, .campaigns { background: linear-gradient(180deg, rgba(255, 238, 240, 0) 0%, rgba(255, 238, 240, .5) 22%, rgba(255, 255, 255, .2) 100%); }
+.bt::before, .campaigns::before, .hour::before { opacity: .22; }
+.why::after, .hour::after, .campaigns::after {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+.hour::after { bottom: 30px; right: -60px; -webkit-mask-image: none; mask-image: none; }
+/* the page-wide glow now does this job, so the per-section glows are off (they caused the faint edges) */
+.why::after, .hour::after, .campaigns::after { display: none !important; }
+.bt::before, .hour::before, .campaigns::before, .cta-section::before { display: none !important; }
+
+/* =========================================================
+   19. BOLDER MODERN BACKGROUND (mesh gradient + orbs + grid + grain)
+   ========================================================= */
+html::before {
+  background:
+    radial-gradient(38% 34% at 10% 12%, rgba(255, 70, 95, .50), transparent 70%),
+    radial-gradient(34% 36% at 92% 10%, rgba(255, 150, 110, .42), transparent 70%),
+    radial-gradient(40% 36% at 82% 66%, rgba(232, 40, 80, .38), transparent 70%),
+    radial-gradient(36% 34% at 8% 80%, rgba(255, 110, 170, .40), transparent 70%),
+    radial-gradient(30% 28% at 48% 42%, rgba(255, 205, 215, .70), transparent 70%),
+    radial-gradient(24% 24% at 62% 96%, rgba(160, 60, 200, .16), transparent 70%),
+    linear-gradient(180deg, #fff7f8 0%, #ffe9ee 100%);
+  animation: dgAurora 18s ease-in-out infinite alternate;
+}
+
+/* floating orbs + fine grid */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .85) 0, rgba(255, 255, 255, 0) 62%) 15% 30% / 340px 340px no-repeat,
+    radial-gradient(circle at 50% 50%, rgba(255, 90, 110, .38) 0, rgba(255, 90, 110, 0) 64%) 85% 22% / 420px 420px no-repeat,
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .8) 0, rgba(255, 255, 255, 0) 62%) 72% 78% / 380px 380px no-repeat,
+    radial-gradient(circle at 50% 50%, rgba(232, 40, 60, .30) 0, rgba(232, 40, 60, 0) 64%) 6% 86% / 460px 460px no-repeat,
+    linear-gradient(rgba(200, 16, 46, .05) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(200, 16, 46, .05) 1px, transparent 1px) 0 0 / 64px 64px;
+  animation: dgOrbs 22s ease-in-out infinite alternate;
+}
+@keyframes dgOrbs {
+  from { background-position: 15% 30%, 85% 22%, 72% 78%, 6% 86%, 0 0, 0 0; }
+  to   { background-position: 30% 55%, 70% 46%, 55% 48%, 22% 60%, 64px 64px, 64px 64px; }
+}
+
+/* sections become frosted glass over the colours */
+.bt, .campaigns, .story {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .45) 20%, rgba(255, 255, 255, .25) 100%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.hour { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+
+@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+@media (max-width: 800px) { body::after { opacity: .7; animation-duration: 34s; } }
+/* smooth section edges: fade in and out, no blur seam */
+.bt, .campaigns, .story, .hour {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.bt, .campaigns, .story {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .38) 30%, rgba(255, 255, 255, .38) 70%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* ---------- 20. No faded drop pictures in the backgrounds (the colours stay) ---------- */
+:root {
+  --drop-faint: none;
+  --drop-white-faint: none;
+}
+
+/* ---------- 21. Heartbeat lines travelling across the background ---------- */
+:root {
+  --ecg-bg-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23c8102e' stroke-opacity='.26' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M0 50h120l16-30 22 62 20-48 14 16h208'/%3E%3C/svg%3E");
+  --ecg-bg-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23e8283c' stroke-opacity='.17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M0 50h120l16-30 22 62 20-48 14 16h208'/%3E%3C/svg%3E");
+}
+html::after {
+  background:
+    var(--ecg-bg-a) 0 14% / 600px 135px repeat-x,
+    var(--ecg-bg-b) 0 52% / 460px 104px repeat-x,
+    var(--ecg-bg-a) 0 86% / 760px 171px repeat-x,
+    radial-gradient(circle, rgba(200, 16, 46, .16) 1.3px, transparent 1.7px) 0 0 / 30px 30px;
+  animation: dgBeat 16s linear infinite;
+}
+@keyframes dgBeat {
+  from { background-position: 0 14%, 0 52%, 0 86%, 0 0; }
+  to   { background-position: -1200px 14%, 920px 52%, -1520px 86%, 0 0; }
+}
+@media (max-width: 800px) { html::after { opacity: .75; animation-duration: 24s; } }
+
+/* ---------- 22. Removed: heartbeat background lines and the Donate page scroll bar ---------- */
+html::after {
+  background: radial-gradient(circle, rgba(200, 16, 46, .16) 1.3px, transparent 1.7px) 0 0 / 30px 30px;
+  animation: none;
+}
+.dn-scroll { display: none !important; }
+
+/* ---------- 23. "Our Story": calmer text (less decoration) ---------- */
+.story-text h2 {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: #1a0a0d;
+  font-size: clamp(28px, 3vw, 36px);
+  margin: 4px 0 20px;
+  padding-bottom: 0;
+}
+.story-text h2::after { display: none; }
+.story-text p:nth-of-type(1),
+.story-text p:nth-of-type(2),
+.story-text p:nth-of-type(3) {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 1em;
+  line-height: 1.75;
+  font-style: normal;
+  font-weight: 400;
+  color: #4a3a3d;
+}
+.story-text p:nth-of-type(1)::first-letter {
+  float: none;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  box-shadow: none;
+}
+.story-text p:hover { transform: none; }
+
+/* ---------- 24. "Our Story": picture and text card are the same height ---------- */
+.story-grid { align-items: stretch; }
+.story-img { height: 100%; }
+.story-img img { height: 100%; aspect-ratio: auto; min-height: 280px; }
+@media (max-width: 800px) {
+  .story-img { height: auto; }
+  .story-img img { height: auto; aspect-ratio: 4 / 3; min-height: 0; }
+}
+/* Completely remove the colored top banners */
+.hour-steps li::before,
+.hour-steps li.is-key::before {
+    display: none !important;
+    content: none !important;
+}
+
+
+/* ==========================================
+   ALAYDUGO - ORIGINAL AURORA BACKGROUND
+   Pink mesh + glowing orbs + grid + dots
+   ========================================== */
+
+/* Base background */
+html {
+    background: #fff7f8 !important;
+}
+
+body {
+    background: transparent !important;
+}
+
+/* 1. Animated pink aurora / mesh gradient */
+html::before {
+    content: "";
+    display: block !important;
+    position: fixed;
+    inset: -18%;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            38% 34% at 10% 12%,
+            rgba(255, 70, 95, .50),
+            transparent 70%
+        ),
+        radial-gradient(
+            34% 36% at 92% 10%,
+            rgba(255, 150, 110, .42),
+            transparent 70%
+        ),
+        radial-gradient(
+            40% 36% at 82% 66%,
+            rgba(232, 40, 80, .38),
+            transparent 70%
+        ),
+        radial-gradient(
+            36% 34% at 8% 80%,
+            rgba(255, 110, 170, .40),
+            transparent 70%
+        ),
+        radial-gradient(
+            30% 28% at 48% 42%,
+            rgba(255, 205, 215, .70),
+            transparent 70%
+        ),
+        radial-gradient(
+            24% 24% at 62% 96%,
+            rgba(160, 60, 200, .16),
+            transparent 70%
+        ),
+        linear-gradient(
+            180deg,
+            #fff7f8 0%,
+            #ffe9ee 100%
+        );
+
+    animation: dgAurora 18s ease-in-out infinite alternate;
+}
+
+/* 2. Floating blurry pink and red orbs + square grid */
+body::after {
+    content: "";
+    display: block !important;
+    position: fixed;
+    inset: -10%;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(255, 255, 255, .85) 0,
+            transparent 62%
+        ) 15% 30% / 340px 340px no-repeat,
+
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(255, 90, 110, .38) 0,
+            transparent 64%
+        ) 85% 22% / 420px 420px no-repeat,
+
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(255, 255, 255, .8) 0,
+            transparent 62%
+        ) 72% 78% / 380px 380px no-repeat,
+
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(232, 40, 60, .30) 0,
+            transparent 64%
+        ) 6% 86% / 460px 460px no-repeat,
+
+        linear-gradient(
+            rgba(200, 16, 46, .05) 1px,
+            transparent 1px
+        ) 0 0 / 64px 64px,
+
+        linear-gradient(
+            90deg,
+            rgba(200, 16, 46, .05) 1px,
+            transparent 1px
+        ) 0 0 / 64px 64px;
+
+    animation: dgOrbs 22s ease-in-out infinite alternate;
+}
+
+/* 3. Tiny dotted texture */
+html::after {
+    content: "";
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(200, 16, 46, .13) 1.3px,
+            transparent 1.7px
+        ) 0 0 / 30px 30px;
+
+    animation: none !important;
+}
+
+/* 4. Background movement */
+@keyframes dgOrbs {
+    from {
+        background-position:
+            15% 30%, 85% 22%, 72% 78%, 6% 86%, 0 0, 0 0;
+    }
+    to {
+        background-position:
+            30% 55%, 70% 46%, 55% 48%, 22% 60%, 64px 64px, 64px 64px;
+    }
+}
+
+/* 5. Remove white backgrounds from sections */
+.why,
+.bt,
+.hour,
+.campaigns,
+.cta-section,
+.story,
+.team,
+.vgmo,
+.fade,
+.about,
+.contact {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* 6. Remove white fading overlays */
+.bt::before,
+.hour::before,
+.campaigns::before,
+.cta-section::before,
+.hero::before,
+.fb-intro::before,
+.dn-intro::before,
+.header::after,
+.team::before,
+.vgmo::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* 7. Mobile background */
+@media (max-width: 800px) {
+    body::after {
+        opacity: .7;
+        animation-duration: 34s;
+    }
+}
+
+/* 8. Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html::before,
+    body::after {
+        animation: none !important;
+    }
+}
+/* =================================
+   WAVE HEADER TRANSITION
+================================= */
+
+.wave-header {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+
+    /* Wave shape */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 0 H1440 V235 C1200 205 1100 275 850 265 C600 255 470 210 250 230 C130 240 60 255 0 270 Z'/%3E%3C/svg%3E");
+
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 0 H1440 V235 C1200 205 1100 275 850 265 C600 255 470 210 250 230 C130 240 60 255 0 270 Z'/%3E%3C/svg%3E");
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}body {
+    background: /* YOUR EXISTING PINK GRID BACKGROUND */;
+}
+
+section {
+    background-color: transparent;
+}
