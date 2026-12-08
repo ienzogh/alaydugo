@@ -1548,3 +1548,35 @@ body::after {
 .bt, .campaigns, .story {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .38) 30%, rgba(255, 255, 255, .38) 70%, rgba(255, 255, 255, 0) 100%);
 }
+
+/* ---------- 20. No faded drop pictures in the backgrounds (the colours stay) ---------- */
+:root {
+  --drop-faint: none;
+  --drop-white-faint: none;
+}
+
+/* ---------- 21. Heartbeat lines travelling across the background ---------- */
+:root {
+  --ecg-bg-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23c8102e' stroke-opacity='.26' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M0 50h120l16-30 22 62 20-48 14 16h208'/%3E%3C/svg%3E");
+  --ecg-bg-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23e8283c' stroke-opacity='.17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M0 50h120l16-30 22 62 20-48 14 16h208'/%3E%3C/svg%3E");
+}
+html::after {
+  background:
+    var(--ecg-bg-a) 0 14% / 600px 135px repeat-x,
+    var(--ecg-bg-b) 0 52% / 460px 104px repeat-x,
+    var(--ecg-bg-a) 0 86% / 760px 171px repeat-x,
+    radial-gradient(circle, rgba(200, 16, 46, .16) 1.3px, transparent 1.7px) 0 0 / 30px 30px;
+  animation: dgBeat 16s linear infinite;
+}
+@keyframes dgBeat {
+  from { background-position: 0 14%, 0 52%, 0 86%, 0 0; }
+  to   { background-position: -1200px 14%, 920px 52%, -1520px 86%, 0 0; }
+}
+@media (max-width: 800px) { html::after { opacity: .75; animation-duration: 24s; } }
+
+/* ---------- 22. Removed: heartbeat background lines and the Donate page scroll bar ---------- */
+html::after {
+  background: radial-gradient(circle, rgba(200, 16, 46, .16) 1.3px, transparent 1.7px) 0 0 / 30px 30px;
+  animation: none;
+}
+.dn-scroll { display: none !important; }
