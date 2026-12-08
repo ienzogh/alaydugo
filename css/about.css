@@ -286,11 +286,11 @@ body > header {
 
 .vgmo .card {
   background: var(--bg);
-  border: 1px solid rgba(183, 28, 28, 0.12);
-  border-top: 4px solid var(--primary);
+  border: 1px dashed rgba(183, 28, 28, 0.12);
+  border: 1px solid lightgrey;
   border-radius: 14px;
   padding: 28px 22px 30px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 6px 20px rgba(226, 101, 101, 0.07);
   text-align: left;
   transition: translate 0.25s, box-shadow 0.25s;
 }
