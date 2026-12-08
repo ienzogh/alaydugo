@@ -438,3 +438,118 @@ function showToast(message) {
     setTimeout(syncOther, 0); // after the form has finished resetting
   });
 })();
+// ===== Card spotlight (design only): a soft light follows the mouse over the cards =====
+// It just tells the CSS where the mouse is, using two variables: --mx and --my.
+// The glow itself is drawn in css/theme.css (section "SPOTLIGHT").
+(function () {
+  // Phones and tablets have no mouse, so skip it there
+  if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
+
+  // Every box that gets the glow
+  var BOXES = ".bt-panel, .camp-card, .fb-card, .dn-center, .member, .hour-steps li, .vgmo .card, " +
+              ".contact-card, .gate-card, .auth-card, .dn-item, .camp-filters, .fb-search";
+
+  document.addEventListener("pointermove", function (e) {
+    var box = e.target.closest ? e.target.closest(BOXES) : null;
+    if (!box) return;
+    var r = box.getBoundingClientRect();
+    box.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    box.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+})();
+
+// ===== Home page: click a "Why Donate Blood?" card to read it in a popup =====
+(function () {
+  var cards = document.querySelectorAll(".why .card");
+  if (!cards.length) return;
+
+  var current = 0;        // which card is showing in the popup
+  var opener = null;      // the card that was clicked (focus goes back to it on close)
+
+  // Build the popup once (it reuses the site's .modal styles)
+  var box = document.createElement("div");
+  box.className = "modal why-modal";
+  box.innerHTML =
+    '<div class="modal-box why-box" role="dialog" aria-modal="true" aria-labelledby="why-title">' +
+      '<button type="button" class="modal-x" aria-label="Close">×</button>' +
+      '<div class="why-body">' +
+        '<span class="why-no" id="why-no"></span>' +
+        '<h3 id="why-title"></h3>' +
+        '<p id="why-text"></p>' +
+      '</div>' +
+      '<div class="why-nav">' +
+        '<button type="button" class="why-arrow why-prev" aria-label="Previous">‹</button>' +
+        '<div class="why-dots"></div>' +
+        '<button type="button" class="why-arrow why-next" aria-label="Next">›</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(box);
+
+  var dialog = box.querySelector(".why-box");
+  var body = box.querySelector(".why-body");
+  var dotsBox = box.querySelector(".why-dots");
+  var dots = [];
+
+  // One dot per card
+  cards.forEach(function (c, i) {
+    var d = document.createElement("button");
+    d.type = "button";
+    d.className = "why-dot";
+    d.setAttribute("aria-label", "Show card " + (i + 1));
+    d.addEventListener("click", function () { show(i); });
+    dotsBox.appendChild(d);
+    dots.push(d);
+  });
+
+  // Fill the popup with the text of card number n (the text is copied from the page)
+  function show(n) {
+    current = (n + cards.length) % cards.length;
+    var card = cards[current];
+    document.getElementById("why-no").textContent = card.querySelector(".card-no").textContent;
+    document.getElementById("why-title").textContent = card.querySelector("h3").textContent;
+    document.getElementById("why-text").textContent = card.querySelector("p").textContent;
+    dialog.classList.toggle("why-dark", card.classList.contains("card-dark"));
+    dots.forEach(function (d, i) {
+      d.classList.toggle("on", i === current);
+      d.setAttribute("aria-current", i === current ? "true" : "false");
+    });
+    // restart the small slide-in animation
+    body.classList.remove("why-swap");
+    void body.offsetWidth;
+    body.classList.add("why-swap");
+  }
+
+  function open(n) {
+    opener = cards[n];
+    show(n);
+    box.classList.add("open");
+    box.querySelector(".modal-x").focus();
+  }
+
+  function close() {
+    if (!box.classList.contains("open")) return;
+    box.classList.remove("open");
+    if (opener) opener.focus();
+  }
+
+  // Make each card clickable and keyboard friendly
+  cards.forEach(function (card, i) {
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.addEventListener("click", function () { open(i); });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); }
+    });
+  });
+
+  box.querySelector(".why-prev").addEventListener("click", function () { show(current - 1); });
+  box.querySelector(".why-next").addEventListener("click", function () { show(current + 1); });
+  box.querySelector(".modal-x").addEventListener("click", close);
+  box.addEventListener("click", function (e) { if (e.target === box) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!box.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+})();
