@@ -41,9 +41,10 @@ body > header {
   color: rgb(255, 243, 243);
 }
 
+/* CHANGED: red line (border-top) removed */
 .story {
   background: #efefef;
-  border-top: 6px solid var(--primary);
+border-top: none;
   padding: 70px 0;
 }
 
@@ -65,22 +66,36 @@ body > header {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .story-grid {
+    animation: none;
+  }
+}
+
+/* Story logo: display the complete image without cropping */
 .story-img img {
   display: block;
   width: 100%;
+  max-width: 420px;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  margin: 0 auto;
+  object-fit: contain;
+  background: #fff;
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
 }
 
+/* CHANGED: "OUR STORY" is plain red text (no oblong / pill, no background) */
 .story-text h3 {
+  display: block;
   margin: 0 0 8px;
+  padding: 0;
+  background: none;
+  border-radius: 0;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--muted);
+  color: var(--primary);
 }
 
 .story-text h2 {
@@ -362,7 +377,6 @@ body > header {
 
 /* =========================================
    CONTACT US - ALAYDUGO
-========================================= */
 
 .contact-merged {
   background: #fff;
@@ -506,27 +520,13 @@ body > header {
   box-shadow: 0 14px 32px rgba(183, 28, 28, 0.28);
 }
 
+/* CHANGED: the red line under the card titles is removed
+   (the ::after line and its hover stretch are gone) */
 .contact-merged .contact-card h2 {
   margin: 0 0 24px;
   font-size: 22px;
   font-weight: 800;
   color: #B71C1C;
-}
-
-.contact-merged .contact-card h2::after {
-  content: "";
-  display: block;
-  width: 38px;
-  height: 3px;
-  background: #B71C1C;
-  border-radius: 5px;
-  margin-top: 9px;
-  transition: width 0.45s ease;
-}
-
-/* hover the card: the red line under the title stretches across the card */
-.contact-merged .contact-card:hover h2::after {
-  width: 100%;
 }
 
 /* GET IN TOUCH: the four items share the card height evenly */
@@ -558,6 +558,7 @@ body > header {
   transform: scale(1.1);
 }
 
+/* Image icons (phone, email, Facebook, Instagram): no red circle behind them */
 .contact-merged .contact-icon-img {
   background: transparent;
   padding: 0;
@@ -569,6 +570,12 @@ body > header {
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+/* The phone icon is a plain handset, so keep it a little smaller inside its box */
+.contact-merged .contact-icon-img img[alt="Phone"] {
+  width: 78%;
+  height: 78%;
 }
 
 .contact-merged .contact-detail h3 {
