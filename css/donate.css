@@ -1,5 +1,5 @@
 /* Donate Now page: eligibility, find a center, schedule */
-.dn { padding: 28px 0 70px; }
+.dn { padding: 48px 0 70px; }
 .dn [hidden] { display: none !important; }
 .dn-intro { padding: 56px 0 0; text-align: center; }
 .dn-intro h1 { font-size: 36px; font-weight: 900; line-height: 1.15; margin-bottom: 10px; }
@@ -33,10 +33,6 @@
 .dn { --ink: #0f172a; --line: #e2e8f0; --soft: #e8ecf1; --focus: #1a73e8; }
 .dn-check { max-width: 900px; margin: 0 auto; }
 .dn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* Scroll progress line, just under the sticky navbar */
-.dn-scroll { position: fixed; top: calc(var(--nav-h) + 16px); left: 0; right: 0; height: 4px; background: #eadcdc; z-index: 9; }
-.dn-scroll i { display: block; height: 100%; width: 0; background: var(--primary); }
 
 /* Summary card at the top */
 .dn-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px; padding: 16px 20px; background: #fff; border: 1px solid var(--soft); border-radius: 18px; box-shadow: 0 6px 24px rgba(15,23,42,.06); }
@@ -93,7 +89,7 @@
 /* Age: number box with - and + buttons */
 .dn-stepper { display: flex; align-items: center; gap: 8px; }
 .dn-stepper .dn-field { flex: 1; min-width: 0; }
-.dn-center { text-align: center; padding-left: 60px; }
+.dn-num-center { text-align: center; padding-left: 60px; }
 .dn-step { width: 44px; height: 44px; flex-shrink: 0; background: #fff; border: 1px solid #dbe1ea; border-radius: 12px; color: var(--ink); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; }
 .dn-step:hover { background: #f1f5f9; }
 
@@ -177,17 +173,15 @@
 .dn-map { height: 500px; border-radius: 20px; background: #eef0f2; box-shadow: 0 10px 30px rgba(0,0,0,.1); position: relative; z-index: 0; }
 .dn-map.off { display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
 .dn-list { display: flex; flex-direction: column; gap: 14px; height: 500px; overflow-y: auto; padding: 2px 8px 2px 2px; }
-.dn-center { display: flex; gap: 14px; align-items: flex-start; flex-shrink: 0; background: #fff; border: 2px solid #eee; border-radius: 18px; padding: 16px 18px; box-shadow: 0 4px 16px rgba(0,0,0,.05); cursor: pointer; }
+.dn-center { display: flex; position: relative; gap: 14px; align-items: center; flex-shrink: 0; background: #fff; border: 2px solid #eee; border-radius: 18px; padding: 16px 18px 16px 68px; box-shadow: 0 4px 16px rgba(0,0,0,.05); cursor: pointer; }
 .dn-center:hover, .dn-center.first { border-color: var(--secondary); }
-.dn-rank { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #6f6f76; color: #fff; font-weight: 800; }
-.dn-center.first .dn-rank { background: var(--primary); }
 .dn-center-main { flex: 1; min-width: 0; }
 .dn-tag { display: inline-block; background: var(--pink); color: var(--primary); font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 10px; margin-bottom: 6px; }
 .dn-tag.drive { background: #e8eeff; color: #2f3fa8; }
 .dn-center h3 { font-size: 17px; line-height: 1.3; margin-bottom: 4px; }
 .dn-center p { font-size: 13px; color: var(--muted); }
 .dn-center p strong { color: var(--primary); }
-.dn-center-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.dn-center-side { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; flex-shrink: 0; gap: 8px; }
 .dn-center-side .dn-primary { padding: 8px 16px; font-size: 14px; }
 .dn-center-side a { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .dn-empty { color: var(--muted); border: 1px dashed #ccc; border-radius: 16px; padding: 20px; }

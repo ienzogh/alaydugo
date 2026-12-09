@@ -122,7 +122,7 @@ header .brand { color: var(--dark); }
 .fb-city .fb-city-btn,
 .dn-city .dn-city-btn { border-color: #f0dcdf; }
 
-/* ---------- 4. Home hero: deep red, glowing blood cells, wavy bottom edge ---------- */
+/* ---------- 4. Home hero: deep red, wavy bottom edge ---------- */
 .hero {
   min-height: 680px;
   padding-bottom: 170px;
@@ -138,27 +138,6 @@ header .brand { color: var(--dark); }
     linear-gradient(90deg, rgba(80, 2, 12, .88) 0%, rgba(120, 8, 22, .62) 55%, rgba(70, 0, 10, .2) 100%);
 }
 
-/* floating blood cells */
-.hero-slides::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 38%, rgba(255, 150, 158, .7), rgba(210, 25, 46, .45) 55%, transparent 58%) 62% 14% / 150px 150px no-repeat,
-    radial-gradient(circle at 50% 38%, rgba(255, 150, 158, .55), rgba(210, 25, 46, .4) 55%, transparent 58%) 86% 58% / 220px 220px no-repeat,
-    radial-gradient(circle at 50% 38%, rgba(255, 150, 158, .5), rgba(210, 25, 46, .35) 55%, transparent 58%) 48% 74% / 96px 96px no-repeat,
-    radial-gradient(circle at 50% 38%, rgba(255, 150, 158, .45), rgba(210, 25, 46, .3) 55%, transparent 58%) 94% 12% / 110px 110px no-repeat;
-  filter: blur(1.5px);
-  animation: dgFloat 9s ease-in-out infinite alternate;
-}
-
-@keyframes dgFloat {
-  from { transform: translateY(0) scale(1); }
-  to   { transform: translateY(-18px) scale(1.03); }
-}
-
 /* the wave that melts the hero into the page */
 .hero::before {
   content: "";
@@ -170,19 +149,6 @@ header .brand { color: var(--dark); }
   z-index: 2;
   pointer-events: none;
   background: var(--wave-white-bottom) center bottom / 100% 100% no-repeat;
-}
-
-/* a heartbeat line on the right */
-.hero .container::after {
-  content: "";
-  position: absolute;
-  right: 4%;
-  top: 46%;
-  width: 380px;
-  height: 90px;
-  opacity: .55;
-  pointer-events: none;
-  background: var(--ecg) center / contain no-repeat;
 }
 
 .hero-dots { bottom: 120px; }
@@ -248,24 +214,6 @@ header .brand { color: var(--dark); }
 .team h1, .vgmo_text > h1,
 .fb-head h2, .dn-head h2 { font-weight: 800; letter-spacing: -.02em; }
 
-.why h2::after, .campaigns h2::after, .team h1::after {
-  content: "";
-  display: block;
-  width: 64px;
-  height: 6px;
-  margin: 14px auto 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--primary), #ff8a95);
-}
-.bt h2::after {
-  content: "";
-  display: block;
-  width: 64px;
-  height: 6px;
-  margin: 14px 0 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--primary), #ff8a95);
-}
 
 /* "Giving blood takes about an hour": no more all-caps condensed font */
 .hour-big, .hour-num, .card-no, .hour-steps h3, .hour-head h2 {
@@ -301,7 +249,6 @@ header .brand { color: var(--dark); }
     #fff;
 }
 .card h3 { font-family: var(--font); text-transform: none; letter-spacing: -.01em; font-size: 24px; font-weight: 800; }
-.card h3::after { height: 4px; width: 44px; border-radius: 999px; background: linear-gradient(90deg, var(--primary), #ff8a95); }
 .card-no { color: var(--primary); font-weight: 600; }
 .card-dark { background: var(--dark); }
 .card-dark .card-face {
@@ -309,7 +256,6 @@ header .brand { color: var(--dark); }
     radial-gradient(circle at 100% 0%, rgba(255, 120, 130, .35), transparent 55%),
     linear-gradient(160deg, #C8102E, #6E0614);
 }
-.card-dark h3::after { background: #ffb3ba; }
 
 /* ---------- 7. Blood-type chart, steps, campaign cards, CTA ---------- */
 .bt-panel, .camp-filters, .camp-card, .gate-card, .auth-card,
@@ -412,7 +358,6 @@ header .brand { color: var(--dark); }
 
 /* cards just below the banner pull up a little so the wave flows into them */
 .fb-main { padding-top: 10px; }
-.dn { padding-top: 6px; }
 .gate-section { padding-top: 10px; }
 
 /* Log in / Register */
@@ -518,7 +463,7 @@ body > header { z-index: 20; }
 .team { padding-top: 120px; }
 .team > .container, .vgmo > .vgmo_text { position: relative; z-index: 1; }
 .vgmo { padding-top: 150px; }
-.vgmo_text > h3, .story-text h3 { letter-spacing: .16em; }
+.story-text h3 { letter-spacing: .16em; }
 
 /* team cards with a red swoosh behind the photo */
 .member {
@@ -553,7 +498,6 @@ body > header { z-index: 20; }
   box-shadow: var(--shadow-soft);
 }
 .vgmo .card h3 { text-transform: none; font-size: 18px; font-weight: 700; letter-spacing: 0; }
-.vgmo .card h3::after { display: none; }
 
 .contact-merged .contact-banner { background: linear-gradient(135deg, #FFE9EC, #FFF6F7); }
 .contact-merged .contact-banner-text h1 span { color: var(--primary); }
@@ -588,17 +532,7 @@ footer::before {
   pointer-events: none;
   background: var(--wave-dark-top) center bottom / 100% 100% no-repeat;
 }
-footer::after {
-  content: "";
-  position: absolute;
-  left: 42%;
-  top: 70px;
-  width: 300px;
-  height: 70px;
-  opacity: .5;
-  pointer-events: none;
-  background: var(--ecg-red) center / contain no-repeat;
-}
+footer { clip-path: inset(-120px 0 0 0); }
 footer .container { position: relative; z-index: 1; }
 footer .tag { color: #cdbdc1; }
 .footer-contact h4 { color: #fff; font-weight: 700; letter-spacing: .04em; }
@@ -611,8 +545,7 @@ footer .tag { color: #cdbdc1; }
 @media (max-width: 800px) {
   .hero { min-height: 600px; padding-bottom: 130px; }
   .hero::before { height: 70px; }
-  .hero .container::after,
-  .fb-intro::after, .dn-intro::after, footer::after { display: none; }
+  .fb-intro::after, .dn-intro::after { display: none; }
   .hero-dots { bottom: 84px; }
   .hero h1 { font-size: 40px; }
 
@@ -633,10 +566,6 @@ footer .tag { color: #cdbdc1; }
   .cta { border-radius: 28px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-slides::after { animation: none; }
-}
-
 /* =========================================================
    12. THEMED CONTAINERS (the boxes that used to be plain white)
    Every box gets: a red gradient border, soft pink corner glows,
@@ -645,7 +574,6 @@ footer .tag { color: #cdbdc1; }
    ========================================================= */
 :root {
   --drop-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e8283c' fill-opacity='.10' d='M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z'/%3E%3C/svg%3E");
-  --drop-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' d='M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z'/%3E%3C/svg%3E");
   --drop-white-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' fill-opacity='.13' d='M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z'/%3E%3C/svg%3E");
   --box-border: linear-gradient(135deg, #f0525f 0%, #ffd5da 45%, #d6203a 100%);
 }
@@ -689,22 +617,7 @@ footer .tag { color: #cdbdc1; }
 .bt-panel { padding: 26px 28px 30px; transition: transform .25s ease, box-shadow .25s ease; }
 .bt-panel:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 
-/* red drop badge in front of the box titles */
-.bt-panel h3, .vgmo .card h3 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-}
-.bt-panel h3::before, .vgmo .card h3::before {
-  content: "";
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--drop-white) center 55% / 15px no-repeat, var(--grad-btn);
-  box-shadow: 0 6px 14px -4px rgba(200, 16, 46, .6);
-}
+.bt-panel h3, .vgmo .card h3 { font-weight: 800; }
 
 /* glossy red blood-type chips */
 .bt-chips span {
@@ -776,19 +689,10 @@ footer .tag { color: #cdbdc1; }
 }
 .camp-empty { margin-top: 28px; }
 
-/* ----- popups: a red bar on top ----- */
-.modal-box { position: relative; padding-top: 34px; }
-.modal-box::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 7px;
-  background: linear-gradient(90deg, #8E0A1E, #E8283C, #ff8a95);
-}
+/* ----- popups ----- */
+.modal-box { position: relative; }
 .modal-box .modal-head h3 { color: var(--dark); font-weight: 800; }
-.call-pop { border-radius: 26px; border-top: 7px solid var(--secondary); }
+.call-pop { border-radius: 26px; }
 
 /* ----- About: contact cards and the team swoosh get the same glow ----- */
 .contact-merged .contact-card { padding: 34px 30px; }
@@ -816,9 +720,6 @@ footer .tag { color: #cdbdc1; }
 
 @keyframes dgShine   { to { background-position: 200% 0; } }
 @keyframes dgSpin    { to { --ang: 360deg; } }
-@keyframes dgBeat    { 0% { box-shadow: 0 10px 24px -8px rgba(200,16,46,.6), 0 0 0 0 rgba(255,255,255,.5); }
-                       70% { box-shadow: 0 10px 24px -8px rgba(200,16,46,.6), 0 0 0 18px rgba(255,255,255,0); }
-                       100% { box-shadow: 0 10px 24px -8px rgba(200,16,46,.6), 0 0 0 0 rgba(255,255,255,0); } }
 @keyframes dgEcg     { 0% { clip-path: inset(0 100% 0 0); opacity: 0; }
                        15% { opacity: var(--ecg-o, .5); }
                        60% { clip-path: inset(0 0 0 0); opacity: var(--ecg-o, .5); }
@@ -874,7 +775,7 @@ header {
   ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #E8283C, #8E0A1E); background-clip: padding-box; }
 }
 
-/* ----- Hero: shimmering headline, drifting cells, beating button ----- */
+/* ----- Hero: shimmering headline ----- */
 .hero h1 span {
   background: linear-gradient(90deg, #ffd0d5, #ffffff, #ff8a95, #ffd0d5);
   background-size: 200% 100%;
@@ -884,34 +785,14 @@ header {
   color: transparent;
   animation: dgShine 6s linear infinite;
 }
-.hero-slides::after { animation: dgDrift 11s ease-in-out infinite alternate; }
-
-/* a second set of cells that drifts the other way */
-.hero .container::before {
-  content: "";
-  position: absolute;
-  inset: -60px -40px;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 38%, rgba(255, 170, 178, .5), rgba(210, 25, 46, .3) 55%, transparent 58%) 74% 22% / 80px 80px no-repeat,
-    radial-gradient(circle at 50% 38%, rgba(255, 170, 178, .4), rgba(210, 25, 46, .28) 55%, transparent 58%) 58% 68% / 130px 130px no-repeat,
-    radial-gradient(circle at 50% 38%, rgba(255, 170, 178, .45), rgba(210, 25, 46, .3) 55%, transparent 58%) 98% 40% / 70px 70px no-repeat;
-  filter: blur(1px);
-  animation: dgDrift2 8s ease-in-out infinite alternate;
-}
-.hero-buttons .btn-red { animation: dgBeat 2.6s ease-out infinite; }
 
 /* heartbeat lines draw themselves, then fade and start again */
-.hero .container::after,
 .fb-intro::after, .dn-intro::after,
-.cta::after, footer::after {
+.cta::after {
   animation: dgEcg 4.2s ease-in-out infinite;
 }
-.hero .container::after { --ecg-o: .5; }
 .fb-intro::after, .dn-intro::after { --ecg-o: .35; }
 .cta::after { --ecg-o: .3; }
-footer::after { --ecg-o: .5; }
 
 /* ----- Shine sweep across buttons ----- */
 .btn-red, .btn-solid, .btn-auth, .modal-send, .dn-primary,
@@ -976,7 +857,7 @@ footer::after { --ecg-o: .5; }
 .campaigns::after { top: 120px; left: -160px; animation: dgDrift2 15s ease-in-out infinite alternate; }
 .hour::after { bottom: -100px; right: -120px; animation: dgDrift 12s ease-in-out infinite alternate; }
 
-/* ----- SPOTLIGHT: a soft light follows the mouse over the boxes (needs js/fx.js) ----- */
+/* ----- SPOTLIGHT: a soft light follows the mouse over the boxes (needs js/script.js) ----- */
 .bt-panel, .camp-card, .fb-card, .dn-center, .member, .hour-steps li, .vgmo .card,
 .contact-merged .contact-card, .gate-card, .auth-card, .dn-item, .camp-filters, .fb-search { position: relative; }
 
@@ -1024,31 +905,29 @@ footer::after { --ecg-o: .5; }
 /* the dark "Donate" step breathes */
 .hour-steps li.is-key { animation: dgBob 3.2s ease-in-out infinite alternate; }
 
-/* gentle float on the red drop badges and the gate lock */
+/* gentle float on the gate lock */
 .gate-icon { animation: dgBob 3s ease-in-out infinite alternate; }
 
 /* ----- Footer: a soft red glow breathes in the corner ----- */
-footer .footer-top::before {
+/* It fills the footer exactly (inset: 0), so it can never stick out below the page */
+footer::after {
   content: "";
   position: absolute;
-  left: -120px;
-  bottom: -230px;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(232, 40, 60, .22), transparent 68%);
-  animation: dgDrift2 10s ease-in-out infinite alternate;
+  background: radial-gradient(circle 240px at 12% 100%, rgba(232, 40, 60, .24), transparent 70%);
+  animation: dgGlow 5s ease-in-out infinite alternate;
 }
-footer .footer-top { position: relative; }
+@keyframes dgGlow { from { opacity: .55; } to { opacity: 1; } }
 
 /* ----- People who prefer less motion get the calm version ----- */
 @media (prefers-reduced-motion: reduce) {
-  .hero h1 span, .hero-slides::after, .hero .container::before, .hero-buttons .btn-red,
-  .hero .container::after, .fb-intro::after, .dn-intro::after, .cta::after, footer::after,
+  .hero h1 span,
+  .fb-intro::after, .dn-intro::after, .cta::after,
   .why::after, .campaigns::after, .hour::after, .cta::before, .hour-steps li.is-key,
-  .gate-icon, footer .footer-top::before { animation: none !important; }
-  .hero .container::after, .fb-intro::after, .dn-intro::after, .cta::after, footer::after { opacity: .4; }
+  .gate-icon, footer::after { animation: none !important; }
+  .fb-intro::after, .dn-intro::after, .cta::after { opacity: .4; }
   body::before { display: none; }
 }
 
@@ -1098,15 +977,6 @@ footer .footer-top { position: relative; }
   line-height: 1.15;
   letter-spacing: -.02em;
   color: var(--ink);
-}
-.why-box h3::after {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 5px;
-  margin: 18px auto 20px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--primary), #ff8a95);
 }
 .why-box .why-body p {
   max-width: 420px;
@@ -1165,14 +1035,12 @@ footer .footer-top { position: relative; }
 }
 .why-dark .why-no { color: #ffd5da; }
 .modal-box.why-box.why-dark h3 { color: #fff; }
-.why-dark h3::after { background: #ffb3ba; }
 .why-box.why-dark .why-body p { color: rgba(255, 255, 255, .9); }
 .why-dark .modal-x { color: #fff; }
 .why-dark .modal-x:hover { background: rgba(255, 255, 255, .18); color: #fff; }
 .why-dark .why-arrow { background: #fff; color: var(--primary); box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .4); }
 .why-dark .why-dot { background: rgba(255, 255, 255, .35); }
 .why-dark .why-dot.on { background: #fff; }
-.why-dark::before { background: linear-gradient(90deg, #ffd5da, #fff, #ffd5da); }
 
 @media (max-width: 800px) {
   .modal-box.why-box { padding: 52px 26px 26px; border-radius: 28px; }
@@ -1215,100 +1083,27 @@ footer .footer-top { position: relative; }
 }
 .hour-steps li h3 { margin-top: 12px; clear: both; }
 
-/* Need Blood and Donate banners: the wave stays BEHIND the title and the sentence,
-   and the banner is always tall enough to show both. */
-.fade > .fb-intro,
-.fade > .dn-intro {
-  height: auto !important;
-  min-height: 0 !important;
-  overflow: visible !important;
-  padding-bottom: 140px !important;
-}
-.fb-intro > *, .dn-intro > * { position: relative; z-index: 2; }
-.fb-intro::before, .dn-intro::before { z-index: 1; height: 90px; }
-.fb-intro::after, .dn-intro::after { z-index: 1; }
-.fb-intro h1, .fb-intro p, .dn-intro h1, .dn-intro p { text-shadow: 0 2px 14px rgba(60, 0, 10, .35); }
-
-@media (max-width: 800px) {
-  .fade > .fb-intro,
-  .fade > .dn-intro { padding-bottom: 100px !important; }
-  .fb-intro::before, .dn-intro::before { height: 56px; }
-}
-
-/* Banner text sits lower, clear of the navbar */
-.fade > .fb-intro,
-.fade > .dn-intro {
-  padding-top: calc(var(--nav-space) + 100px) !important;
-  padding-bottom: 150px !important;
-}
-@media (max-width: 800px) {
-  .fade > .fb-intro,
-  .fade > .dn-intro {
-    padding-top: calc(var(--nav-space) + 80px) !important;
-    padding-bottom: 110px !important;
-  }
-}
-
-/* Banner text: fixed distances (no variables) so the navbar can never cover it */
-.fb-intro, .dn-intro,
-.fade > .fb-intro, .fade > .dn-intro {
-  padding-top: 200px !important;
-  padding-bottom: 150px !important;
-}
-.fb-intro h1, .dn-intro h1 { margin-top: 0 !important; }
-@media (max-width: 800px) {
-  .fb-intro, .dn-intro,
-  .fade > .fb-intro, .fade > .dn-intro {
-    padding-top: 170px !important;
-    padding-bottom: 110px !important;
-  }
-}
-
-/* Banner spacing: balanced (clear of the navbar, not too tall) */
-.fb-intro, .dn-intro,
-.fade > .fb-intro, .fade > .dn-intro {
-  padding-top: 140px !important;
-  padding-bottom: 115px !important;
-}
-@media (max-width: 800px) {
-  .fb-intro, .dn-intro,
-  .fade > .fb-intro, .fade > .dn-intro {
-    padding-top: 120px !important;
-    padding-bottom: 90px !important;
-  }
-}
-
-/* Banner: about 3/4 of the previous height, text centered in the red area */
+/* Need Blood and Donate banners: about 3/4 of the old height, text centered in the red area,
+   always clear of the navbar. (This replaces five earlier blocks that overrode each other.) */
 .fb-intro, .dn-intro,
 .fade > .fb-intro, .fade > .dn-intro {
   box-sizing: border-box !important;
-  min-height: 260px !important;
+  height: auto !important;
+  min-height: 272px !important;
+  overflow: visible !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
-  padding-top: 82px !important;
-  padding-bottom: 72px !important;
-}
-.fb-intro .container, .dn-intro .container { width: 100%; }
-@media (max-width: 800px) {
-  .fb-intro, .dn-intro,
-  .fade > .fb-intro, .fade > .dn-intro {
-    min-height: 290px !important;
-    padding-top: 74px !important;
-    padding-bottom: 58px !important;
-  }
-}
-
-/* Banner fine-tune: slimmer wave so the centered text has room */
-.fb-intro::before, .dn-intro::before { height: 70px !important; }
-.fb-intro, .dn-intro,
-.fade > .fb-intro, .fade > .dn-intro {
-  min-height: 272px !important;
   padding-top: 100px !important;
   padding-bottom: 58px !important;
 }
+.fb-intro .container, .dn-intro .container { width: 100%; }
+.fb-intro > *, .dn-intro > * { position: relative; z-index: 2; }
+.fb-intro::after, .dn-intro::after { z-index: 1; }
+.fb-intro h1, .dn-intro h1 { margin-top: 0 !important; }
+.fb-intro h1, .fb-intro p, .dn-intro h1, .dn-intro p { text-shadow: 0 2px 14px rgba(60, 0, 10, .35); }
+
 @media (max-width: 800px) {
-  .fb-intro::before, .dn-intro::before { height: 48px !important; }
   .fb-intro, .dn-intro,
   .fade > .fb-intro, .fade > .dn-intro {
     min-height: 300px !important;
@@ -1322,27 +1117,14 @@ footer .footer-top { position: relative; }
   position: relative;
   overflow: hidden;
   padding: 40px 42px 38px;
-  border: 1.5px solid transparent;
   border-radius: 30px;
-  background:
-    var(--drop-faint) right -26px bottom -30px / 200px no-repeat padding-box,
-    linear-gradient(160deg, #fff 0%, #fff5f6 100%) padding-box,
-    var(--box-border) border-box;
-  box-shadow: 0 22px 50px -20px rgba(200, 16, 46, .35), 0 4px 14px rgba(110, 6, 20, .06);
-}
-.story-text::before {            /* red bar across the top */
-  content: "";
-  position: absolute;
-  left: 0; right: 0; top: 0;
-  height: 7px;
-  background: var(--grad-btn);
+  background: linear-gradient(160deg, #fff 0%, #fff5f6 100%);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .18);
 }
 .story-text h3 {
-  display: inline-block;
   margin-bottom: 10px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--pink);
+  font-size: 15px;
+  font-style: italic;
   color: var(--primary);
 }
 .story-text p { position: relative; }
@@ -1363,15 +1145,6 @@ footer .footer-top { position: relative; }
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-}
-.story-text h2::after {          /* heartbeat-style underline */
-  content: "";
-  position: absolute;
-  left: 0; bottom: 0;
-  width: 84px; height: 5px;
-  border-radius: 99px;
-  background: var(--grad-btn);
-  box-shadow: 92px 0 0 -1px #ffd5da, 106px 0 0 -1px #ffd5da;
 }
 /* lead paragraph */
 .story-text p:nth-of-type(1) {
@@ -1555,33 +1328,13 @@ body::after {
   --drop-white-faint: none;
 }
 
-/* ---------- 21. Heartbeat lines travelling across the background ---------- */
-:root {
-  --ecg-bg-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23c8102e' stroke-opacity='.26' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M0 50h120l16-30 22 62 20-48 14 16h208'/%3E%3C/svg%3E");
-  --ecg-bg-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23e8283c' stroke-opacity='.17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M0 50h120l16-30 22 62 20-48 14 16h208'/%3E%3C/svg%3E");
-}
-html::after {
-  background:
-    var(--ecg-bg-a) 0 14% / 600px 135px repeat-x,
-    var(--ecg-bg-b) 0 52% / 460px 104px repeat-x,
-    var(--ecg-bg-a) 0 86% / 760px 171px repeat-x,
-    radial-gradient(circle, rgba(200, 16, 46, .16) 1.3px, transparent 1.7px) 0 0 / 30px 30px;
-  animation: dgBeat 16s linear infinite;
-}
-@keyframes dgBeat {
-  from { background-position: 0 14%, 0 52%, 0 86%, 0 0; }
-  to   { background-position: -1200px 14%, 920px 52%, -1520px 86%, 0 0; }
-}
-@media (max-width: 800px) { html::after { opacity: .75; animation-duration: 24s; } }
-
-/* ---------- 22. Removed: heartbeat background lines and the Donate page scroll bar ---------- */
+/* ---------- 21. Background: just the faint dot grid (no moving lines) ---------- */
 html::after {
   background: radial-gradient(circle, rgba(200, 16, 46, .16) 1.3px, transparent 1.7px) 0 0 / 30px 30px;
   animation: none;
 }
-.dn-scroll { display: none !important; }
 
-/* ---------- 23. "Our Story": calmer text (less decoration) ---------- */
+/* ---------- 22. "Our Story": calmer text (less decoration) ---------- */
 .story-text h2 {
   background: none;
   -webkit-background-clip: border-box;
@@ -1592,7 +1345,6 @@ html::after {
   margin: 4px 0 20px;
   padding-bottom: 0;
 }
-.story-text h2::after { display: none; }
 .story-text p:nth-of-type(1),
 .story-text p:nth-of-type(2),
 .story-text p:nth-of-type(3) {
@@ -1621,7 +1373,7 @@ html::after {
 }
 .story-text p:hover { transform: none; }
 
-/* ---------- 24. "Our Story": picture and text card are the same height ---------- */
+/* ---------- 23. "Our Story": picture and text card are the same height ---------- */
 .story-grid { align-items: stretch; }
 .story-img { height: 100%; }
 .story-img img { height: 100%; aspect-ratio: auto; min-height: 280px; }
@@ -1826,25 +1578,7 @@ html::after {
         animation: none !important;
     }
 }
-/* =================================
-   WAVE HEADER TRANSITION
-================================= */
-
-.wave-header {
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-
-    /* Wave shape */
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 0 H1440 V235 C1200 205 1100 275 850 265 C600 255 470 210 250 230 C130 240 60 255 0 270 Z'/%3E%3C/svg%3E");
-
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 0 H1440 V235 C1200 205 1100 275 850 265 C600 255 470 210 250 230 C130 240 60 255 0 270 Z'/%3E%3C/svg%3E");
-
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-}section {
+/* Sections never paint a white background over the page background */
+section {
     background-color: transparent;
 }

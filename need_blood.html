@@ -62,14 +62,14 @@
             <label for="f-type">Blood Group Needed</label>
             <select id="f-type">
               <option value="" selected disabled>Select blood group</option>
-              <option value="A+">A+ (Show Exact &amp; Compatible)</option>
-              <option value="A-">A- (Show Exact &amp; Compatible)</option>
-              <option value="B+">B+ (Show Exact &amp; Compatible)</option>
-              <option value="B-">B- (Show Exact &amp; Compatible)</option>
-              <option value="AB+">AB+ (Show Exact &amp; Compatible)</option>
-              <option value="AB-">AB- (Show Exact &amp; Compatible)</option>
-              <option value="O+">O+ (Show Exact &amp; Compatible)</option>
-              <option value="O-">O- (Show Exact &amp; Compatible)</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
             </select>
           </div>
           <div>
@@ -109,17 +109,13 @@
           </div>
         </div>
 
+      </div>
     </section>
   </div>
 
   <!-- Request units popup: hospital information + request form -->
   <div class="modal" id="req-modal">
     <div class="modal-box req-box" role="dialog" aria-modal="true" aria-labelledby="req-title">
-      <div class="modal-head">
-        <h3 id="req-title">Request Blood</h3>
-        <button type="button" class="modal-x" aria-label="Close">×</button>
-      </div>
-
       <div class="req-grid" id="req-main">
         <!-- Hospital information -->
         <aside class="req-info">
@@ -144,6 +140,11 @@
 
         <!-- Request form -->
         <form class="req-form" id="req-form" novalidate>
+          <div class="modal-head">
+            <h3 id="req-title">Request Blood Units</h3>
+            <button type="button" class="modal-x" aria-label="Close">×</button>
+          </div>
+
           <div class="req-row">
             <div class="rq-field">
               <label for="rq-patient">Patient's full name <span class="req">*</span></label>
@@ -199,7 +200,7 @@
             </div>
             <div class="rq-field">
               <label for="rq-contact">Contact number <span class="req">*</span></label>
-              <input type="tel" id="rq-contact" placeholder="+63 9XX XXX XXXX" autocomplete="tel">
+              <input type="tel" id="rq-contact" placeholder="09XX XXX XXXX" maxlength="13" inputmode="numeric" autocomplete="tel">
             </div>
           </div>
 
@@ -214,7 +215,6 @@
           </div>
 
           <p class="rq-error" id="rq-error" role="alert" hidden></p>
-          <p class="req-note">Your details are only used to prepare this request. The hospital decides if the request can be filled.</p>
 
           <div class="modal-actions">
             <button type="button" class="btn modal-cancel">Cancel</button>
@@ -251,7 +251,6 @@
             <div><dt>Contact</dt><dd id="t-contact"></dd></div>
             <div><dt>Email</dt><dd id="t-email"></dd></div>
           </dl>
-          <p>Preview only. The hospital decides if the request can be filled.</p>
         </div>
         <div class="req-pass-actions">
           <button type="button" class="btn modal-send" id="t-print">Save / Print as PDF</button>
@@ -273,18 +272,10 @@
         <div class="footer-contact">
           <h4>Get in touch</h4>
           <ul>
-          <li>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alaydugo@gmail.com" target="_blank" rel="noopener noreferrer">alaydugo@gmail.com</a>
-          </li>
-          <li>
-          <a href="tel:+639167607908">0916 760 7908</a>
-          </li>
-          <li>
-          <a href="https://www.instagram.com/alaydugo/" target="_blank" rel="noopener noreferrer">alaydugoinsta</a>
-          </li>
-          <li>
-          <a href="https://www.facebook.com/profile.php?id=61597195678768" target="_blank" rel="noopener noreferrer">alaydugofb</a>
-          </li>
+            <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=alaydugo@gmail.com" target="_blank" rel="noopener noreferrer">alaydugo@gmail.com</a></li>
+            <li><a href="tel:+639167607908">0916 760 7908</a></li>
+            <li><a href="https://www.instagram.com/alaydugo/" target="_blank" rel="noopener noreferrer">alaydugoinsta</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61597195678768" target="_blank" rel="noopener noreferrer">alaydugofb</a></li>
           </ul>
         </div>
       </div>

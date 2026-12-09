@@ -17,16 +17,6 @@
     "O+": ["A+", "B+", "AB+", "O+"],
     "O-": TYPES.slice()
   };
-  var PROFILE = {
-    "A+": "One of the most common blood groups, widely needed for transfusions.",
-    "A-": "Rh-negative type. Important for patients who can only receive Rh-negative blood.",
-    "B+": "A less common blood group, often in demand because fewer donors share it.",
-    "B-": "Rh-negative and uncommon, so donors with this type are especially valuable.",
-    "AB+": "Universal red cell recipient. Plasma from AB donors can be given to any patient.",
-    "AB-": "Among the rarest blood types. Plasma from AB donors is useful in emergencies.",
-    "O+": "Most common blood group. Essential for trauma and emergency surgery transfusions.",
-    "O-": "Universal red cell donor. Used in emergencies when a patient's type is not yet known."
-  };
   function canReceiveFrom(type) {
     return TYPES.filter(function (d) { return GIVES_TO[d].indexOf(type) !== -1; });
   }
@@ -94,7 +84,7 @@
 
   // stock = units on hand, in the order of TYPES (A+, A-, B+, B-, AB+, AB-, O+, O-)
   var HOSPITALS = [
-    { name: "Cebu Doctors' University Hospital", area: "Osmeña Blvd, Cebu City", image: "sample_pics/hospitals/cdu.jpg", phone: " (032) 255-5555", email: "bloodbank@cdu.example.com", lat: 10.3170, lng: 123.8910, stock: [14, 3, 9, 0, 6, 1, 22, 4] },
+    { name: "Cebu Doctors' University Hospital", area: "Osmeña Blvd, Cebu City", image: "sample_pics/hospitals/cdu.jpg", phone: "(032) 255-5555", email: "bloodbank@cdu.example.com", lat: 10.3170, lng: 123.8910, stock: [14, 3, 9, 0, 6, 1, 22, 4] },
     { name: "Chong Hua Hospital", area: "Fuente Osmeña, Cebu City", image: "sample_pics/hospitals/chonghua.jpg", phone: "(032) 255 8000", email: "bloodbank@chonghua.example.com", lat: 10.3080, lng: 123.8920, stock: [8, 0, 12, 2, 4, 0, 15, 0] },
     { name: "Vicente Sotto Memorial Medical Center", area: "B. Rodriguez St, Cebu City", image: "sample_pics/hospitals/vsmmc.jpg", phone: "(032) 253 9891", email: "bloodbank@vsmmc.example.com", lat: 10.3010, lng: 123.8930, stock: [20, 6, 18, 5, 8, 2, 30, 7] },
     { name: "Perpetual Succour Hospital", area: "Gorordo Ave, Cebu City", image: "sample_pics/hospitals/pshospital.jpg", phone: "(032) 233 8620", email: "bloodbank@pshospital.example.com", lat: 10.3100, lng: 123.8900, stock: [5, 0, 7, 0, 2, 0, 9, 1] },
@@ -165,7 +155,7 @@
 
   // ---------- request popup: hospital information + request form ----------
   var rqModal = $("req-modal"), rqForm = $("req-form"), tkModal = $("ticket-modal");
-  var rqError = $("rq-error"), rqCurrent = null, rqRequest = null;
+  var rqError = $("rq-error"), rqCurrent = null;
 
   function closeRequest() { rqModal.classList.remove("open"); }
   rqModal.addEventListener("click", function (e) { if (e.target === rqModal) closeRequest(); });
@@ -268,7 +258,7 @@
     else if (f.units > rqCurrent.units) error = "This hospital lists only " + rqCurrent.units + " unit(s) compatible with " + f.blood + ". Lower the number or choose another hospital.";
     else if (f.ward.length < 2) error = "Please enter the hospital or ward where the patient is.";
     else if (f.requester.length < 2) error = "Please enter your name.";
-    else if (!/^(09|\+639)\d{9}$/.test(f.contact)) error = "Please enter a valid mobile number, such as +63 917 123 4567.";
+    else if (!/^09\d{9}$/.test(f.contact)) error = "Please enter a valid mobile number, such as 0917 123 4567.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) error = "Please enter a valid email address.";
     rqError.textContent = error;
     rqError.hidden = !error;
@@ -276,10 +266,8 @@
 
     f.hospital = rqCurrent.h;
 
-    // 09171234567 or +639171234567 -> +63 917 123 4567
-    var digits = f.contact.replace(/^\+63/, "0");
-    f.phone = "+63 " + digits.slice(1, 4) + " " + digits.slice(4, 7) + " " + digits.slice(7);
-    rqRequest = f;
+    // 09171234567 -> 0917 123 4567
+    f.phone = f.contact.slice(0, 4) + " " + f.contact.slice(4, 7) + " " + f.contact.slice(7);
 
     // Fill the request ticket and pop it up
     $("t-patient").textContent = f.patient;
@@ -389,8 +377,6 @@
       markers[name] = m;
     });
 
-    var pts = [[center.lat, center.lng]];
-    rows.forEach(function (r) { pts.push([r.h.lat, r.h.lng]); });
     var circle = L.latLng(center.lat, center.lng).toBounds(radius * 2000);
     map.fitBounds(circle, { padding: [10, 10] });
   }
@@ -567,66 +553,5 @@
     }, { timeout: 10000 });
   });
 
-  // ---------- compatibility grid ----------
-  var cgTypes = $("cg-types"), cgProfile = $("cg-profile"), cgTable = $("cg-table");
-  var cgSel = "A+";
-
-  function colored(list, cls) {
-    var span = el("span", cls, list.join(", "));
-    return span;
-  }
-
-  function renderGrid() {
-    cgTypes.innerHTML = "";
-    TYPES.forEach(function (t) {
-      var b = el("button", "cg-type" + (t === cgSel ? " on" : ""), t);
-      b.type = "button";
-      b.addEventListener("click", function () { cgSel = t; renderGrid(); });
-      cgTypes.appendChild(b);
-    });
-
-    cgProfile.innerHTML = "";
-    cgProfile.appendChild(el("div", "cg-badge", cgSel));
-    var info = el("div");
-    info.appendChild(el("h3", "", "Blood Type " + cgSel + " Clinical Profile"));
-    info.appendChild(el("p", "", PROFILE[cgSel]));
-    var line = el("p", "cg-line");
-    var receive = el("span", "cg-pair");
-    receive.appendChild(el("strong", "", "Can receive red cells from: "));
-    receive.appendChild(colored(canReceiveFrom(cgSel), "cg-from"));
-    line.appendChild(receive);
-    info.appendChild(line);
-    cgProfile.appendChild(info);
-
-    cgTable.innerHTML = "";
-    var thead = el("thead"), hr = el("tr");
-    hr.appendChild(el("th", "", "Blood Type"));
-    TYPES.forEach(function (t) { hr.appendChild(el("th", "", t)); });
-    thead.appendChild(hr);
-    cgTable.appendChild(thead);
-
-    // each row is a blood type; each column says whether that row can receive from that type
-    var tbody = el("tbody");
-    TYPES.forEach(function (r) {
-      var tr = el("tr", r === cgSel ? "sel" : "");
-      var th = el("th");
-      th.appendChild(el("span", "cg-rowtype", r));
-      tr.appendChild(th);
-      TYPES.forEach(function (d) {
-        var ok = GIVES_TO[d].indexOf(r) !== -1;
-        var td = el("td", ok ? "yes" : "no");
-        var mark = el("img");
-        mark.src = ok ? "icons/check.png" : "icons/wrong.png";
-        mark.alt = ok ? "Yes" : "No";
-        td.appendChild(mark);
-        td.setAttribute("aria-label", r + " can" + (ok ? "" : "not") + " receive from " + d);
-        tr.appendChild(td);
-      });
-      tbody.appendChild(tr);
-    });
-    cgTable.appendChild(tbody);
-  }
-
-  renderGrid();
   render();
 })();

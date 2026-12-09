@@ -567,21 +567,6 @@
 
 
   /* =====================================================
-     7. SCROLL PROGRESS LINE
-     ===================================================== */
-  function updateScrollBar() {
-    var scrolled = document.documentElement.scrollTop;
-    var total = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    var percent = 0;
-
-    if (total > 0) {
-      percent = (scrolled / total) * 100;
-    }
-    document.getElementById("scroll-fill").style.width = percent + "%";
-  }
-
-
-  /* =====================================================
      8. WIRING IT ALL TOGETHER (events)
      ===================================================== */
 
@@ -626,12 +611,8 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  window.addEventListener("scroll", updateScrollBar);
-  window.addEventListener("resize", updateScrollBar);
-
   // Run once when the page opens so every card starts in a proper state
   checkEverything();
-  updateScrollBar();
 })();
 
 // ===== Page steps, center search and booking =====
@@ -733,7 +714,7 @@
     });
   });
 
-  // ---- step 1: continue, whatever the answers are ----
+  // ---- step 1: continue (only shown once the answers pass, see ALLOW_CONTINUE_WITH_PROBLEMS) ----
   $("to-centers").addEventListener("click", function () { go(2); });
 
   // ---- step 2: find a center ----
@@ -756,7 +737,7 @@
     box.innerHTML = "";
     $("radius-out").textContent = $("radius").value + " km";
 
-    // Nothing is shown until the person presses Search (or picks a city / uses GPS)
+    // Nothing is shown until the person presses Search
     if (!searched) {
       $("center-count").textContent = "Available Centers";
       $("map-note").textContent = "";
@@ -871,16 +852,33 @@
     items.forEach(function (name, i) {
       var li = el("li", i === active ? "on" : "", name);
       li.setAttribute("role", "option");
-      li.addEventListener("mousedown", function (e) { e.preventDefault(); searchCity(name); });
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); pickCity(name); });
       suggest.appendChild(li);
     });
     suggest.hidden = items.length === 0;
     cityInp.setAttribute("aria-expanded", items.length ? "true" : "false");
   }
 
+  // Picking from the list only fills the box; the Search button shows the centers
+  function pickCity(name) {
+    cityInp.value = name;
+    closeSuggest();
+    searchError("");
+  }
+
+  var gpsSpot = null; // filled by "Use My GPS"
+
   function searchCity(text) {
     var q = text.trim().toLowerCase().replace(/\s*city$/, "");
     closeSuggest();
+    if (gpsSpot && text === "My location") {
+      searchError("");
+      origin = gpsSpot;
+      originName = "your location";
+      searched = true;
+      renderCenters();
+      return;
+    }
     if (!q) { searchError("Type your city or municipality, or pick one from the list."); cityInp.focus(); return; }
     var found = Object.keys(CITIES).filter(function (n) {
       return n.toLowerCase().replace(/\s*city$/, "").indexOf(q) === 0;
@@ -911,7 +909,7 @@
       drawSuggest();
     } else if (e.key === "Enter") {
       e.preventDefault();
-      if (active >= 0 && items[active]) searchCity(items[active]); else searchCity(cityInp.value);
+      if (active >= 0 && items[active]) pickCity(items[active]); else searchCity(cityInp.value);
     } else if (e.key === "Escape") {
       closeSuggest();
     }
@@ -928,11 +926,8 @@
     if (!navigator.geolocation) { searchError("GPS is not available in this browser."); return; }
     searchError("");
     navigator.geolocation.getCurrentPosition(function (p) {
-      origin = [p.coords.latitude, p.coords.longitude];
-      originName = "your location";
+      gpsSpot = [p.coords.latitude, p.coords.longitude];
       cityInp.value = "My location";
-      searched = true;
-      renderCenters();
     }, function () {
       searchError("We couldn't get your location. Allow location access or search by city.");
     }, { timeout: 10000 });
