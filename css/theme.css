@@ -834,8 +834,8 @@ header {
 /* ----- Pictures zoom gently when you point at them ----- */
 .story-img, .avatar, .camp-img { overflow: hidden; border-radius: 20px; }
 .story-img { border-radius: 30px; }
-.story-img img, .avatar img, .camp-img > img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
-.story-img:hover img, .member:hover .avatar img, .camp-card:hover .camp-img > img { transform: scale(1.07); }
+.avatar img, .camp-img > img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.member:hover .avatar img, .camp-card:hover .camp-img > img { transform: scale(1.07); }
 
 /* ----- The big call-to-action gets a glowing border that circles it ----- */
 .cta::before {

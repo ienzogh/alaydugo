@@ -1,6 +1,7 @@
 // Need Blood? page (need_blood.html): find available blood units near a Philippine location.
 // Stock and email addresses below are SAMPLE data until hospitals are connected (no database yet).
-// Phone numbers are publicly listed hotlines (checked November 2026).
+// Phone numbers and map positions were checked against public listings (December 2026).
+// Still to confirm before launch: the phone numbers of Mandaue City Hospital and Cebu South Medical Center.
 (function () {
   if (!getUser() || !document.getElementById("f-type")) return;
 
@@ -84,15 +85,15 @@
 
   // stock = units on hand, in the order of TYPES (A+, A-, B+, B-, AB+, AB-, O+, O-)
   var HOSPITALS = [
-    { name: "Cebu Doctors' University Hospital", area: "Osmeña Blvd, Cebu City", image: "sample_pics/hospitals/cdu.jpg", phone: "(032) 255-5555", email: "bloodbank@cdu.example.com", lat: 10.3170, lng: 123.8910, stock: [14, 3, 9, 0, 6, 1, 22, 4] },
+    { name: "Cebu Doctors' University Hospital", area: "Osmeña Blvd, Cebu City", image: "sample_pics/hospitals/cdu.jpg", phone: "(032) 255-5555", email: "bloodbank@cdu.example.com", lat: 10.3145, lng: 123.8920, stock: [14, 3, 9, 0, 6, 1, 22, 4] },
     { name: "Chong Hua Hospital", area: "Fuente Osmeña, Cebu City", image: "sample_pics/hospitals/chonghua.jpg", phone: "(032) 255 8000", email: "bloodbank@chonghua.example.com", lat: 10.3080, lng: 123.8920, stock: [8, 0, 12, 2, 4, 0, 15, 0] },
-    { name: "Vicente Sotto Memorial Medical Center", area: "B. Rodriguez St, Cebu City", image: "sample_pics/hospitals/vsmmc.jpg", phone: "(032) 253 9891", email: "bloodbank@vsmmc.example.com", lat: 10.3010, lng: 123.8930, stock: [20, 6, 18, 5, 8, 2, 30, 7] },
+    { name: "Vicente Sotto Memorial Medical Center", area: "B. Rodriguez St, Cebu City", image: "sample_pics/hospitals/vsmmc.jpg", phone: "(032) 253 9891", email: "bloodbank@vsmmc.example.com", lat: 10.3081, lng: 123.8913, stock: [20, 6, 18, 5, 8, 2, 30, 7] },
     { name: "Perpetual Succour Hospital", area: "Gorordo Ave, Cebu City", image: "sample_pics/hospitals/pshospital.jpg", phone: "(032) 233 8620", email: "bloodbank@pshospital.example.com", lat: 10.3100, lng: 123.8900, stock: [5, 0, 7, 0, 2, 0, 9, 1] },
     { name: "Cebu Velez General Hospital", area: "F. Ramos St, Cebu City", image: "sample_pics/hospitals/velez.jpg", phone: "(032) 253 1871", email: "bloodbank@velez.example.com", lat: 10.3140, lng: 123.8940, stock: [11, 2, 4, 1, 3, 0, 13, 2] },
-    { name: "Philippine Red Cross – Cebu Chapter", area: "Osmeña Blvd, Cebu City", image: "sample_pics/hospitals/redcross.jpg", phone: "(032) 253 4611", email: "bloodcenter@redcross.example.com", lat: 10.3125, lng: 123.8915, stock: [26, 8, 21, 6, 10, 3, 38, 9] },
+    { name: "Philippine Red Cross – Cebu Chapter", area: "Osmeña Blvd, Cebu City", image: "sample_pics/hospitals/redcross.jpg", phone: "(032) 253 4611", email: "bloodcenter@redcross.example.com", lat: 10.3124, lng: 123.8919, stock: [26, 8, 21, 6, 10, 3, 38, 9] },
     { name: "Mandaue City Hospital", area: "Mandaue City, Cebu", image: "sample_pics/hospitals/mandaue.jpg", phone: "(032) 345 9740", email: "bloodbank@mandaue.example.com", lat: 10.3340, lng: 123.9380, stock: [7, 0, 6, 1, 3, 0, 12, 2] },
     { name: "Lapu-Lapu City Hospital", area: "Gun-ob, Lapu-Lapu City", image: "sample_pics/hospitals/llch.jpg", phone: "(032) 340 0248", email: "bloodbank@llch.example.com", lat: 10.3100, lng: 123.9640, stock: [9, 1, 10, 3, 5, 1, 17, 3] },
-    { name: "Talisay District Hospital", area: "Talisay City, Cebu", image: "sample_pics/hospitals/talisay.jpg", phone: "(032) 273 3226", email: "bloodbank@talisay.example.com", lat: 10.2625, lng: 123.8420, stock: [6, 1, 5, 0, 2, 0, 10, 1] }
+    { name: "Cebu South Medical Center", area: "San Isidro, Talisay City, Cebu", image: "sample_pics/hospitals/talisay.jpg", phone: "(032) 273 3226", email: "bloodbank@csmc.example.com", lat: 10.2536, lng: 123.8385, stock: [6, 1, 5, 0, 2, 0, 10, 1] }
   ];
 
   function el(tag, cls, text) {
@@ -180,8 +181,9 @@ var picked = null;    // place chosen from the list, used when Search is pressed
     rqCurrent.units = n;
     var u = $("rq-units");
     u.max = n;
+    var exact = rqCurrent.h.stock[TYPES.indexOf(blood)];
     $("rq-units-hint").textContent = n
-      ? "Up to " + n + (n === 1 ? " unit" : " units") + " compatible with " + blood + " listed here."
+      ? "Up to " + n + (n === 1 ? " unit" : " units") + ": " + exact + " " + blood + (n > exact ? " plus " + (n - exact) + " compatible from other types." : ".")
       : "No units compatible with " + blood + " are listed here.";
   }
   $("rq-blood").addEventListener("change", syncUnits);
