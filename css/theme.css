@@ -28,15 +28,12 @@
   --grad-btn: linear-gradient(135deg, #C8102E 0%, #E8283C 100%);
   --font: "Poppins", "Segoe UI", system-ui, Arial, sans-serif;
   --radius: 26px;
-  --wave-h: 120px;
-  --wave-cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1440v58c-170 50-330 60-520 28S560 18 380 44 110 96 0 70z'/%3E%3C/svg%3E");
   --shadow: 0 18px 40px -18px rgba(160, 14, 34, .35);
   --shadow-soft: 0 10px 30px -14px rgba(160, 14, 34, .22);
 
   /* wave edges (SVG shapes). The color is written inside each one. */
   --wave-white-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0 0h1440v38c-180 58-330 56-520 18S560 6 380 30 110 86 0 62z'/%3E%3C/svg%3E");
   --wave-soft-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath fill='%23fff4f5' d='M0 0h1440v38c-180 58-330 56-520 18S560 6 380 30 110 86 0 62z'/%3E%3C/svg%3E");
-  --wave-white-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0 110V58c140-50 300-52 470-14s330 62 520 24 300-60 450-34v76z'/%3E%3C/svg%3E");
   --wave-dark-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath fill='%23170709' d='M0 90V46C180 4 330 6 520 40s380 52 560 18 250-50 360-34v66z'/%3E%3C/svg%3E");
   --ecg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M0 50h120l16-30 22 62 20-48 14 16h208'/%3E%3C/svg%3E");
   --ecg-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90'%3E%3Cpath fill='none' stroke='%23e8283c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M0 50h120l16-30 22 62 20-48 14 16h208'/%3E%3C/svg%3E");
@@ -124,14 +121,10 @@ header .brand { color: var(--dark); }
 .fb-city .fb-city-btn,
 .dn-city .dn-city-btn { border-color: #f0dcdf; }
 
-/* ---------- 4. Home hero: deep red, wavy bottom edge ---------- */
+/* ---------- 4. Home hero: deep red ---------- */
 .hero {
   min-height: 680px;
-  padding-bottom: 170px;
   background: linear-gradient(135deg, #4F030F 0%, #8E0A1E 45%, #D2192E 100%);
-  /* wavy bottom edge: the page background shows through the cut-out */
-  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat, var(--wave-cut) bottom / 100% var(--wave-h) no-repeat;
-  mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat, var(--wave-cut) bottom / 100% var(--wave-h) no-repeat;
 }
 
 /* soft red glow + dark red tint on top of the slideshow pictures */
@@ -142,8 +135,6 @@ header .brand { color: var(--dark); }
     radial-gradient(circle at 55% 105%, rgba(35, 0, 6, .55), transparent 45%),
     linear-gradient(90deg, rgba(80, 2, 12, .88) 0%, rgba(120, 8, 22, .62) 55%, rgba(70, 0, 10, .2) 100%);
 }
-
-.hero-dots { bottom: 120px; }
 
 .hero h1 {
   font-size: clamp(40px, 6vw, 64px);
@@ -312,28 +303,17 @@ header .brand { color: var(--dark); }
     radial-gradient(circle at 6% 55%, rgba(232, 40, 60, .07), transparent 360px);
 }
 
-/* Need Blood and Donate: the title area becomes a red banner with a wavy bottom */
+/* Need Blood and Donate: the title area is a picture banner */
 .fb-intro, .dn-intro {
   position: relative;
   margin-top: calc(-1 * var(--nav-space));
   padding: calc(var(--nav-space) + 46px) 0 120px;
   background:
-    radial-gradient(circle at 85% 30%, rgba(255, 110, 120, .4), transparent 38%),
-    radial-gradient(circle at 8% 110%, rgba(255, 255, 255, .14), transparent 36%),
+    url("../sample_pics/headerbanner.png") center / cover no-repeat,
     linear-gradient(135deg, #4F030F 0%, #8E0A1E 48%, #D2192E 100%);
   color: #fff;
 }
-.fb-intro::before, .dn-intro::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 100px;
-  pointer-events: none;
-  background: var(--wave-white-bottom) center bottom / 100% 100% no-repeat;
-}
-.fb-intro::after, .dn-intro::after {
+.header::after, .fb-intro::after, .dn-intro::after {
   content: "";
   position: absolute;
   right: 6%;
@@ -403,27 +383,15 @@ header .brand { color: var(--dark); }
 body > header { z-index: 20; }
 
 .about-header {
-  height: 340px;
+  height: 272px;
   background: linear-gradient(135deg, #4F030F 0%, #8E0A1E 48%, #D2192E 100%);
 }
 .header {
   position: relative;
   overflow: hidden;
-  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat, var(--wave-cut) bottom / 100% var(--wave-h) no-repeat;
-  mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat, var(--wave-cut) bottom / 100% var(--wave-h) no-repeat;
-}
-.header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 82% 35%, rgba(255, 110, 120, .4), transparent 36%),
-    linear-gradient(90deg, rgba(80, 2, 12, .78), rgba(120, 8, 22, .4));
 }
 .details-header { z-index: 3; transform: translate(-50%, -45%); }
-.details-header h1 { font-weight: 800; letter-spacing: -.02em; font-size: clamp(2rem, 5vw, 3.2rem); }
+.details-header h1 { font-weight: 800; letter-spacing: -.02em; font-size: clamp(1.75rem, 4.2vw, 2.7rem); }
 
 .story { background: linear-gradient(180deg, #fff 0%, var(--soft) 100%); border-top: 0; position: relative; padding-top: 40px; }
 .story-img img { border-radius: 30px; box-shadow: var(--shadow); }
@@ -529,10 +497,8 @@ footer .tag { color: #cdbdc1; }
 
 /* ---------- 11. Phones ---------- */
 @media (max-width: 800px) {
-  .hero { min-height: 600px; padding-bottom: 130px; }
-  :root { --wave-h: 70px; }
-  .fb-intro::after, .dn-intro::after { display: none; }
-  .hero-dots { bottom: 84px; }
+  .hero { min-height: 600px; }
+  .header::after, .fb-intro::after, .dn-intro::after { display: none; }
   .hero h1 { font-size: 40px; }
 
   .bt::before, .hour::before, .campaigns::before, .cta-section::before,
@@ -542,9 +508,8 @@ footer .tag { color: #cdbdc1; }
   .vgmo { padding-top: 100px; }
 
   .fb-intro, .dn-intro { padding-bottom: 84px; }
-  .fb-intro::before, .dn-intro::before { height: 56px; }
 
-  .about-header { height: 260px; }
+  .about-header { height: 300px; }
 
   footer { margin-top: 60px; }
   footer::before { height: 56px; top: -55px; }
@@ -772,11 +737,11 @@ header {
 }
 
 /* heartbeat lines draw themselves, then fade and start again */
-.fb-intro::after, .dn-intro::after,
+.header::after, .fb-intro::after, .dn-intro::after,
 .cta::after {
   animation: dgEcg 4.2s ease-in-out infinite;
 }
-.fb-intro::after, .dn-intro::after { --ecg-o: .35; }
+.header::after, .fb-intro::after, .dn-intro::after { --ecg-o: .35; }
 .cta::after { --ecg-o: .3; }
 
 /* ----- Shine sweep across buttons ----- */
@@ -909,10 +874,10 @@ footer::after {
 /* ----- People who prefer less motion get the calm version ----- */
 @media (prefers-reduced-motion: reduce) {
   .hero h1 span,
-  .fb-intro::after, .dn-intro::after, .cta::after,
+  .header::after, .fb-intro::after, .dn-intro::after, .cta::after,
   .why::after, .campaigns::after, .hour::after, .cta::before, .hour-steps li.is-key,
   .gate-icon, footer::after { animation: none !important; }
-  .fb-intro::after, .dn-intro::after, .cta::after { opacity: .4; }
+  .header::after, .fb-intro::after, .dn-intro::after, .cta::after { opacity: .4; }
   body::before { display: none; }
 }
 
@@ -1084,7 +1049,7 @@ footer::after {
 }
 .fb-intro .container, .dn-intro .container { width: 100%; }
 .fb-intro > *, .dn-intro > * { position: relative; z-index: 2; }
-.fb-intro::after, .dn-intro::after { z-index: 1; }
+.header::after, .fb-intro::after, .dn-intro::after { z-index: 1; }
 .fb-intro h1, .dn-intro h1 { margin-top: 0 !important; }
 .fb-intro h1, .fb-intro p, .dn-intro h1, .dn-intro p { text-shadow: 0 2px 14px rgba(60, 0, 10, .35); }
 
@@ -1538,8 +1503,6 @@ html::after {
 .hour::before,
 .campaigns::before,
 .cta-section::before,
-.fb-intro::before,
-.dn-intro::before,
 .team::before,
 .vgmo::before {
     display: none !important;
