@@ -1845,10 +1845,6 @@ html::after {
 
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
-}body {
-    background: /* YOUR EXISTING PINK GRID BACKGROUND */;
-}
-
-section {
+}section {
     background-color: transparent;
 }
