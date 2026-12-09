@@ -638,12 +638,12 @@
 (function () {
   // Map positions are approximate. Verify them and the phone numbers before launch.
   var CENTERS = [
-    { id: "prc-cebu", name: "Philippine Red Cross – Cebu Chapter", address: "Osmeña Blvd, Cebu City", phone: "(032) 253 9793", type: "Red Cross", lat: 10.3095, lng: 123.8929 },
+    { id: "prc-cebu", name: "Philippine Red Cross – Cebu Chapter", address: "Osmeña Blvd, Cebu City", phone: "(032) 253 4611", type: "Red Cross", lat: 10.3095, lng: 123.8929 },
     { id: "doh-visayas", name: "DOH Subnational Blood Center for Visayas", address: "Osmeña Blvd, Cebu City", phone: "0994 859 8607", type: "Blood Center", lat: 10.3052, lng: 123.8934 },
     { id: "vsmmc", name: "Vicente Sotto Memorial Medical Center", address: "B. Rodriguez St, Cebu City", phone: "(032) 253 9891", type: "Hospital Blood Bank", lat: 10.3078, lng: 123.8913 },
     { id: "prc-mandaue", name: "Philippine Red Cross – Mandaue Blood Station", address: "Jagobiao, Mandaue City", phone: "", type: "Red Cross", lat: 10.3770, lng: 123.9580 },
     // Sample mobile drives
-    { id: "sample-1", name: "Community Blood Donation Drive", address: "CTU Main Campus Gymnasium, Cebu City", phone: "", type: "Mobile Drive (sample)", lat: 10.2976, lng: 123.9064, date: "2026-12-05", times: ["8:00 AM", "10:00 AM", "1:00 PM"] },
+    { id: "sample-1", name: "Community Blood Donation Drive", address: "CTU Main Campus Gymnasium, Cebu City", phone: "", type: "Mobile Drive (sample)", lat: 10.2976, lng: 123.9064, date: "2026-12-19", times: ["8:00 AM", "10:00 AM", "1:00 PM"] },
     { id: "sample-2", name: "Barangay Blood Donation Day", address: "Liloan Municipal Gymnasium, Liloan", phone: "", type: "Mobile Drive (sample)", lat: 10.3990, lng: 123.9990, date: "2026-12-12", times: ["9:00 AM", "11:00 AM", "1:00 PM", "3:00 PM"] }
   ];
   var CITIES = {
@@ -692,6 +692,7 @@
   var step = 1;
   var chosen = null, date = "", time = "";
   var origin = CITIES["Cebu City"], originName = "Cebu City";
+  var searched = false; // results stay hidden until Search is pressed
   var map, layer, markers = {};
 
   // ---- steps ----
@@ -751,10 +752,20 @@
   }
 
   function renderCenters() {
-    var list = nearby();
     var box = $("center-list");
     box.innerHTML = "";
     $("radius-out").textContent = $("radius").value + " km";
+
+    // Nothing is shown until the person presses Search (or picks a city / uses GPS)
+    if (!searched) {
+      $("center-count").textContent = "Available Centers";
+      $("map-note").textContent = "";
+      box.appendChild(el("p", "dn-empty", "Type or pick your city, then press Search to see donation centers near you."));
+      drawMap([]);
+      return;
+    }
+
+    var list = nearby();
     $("center-count").textContent = "Available Centers (" + list.length + ")";
     $("map-note").textContent = "Showing within " + $("radius").value + " km of " + originName;
 
@@ -823,6 +834,7 @@
     if (!map) return;
     layer.clearLayers();
     markers = {};
+    if (!searched) { map.setView(origin, 12); return; }
     var circle = L.circle(origin, { radius: $("radius").value * 1000, color: "#B71C1C", weight: 1.5, fillOpacity: .08 }).addTo(layer);
     list.forEach(function (x, i) {
       var icon = L.divIcon({ className: "dn-pin-wrap", html: '<div class="dn-pin"><span>' + (i + 1) + "</span></div>", iconSize: [32, 32], iconAnchor: [16, 38], popupAnchor: [0, -36] });
@@ -836,23 +848,78 @@
     $("search-error").hidden = !text;
   }
 
-  Object.keys(CITIES).forEach(function (name) {
-    var o = el("option");
-    o.value = name;
-    $("city-list").appendChild(o);
+  // ---- city search with a suggestion list (same as the Need Blood page) ----
+  var cityInp = $("city"), suggest = $("city-suggest"), items = [], active = -1;
+
+  function cityMatches(q) {
+    q = q.toLowerCase();
+    return Object.keys(CITIES).filter(function (n) { return n.toLowerCase().indexOf(q) !== -1; })
+      .sort(function (a, b) {
+        return (a.toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b.toLowerCase().indexOf(q) === 0 ? 0 : 1);
+      });
+  }
+
+  function closeSuggest() {
+    suggest.hidden = true;
+    suggest.innerHTML = "";
+    items = []; active = -1;
+    cityInp.setAttribute("aria-expanded", "false");
+  }
+
+  function drawSuggest() {
+    suggest.innerHTML = "";
+    items.forEach(function (name, i) {
+      var li = el("li", i === active ? "on" : "", name);
+      li.setAttribute("role", "option");
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); searchCity(name); });
+      suggest.appendChild(li);
+    });
+    suggest.hidden = items.length === 0;
+    cityInp.setAttribute("aria-expanded", items.length ? "true" : "false");
+  }
+
+  function searchCity(text) {
+    var q = text.trim().toLowerCase().replace(/\s*city$/, "");
+    closeSuggest();
+    if (!q) { searchError("Type your city or municipality, or pick one from the list."); cityInp.focus(); return; }
+    var found = Object.keys(CITIES).filter(function (n) {
+      return n.toLowerCase().replace(/\s*city$/, "").indexOf(q) === 0;
+    })[0];
+    if (!found) { searchError("We couldn't find that place. Pick a Cebu city or municipality from the list."); return; }
+    searchError("");
+    cityInp.value = originName = found;
+    origin = CITIES[found];
+    searched = true;
+    renderCenters();
+  }
+
+  function openList() {
+    searchError("");
+    items = cityMatches(cityInp.value.trim()).slice(0, 15);
+    active = -1;
+    drawSuggest();
+  }
+
+  cityInp.addEventListener("input", openList);
+  cityInp.addEventListener("focus", function () { cityInp.select(); openList(); });
+  cityInp.addEventListener("blur", function () { setTimeout(closeSuggest, 150); });
+  cityInp.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!items.length) return;
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+      drawSuggest();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (active >= 0 && items[active]) searchCity(items[active]); else searchCity(cityInp.value);
+    } else if (e.key === "Escape") {
+      closeSuggest();
+    }
   });
 
   $("search-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var q = $("city").value.trim().toLowerCase().replace(/\s*city$/, "");
-    var found = Object.keys(CITIES).filter(function (n) {
-      return q && n.toLowerCase().replace(/\s*city$/, "").indexOf(q) === 0;
-    })[0];
-    if (!found) { searchError("We couldn't find that place. Pick a Cebu city or municipality from the suggestions."); return; }
-    searchError("");
-    $("city").value = originName = found;
-    origin = CITIES[found];
-    renderCenters();
+    searchCity(cityInp.value);
   });
   $("radius").addEventListener("input", renderCenters);
   $("blood").addEventListener("change", updatePass);
@@ -863,6 +930,8 @@
     navigator.geolocation.getCurrentPosition(function (p) {
       origin = [p.coords.latitude, p.coords.longitude];
       originName = "your location";
+      cityInp.value = "My location";
+      searched = true;
       renderCenters();
     }, function () {
       searchError("We couldn't get your location. Allow location access or search by city.");

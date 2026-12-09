@@ -1,14 +1,14 @@
-/* Navbar: white floating pill that sits over the purple gradient band */
+/* Navbar: white floating pill. The section below it slides up behind it, so there is no separate band. */
 
 header {
   position: sticky;
-  top: 12px;
+  top: var(--nav-gap);
   width: calc(100% - 32px);
   max-width: 1240px;
-  margin: 12px auto 0;
+  margin: var(--nav-gap) auto 0;
   background: #fff;
   border-radius: 999px;
-  box-shadow: 0 10px 30px rgba(127, 0, 0, .28);
+  box-shadow: 0 8px 24px rgba(127, 0, 0, .14);
   z-index: 10;
 }
 
@@ -86,11 +86,7 @@ footer .brand {
   color: var(--primary);
 }
 
-/* Buttons inside the header */
-.nav .btn {
-  padding: 8px 18px;
-}
-
+/* Log In / Log Out button */
 .nav .btn.btn-login {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #fff;
@@ -109,18 +105,6 @@ footer .brand {
   box-shadow: 0 8px 18px rgba(183, 28, 28, .3);
 }
 
-.nav .btn.btn-red {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: #fff;
-  border: 2px solid transparent;
-  padding: 6px 18px;
-}
-
-.nav .btn.btn-red:hover {
-  background: linear-gradient(135deg, var(--dark), var(--primary));
-  color: #fff;
-}
-
 #menu-toggle {
   display: none;
   background: none;
@@ -135,8 +119,6 @@ footer .brand {
 @media (max-width: 800px) {
   header {
     width: calc(100% - 20px);
-    top: 8px;
-    margin-top: 8px;
   }
 
   header .container {

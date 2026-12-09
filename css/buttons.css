@@ -29,44 +29,6 @@
   color: var(--primary);
 }
 
-/* Get to know the team button */
-.btn-team {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: #fff;
-  color: var(--primary);
-  border: 2px solid var(--primary);
-  border-radius: 999px;
-  padding: 4px 4px 4px 16px;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.btn-team span {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #fff;
-  font-size: 15px;
-  transition: transform .2s, background .2s, color .2s;
-}
-
-.btn-team:hover {
-  background: var(--primary);
-  color: #fff;
-}
-
-.btn-team:hover span {
-  background: #fff;
-  color: var(--primary);
-  transform: translateX(3px);
-}
-
 /* Home page tagline */
 .tagline {
   display: inline-block;
@@ -85,23 +47,6 @@
 .tagline em {
   font-style: normal;
   color: var(--primary);
-}
-
-.btn-inquiry {
-  display: block;
-  width: 100%;
-  margin-top: auto;
-  background: #fff;
-  color: var(--primary);
-  border: 1px solid var(--primary);
-  border-radius: 12px;
-  padding: 12px;
-  font-weight: 700;
-}
-
-.btn-inquiry:hover {
-  background: var(--pink);
-  box-shadow: none;
 }
 
 .btn[hidden] {
