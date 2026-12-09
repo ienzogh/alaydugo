@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/donate.css">
   <link rel="stylesheet" href="css/theme.css">
 </head>
@@ -325,7 +326,31 @@
               <div class="dn-list" id="center-list"></div>
             </div>
           </div>
-          <!-- REMOVED: the "Distances are straight-line estimates..." note that used to be here -->
+
+          <!-- Campaigns -->
+          <section class="campaigns dn-camps" id="campaigns">
+            <h2>Blood Donation Campaigns</h2>
+            <p class="sub">Find upcoming donation drives and register to take part.</p>
+
+            <div class="camp-filters">
+              <div>
+                <label for="camp-search">Search</label>
+                <input type="text" id="camp-search" placeholder="Title, venue or organizer" autocomplete="off">
+              </div>
+              <div>
+                <label for="camp-address">Address</label>
+                <input type="text" id="camp-address" placeholder="e.g. Poblacion, Liloan" autocomplete="off">
+              </div>
+              <div>
+                <label for="camp-date">Date</label>
+                <input type="date" id="camp-date">
+              </div>
+              <button type="button" class="btn camp-reset" id="camp-reset">Reset</button>
+            </div>
+
+            <div class="camp-grid" id="camp-grid"></div>
+            <p class="camp-empty" id="camp-empty" hidden>No campaigns found. Try a different search or date.</p>
+          </section>
         </div>
 
         <!-- Step 3: schedule -->
@@ -392,6 +417,21 @@
     </div>
   </div>
 
+  <!-- Cancel campaign registration popup -->
+  <div class="modal" id="camp-modal">
+    <div class="modal-box confirm-box">
+      <div class="modal-head">
+        <h3>Cancel registration</h3>
+        <button type="button" class="modal-x" aria-label="Close">×</button>
+      </div>
+      <p id="camp-modal-text">Cancel your registration?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn modal-cancel">Keep it</button>
+        <button type="button" class="btn modal-send" id="camp-modal-yes">Yes, cancel</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer>
     <div class="container">
@@ -428,6 +468,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/campaign.js"></script>
   <script src="js/donate.js"></script>
 </body>
 </html>

@@ -28,6 +28,8 @@
   --grad-btn: linear-gradient(135deg, #C8102E 0%, #E8283C 100%);
   --font: "Poppins", "Segoe UI", system-ui, Arial, sans-serif;
   --radius: 26px;
+  --wave-h: 120px;
+  --wave-cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1440v58c-170 50-330 60-520 28S560 18 380 44 110 96 0 70z'/%3E%3C/svg%3E");
   --shadow: 0 18px 40px -18px rgba(160, 14, 34, .35);
   --shadow-soft: 0 10px 30px -14px rgba(160, 14, 34, .22);
 
@@ -127,6 +129,9 @@ header .brand { color: var(--dark); }
   min-height: 680px;
   padding-bottom: 170px;
   background: linear-gradient(135deg, #4F030F 0%, #8E0A1E 45%, #D2192E 100%);
+  /* wavy bottom edge: the page background shows through the cut-out */
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat, var(--wave-cut) bottom / 100% var(--wave-h) no-repeat;
+  mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat, var(--wave-cut) bottom / 100% var(--wave-h) no-repeat;
 }
 
 /* soft red glow + dark red tint on top of the slideshow pictures */
@@ -136,19 +141,6 @@ header .brand { color: var(--dark); }
     radial-gradient(circle at 96% 82%, rgba(255, 255, 255, .14), transparent 28%),
     radial-gradient(circle at 55% 105%, rgba(35, 0, 6, .55), transparent 45%),
     linear-gradient(90deg, rgba(80, 2, 12, .88) 0%, rgba(120, 8, 22, .62) 55%, rgba(70, 0, 10, .2) 100%);
-}
-
-/* the wave that melts the hero into the page */
-.hero::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 120px;
-  z-index: 2;
-  pointer-events: none;
-  background: var(--wave-white-bottom) center bottom / 100% 100% no-repeat;
 }
 
 .hero-dots { bottom: 120px; }
@@ -414,7 +406,12 @@ body > header { z-index: 20; }
   height: 340px;
   background: linear-gradient(135deg, #4F030F 0%, #8E0A1E 48%, #D2192E 100%);
 }
-.header { position: relative; overflow: hidden; }
+.header {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat, var(--wave-cut) bottom / 100% var(--wave-h) no-repeat;
+  mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--wave-h) + 1px) no-repeat, var(--wave-cut) bottom / 100% var(--wave-h) no-repeat;
+}
 .header::before {
   content: "";
   position: absolute;
@@ -424,17 +421,6 @@ body > header { z-index: 20; }
   background:
     radial-gradient(circle at 82% 35%, rgba(255, 110, 120, .4), transparent 36%),
     linear-gradient(90deg, rgba(80, 2, 12, .78), rgba(120, 8, 22, .4));
-}
-.header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 100px;
-  z-index: 2;
-  pointer-events: none;
-  background: var(--wave-white-bottom) center bottom / 100% 100% no-repeat;
 }
 .details-header { z-index: 3; transform: translate(-50%, -45%); }
 .details-header h1 { font-weight: 800; letter-spacing: -.02em; font-size: clamp(2rem, 5vw, 3.2rem); }
@@ -544,7 +530,7 @@ footer .tag { color: #cdbdc1; }
 /* ---------- 11. Phones ---------- */
 @media (max-width: 800px) {
   .hero { min-height: 600px; padding-bottom: 130px; }
-  .hero::before { height: 70px; }
+  :root { --wave-h: 70px; }
   .fb-intro::after, .dn-intro::after { display: none; }
   .hero-dots { bottom: 84px; }
   .hero h1 { font-size: 40px; }
@@ -559,7 +545,6 @@ footer .tag { color: #cdbdc1; }
   .fb-intro::before, .dn-intro::before { height: 56px; }
 
   .about-header { height: 260px; }
-  .header::after { height: 56px; }
 
   footer { margin-top: 60px; }
   footer::before { height: 56px; top: -55px; }
@@ -1553,10 +1538,8 @@ html::after {
 .hour::before,
 .campaigns::before,
 .cta-section::before,
-.hero::before,
 .fb-intro::before,
 .dn-intro::before,
-.header::after,
 .team::before,
 .vgmo::before {
     display: none !important;

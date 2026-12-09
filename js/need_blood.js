@@ -107,6 +107,8 @@
   var errBox = $("fb-error"), resTitle = $("res-title"), resList = $("res-list");
 
   var searched = false; // results stay hidden until Search is pressed
+var appliedType = ""; // blood group of the last search (changing the box does nothing until Search)
+var picked = null;    // place chosen from the list, used when Search is pressed
   var center = { lat: PLACES[DEFAULT_PLACE][0], lng: PLACES[DEFAULT_PLACE][1], label: DEFAULT_PLACE };
 
   // distance in km between two points
@@ -185,7 +187,7 @@
   $("rq-blood").addEventListener("change", syncUnits);
 
   function requestUnits(h, type, units, dist) {
-    var need = typeSel.value || type;
+    var need = appliedType || type;
     var st = status(units);
     var me = getUser();
     rqCurrent = { h: h, type: type, units: units };
@@ -292,7 +294,7 @@
   $("t-print").addEventListener("click", function () { window.print(); });
 
   function render() {
-    var need = typeSel.value;
+    var need = appliedType;
     var radius = Number(radiusInp.value);
     var accepted = need && searched ? canReceiveFrom(need) : []; // exact type first, then compatible donors
     $("map-note").textContent = "Showing within " + radius + " km of " + center.label;
@@ -316,7 +318,7 @@
     if (!searched) {
       resList.appendChild(el("p", "res-none", "Choose the blood group needed and your city, then press Search to see available units."));
     } else if (!need) {
-      resList.appendChild(el("p", "res-none", "Select the blood group needed to see results."));
+      resList.appendChild(el("p", "res-none", "Select the blood group needed, then press Search."));
     } else if (!rows.length) {
       resList.appendChild(el("p", "res-none", "No hospitals within " + radius + " km have " + need + " or compatible blood in stock. Try a larger search radius."));
     }
@@ -427,7 +429,7 @@
   function choose(item) {
     cityInp.value = item.name;
     closeSuggest();
-    useCenter(item.lat, item.lng, item.name);
+    picked = item;
   }
 
   var searchBtn = $("city-btn");
@@ -436,7 +438,10 @@
     searchBtn.textContent = "Search";
     if (!item) return;
     searched = true;
-    choose(item);
+    appliedType = typeSel.value;
+    cityInp.value = item.name;
+    picked = item;
+    useCenter(item.lat, item.lng, item.name);
     // Tell the person what happened, and scroll to the results
     if (!typeSel.value) {
       showError("Moved the map to " + item.name + ". Select the blood group needed to see results.");
@@ -451,6 +456,7 @@
     var q = cityInp.value.trim();
     closeSuggest();
     if (!q) { q = DEFAULT_PLACE; cityInp.value = q; }
+    if (picked && picked.name === q) { searchDone(picked); return; }
     var local = localMatches(q);
     // Prefer an exact name, then the first match
     var exact = local.filter(function (p) { return p.name.toLowerCase() === q.toLowerCase(); })[0];
@@ -529,7 +535,6 @@
     }
   });
   $("city-btn").addEventListener("click", findPlace);
-  typeSel.addEventListener("change", render);
   radiusInp.addEventListener("input", function () {
     radiusVal.textContent = radiusInp.value + " km";
     render();
@@ -544,7 +549,9 @@
       btn.disabled = false;
       btn.textContent = "Use My GPS";
       cityInp.value = "My location";
+      picked = null;
       searched = true;
+      appliedType = typeSel.value;
       useCenter(p.coords.latitude, p.coords.longitude, "your position");
     }, function () {
       btn.disabled = false;

@@ -622,10 +622,7 @@
     { id: "prc-cebu", name: "Philippine Red Cross – Cebu Chapter", address: "Osmeña Blvd, Cebu City", phone: "(032) 253 4611", type: "Red Cross", lat: 10.3095, lng: 123.8929 },
     { id: "doh-visayas", name: "DOH Subnational Blood Center for Visayas", address: "Osmeña Blvd, Cebu City", phone: "0994 859 8607", type: "Blood Center", lat: 10.3052, lng: 123.8934 },
     { id: "vsmmc", name: "Vicente Sotto Memorial Medical Center", address: "B. Rodriguez St, Cebu City", phone: "(032) 253 9891", type: "Hospital Blood Bank", lat: 10.3078, lng: 123.8913 },
-    { id: "prc-mandaue", name: "Philippine Red Cross – Mandaue Blood Station", address: "Jagobiao, Mandaue City", phone: "", type: "Red Cross", lat: 10.3770, lng: 123.9580 },
-    // Sample mobile drives
-    { id: "sample-1", name: "Community Blood Donation Drive", address: "CTU Main Campus Gymnasium, Cebu City", phone: "", type: "Mobile Drive (sample)", lat: 10.2976, lng: 123.9064, date: "2026-12-19", times: ["8:00 AM", "10:00 AM", "1:00 PM"] },
-    { id: "sample-2", name: "Barangay Blood Donation Day", address: "Liloan Municipal Gymnasium, Liloan", phone: "", type: "Mobile Drive (sample)", lat: 10.3990, lng: 123.9990, date: "2026-12-12", times: ["9:00 AM", "11:00 AM", "1:00 PM", "3:00 PM"] }
+    { id: "prc-mandaue", name: "Philippine Red Cross – Mandaue Blood Station", address: "Jagobiao, Mandaue City", phone: "", type: "Red Cross", lat: 10.3770, lng: 123.9580 }
   ];
   var CITIES = {
     "Cebu City": [10.3099, 123.8932], "Mandaue City": [10.3333, 123.9333], "Lapu-Lapu City": [10.3103, 123.9494],
@@ -665,8 +662,7 @@
     return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
   }
 
-  // Past mobile drives are not shown
-  var centers = CENTERS.filter(function (c) { return !c.date || c.date >= addDays(0); });
+  var centers = CENTERS;
 
   var booking = null; // kept only until the page is closed or reloaded
 
@@ -679,7 +675,7 @@
   // ---- steps ----
   var HEADINGS = {
     1: ["Become a Lifesaver Today", "Check your eligibility in 60 seconds before booking a Cebu donation center."],
-    2: ["Find a Donation Center", "Locate nearby blood banks and mobile drives in Cebu."],
+    2: ["Find a Donation Center", "Locate nearby blood banks and donation centers in Cebu."],
     3: ["Schedule Your Donation", "Step 3 of 3 • Book your appointment to complete your blood donation."]
   };
   function updateSteps() {
@@ -756,12 +752,11 @@
       card.appendChild(el("span", "dn-rank", String(i + 1)));
 
       var main = el("div", "dn-center-main");
-      main.appendChild(el("span", "dn-tag" + (c.date ? " drive" : ""), c.type));
+      main.appendChild(el("span", "dn-tag", c.type));
       main.appendChild(el("h3", "", c.name));
       var line = el("p", "", c.address + " • ");
       line.appendChild(el("strong", "", x.km.toFixed(1) + " km away"));
       main.appendChild(line);
-      if (c.date) main.appendChild(el("p", "", fullDate(c.date)));
       card.appendChild(main);
 
       var side = el("div", "dn-center-side");
@@ -952,8 +947,8 @@
   function pick(c) {
     // Booking another place replaces the saved appointment only after Confirm
     chosen = c;
-    var dates = c.date ? [c.date] : [addDays(1), addDays(2), addDays(3)];
-    var times = c.times || TIMES;
+    var dates = [addDays(1), addDays(2), addDays(3)];
+    var times = TIMES;
     date = dates[0];
     time = times[0];
     $("place-name").textContent = c.name;
