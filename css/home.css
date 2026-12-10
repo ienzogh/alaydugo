@@ -229,14 +229,6 @@
   margin-bottom: 14px;
 }
 
-.card h3::after {
-  content: "";
-  display: block;
-  width: 36px;
-  height: 3px;
-  margin: 12px auto 0;
-  background: var(--secondary);
-}
 
 .card p {
   font-size: 14px;
@@ -260,7 +252,6 @@
 .card-dark p,
 .card-dark .card-no { color: #fff; }
 
-.card-dark h3::after { background: #FF8A80; }
 
 /* Blood type chart */
 .bt {

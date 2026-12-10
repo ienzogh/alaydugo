@@ -289,7 +289,7 @@ function showToast(message) {
     ".bt h2", ".bt .sub", ".bt-types", ".bt-panel", ".hour h2", ".hour .sub", ".hour-steps li",
     ".campaigns h2", ".campaigns .sub", ".camp-filters", ".camp-card",
     ".cta",
-    ".fb-intro h1", ".fb-intro p", ".fb-search", ".cg",
+    ".fb-intro h1", ".fb-intro p", ".fb-search",
     ".dn-intro h1", ".dn-intro p", ".dn-steps",
     ".gate-card"
   ].join(",");

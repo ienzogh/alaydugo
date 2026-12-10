@@ -41,9 +41,10 @@ body > header {
   color: rgb(255, 243, 243);
 }
 
+/* CHANGED: red line (border-top) removed */
 .story {
   background: #efefef;
-  border-top: 6px solid var(--primary);
+border-top: none;
   padding: 70px 0;
 }
 
@@ -65,16 +66,23 @@ body > header {
   }
 }
 
-<<<<<<< Updated upstream
+@media (prefers-reduced-motion: reduce) {
+  .story-grid {
+    animation: none;
+  }
+}
+
+/* Story logo: display the complete image without cropping */
 .story-img img {
   display: block;
   width: 100%;
+  max-width: 420px;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  margin: 0 auto;
+  object-fit: contain;
+  background: #fff;
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
-=======
 @media (prefers-reduced-motion: reduce) {
   .story-grid {
     animation: none;
@@ -128,15 +136,20 @@ body > header {
   .story-img:hover::after {
     animation: none;
   }
->>>>>>> Stashed changes
+
 }
 
+/* CHANGED: "OUR STORY" is plain red text (no oblong / pill, no background) */
 .story-text h3 {
+  display: block;
   margin: 0 0 8px;
+  padding: 0;
+  background: none;
+  border-radius: 0;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--muted);
+  color: var(--primary);
 }
 
 .story-text h2 {
@@ -155,7 +168,7 @@ body > header {
   max-width: 520px;
 }
 
-/* Story and team: hidden until js/about.js adds .visible, then they slide up once */
+/* Story and team: hidden until js/script.js adds .visible, then they slide up once */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -305,14 +318,6 @@ body > header {
   text-align: left;
 }
 
-.vgmo_text > h3 {
-  margin: 0 0 10px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--primary);
-}
-
 .vgmo_text > h1 {
   margin: 0 0 16px;
   font-size: clamp(2rem, 4.5vw, 2.75rem);
@@ -416,19 +421,7 @@ body > header {
   transition-delay: 0.9s;
 }
 
-/* =========================================
-   CONTACT US - ALAYDUGO
-========================================= */
-
-.contact-merged {
-  background: #fff;
-  padding: 0 0 70px;
-  overflow: hidden;
-}
-
-/* ONE SHARED BOX for the banner, cards and footer.
-   Same numbers as .vgmo_text (Our Core values): max 1100px wide, 24px side padding,
-   so the left edges line up exactly. */
+/* CONTACT US - ALAYDUGO */
 
 .contact-merged .contact-wrap {
   width: 100%;
@@ -562,27 +555,13 @@ body > header {
   box-shadow: 0 14px 32px rgba(183, 28, 28, 0.28);
 }
 
+/* CHANGED: the red line under the card titles is removed
+   (the ::after line and its hover stretch are gone) */
 .contact-merged .contact-card h2 {
   margin: 0 0 24px;
   font-size: 22px;
   font-weight: 800;
   color: #B71C1C;
-}
-
-.contact-merged .contact-card h2::after {
-  content: "";
-  display: block;
-  width: 38px;
-  height: 3px;
-  background: #B71C1C;
-  border-radius: 5px;
-  margin-top: 9px;
-  transition: width 0.45s ease;
-}
-
-/* hover the card: the red line under the title stretches across the card */
-.contact-merged .contact-card:hover h2::after {
-  width: 100%;
 }
 
 /* GET IN TOUCH: the four items share the card height evenly */
@@ -614,6 +593,7 @@ body > header {
   transform: scale(1.1);
 }
 
+/* Image icons (phone, email, Facebook, Instagram): no red circle behind them */
 .contact-merged .contact-icon-img {
   background: transparent;
   padding: 0;
@@ -625,6 +605,12 @@ body > header {
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+/* The phone icon is a plain handset, so keep it a little smaller inside its box */
+.contact-merged .contact-icon-img img[alt="Phone"] {
+  width: 78%;
+  height: 78%;
 }
 
 .contact-merged .contact-detail h3 {
@@ -926,90 +912,6 @@ body > header {
   background: #7F0000;
 }
 
-/* FOOTER */
-
-.about-footer {
-  background: #171717;
-  border-top: 4px solid #B71C1C;
-  color: #ddd;
-}
-
-.about-footer-grid {
-  width: min(1052px, calc(100% - 48px));
-  max-width: none;
-  margin: 0 auto;
-  padding: 28px 0 22px;
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 32px;
-  align-items: start;
-}
-
-.about-footer .af-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-  color: #fff;
-  font-size: 18px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.about-footer .af-logo img {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.about-footer .af-brand p {
-  max-width: 360px;
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #bbb;
-}
-
-.about-footer h4 {
-  margin: 0 0 10px;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-.about-footer ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.about-footer li {
-  margin-bottom: 6px;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.about-footer a {
-  color: #bbb;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.about-footer a:hover {
-  color: #fff;
-}
-
-.about-footer .af-bottom {
-  padding: 12px 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  text-align: center;
-  font-size: 12px;
-  color: #999;
-}
-
 /* ANIMATIONS */
 
 @keyframes contactFadeUp {
@@ -1040,15 +942,6 @@ body > header {
 
   .contact-merged .contact-map {
     min-height: 280px;
-  }
-
-  .about-footer-grid {
-    grid-template-columns: 1fr 1fr;
-    width: calc(100% - 48px);
-  }
-
-  .about-footer .af-brand {
-    grid-column: 1 / -1;
   }
 }
 
@@ -1118,12 +1011,6 @@ body > header {
 
   .contact-merged .contact-map {
     min-height: 240px;
-  }
-
-  .about-footer-grid {
-    grid-template-columns: 1fr;
-    width: calc(100% - 32px);
-    gap: 20px;
   }
 }
 
